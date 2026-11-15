@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "schema_sha256": "2b7d3dbbc500fa27d3ab53eecb23e4f5b368088939084984c456c7220ec77d77",
+  "schema_sha256": "14fb2f4aa5b04e2bfa215596ab1e88385e73b4a644bc1555f803f9961ebe662a",
   "tools": {
     "treg_call": {
       "default_arguments": {
@@ -21697,6 +21697,421 @@
           },
           "required_fields": [
             "operation"
+          ],
+          "excluded_fields": []
+        }
+      ]
+    },
+    "virtual_computer_ui": {
+      "default_arguments": {
+        "operation": "status",
+        "workspace_id": "workspace-example"
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "click",
+          "arguments": {
+            "operation": "click",
+            "workspace_id": "workspace-example",
+            "element_ref": "@s-example:e1"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "element_ref"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "click_xy",
+          "arguments": {
+            "operation": "click_xy",
+            "workspace_id": "workspace-example",
+            "window_id": "w-example-1",
+            "image_ref": "capture-example",
+            "x": 120,
+            "y": 100
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "window_id",
+            "image_ref",
+            "x",
+            "y"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "close_app",
+          "arguments": {
+            "operation": "close_app",
+            "workspace_id": "workspace-example",
+            "app": "mousepad"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "app"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "collapse",
+          "arguments": {
+            "operation": "collapse",
+            "workspace_id": "workspace-example",
+            "element_ref": "@s-example:e1"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "element_ref"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "double_click",
+          "arguments": {
+            "operation": "double_click",
+            "workspace_id": "workspace-example",
+            "element_ref": "@s-example:e1"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "element_ref"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "drag",
+          "arguments": {
+            "operation": "drag",
+            "workspace_id": "workspace-example",
+            "window_id": "w-example-1",
+            "image_ref": "capture-example",
+            "x": 120,
+            "y": 100,
+            "to_x": 220,
+            "to_y": 140
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "window_id",
+            "image_ref",
+            "x",
+            "y",
+            "to_x",
+            "to_y"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "expand",
+          "arguments": {
+            "operation": "expand",
+            "workspace_id": "workspace-example",
+            "element_ref": "@s-example:e1"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "element_ref"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "find",
+          "arguments": {
+            "operation": "find",
+            "workspace_id": "workspace-example",
+            "window_id": "w-example-1",
+            "role": "button",
+            "name": "Save"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "window_id",
+            "role",
+            "name"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "focus_window",
+          "arguments": {
+            "operation": "focus_window",
+            "workspace_id": "workspace-example",
+            "window_id": "w-example-1"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "window_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "launch",
+          "arguments": {
+            "operation": "launch",
+            "workspace_id": "workspace-example",
+            "app": "mousepad"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "app"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "list_apps",
+          "arguments": {
+            "operation": "list_apps",
+            "workspace_id": "workspace-example"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "list_surfaces",
+          "arguments": {
+            "operation": "list_surfaces",
+            "workspace_id": "workspace-example",
+            "app": "mousepad"
+          },
+          "required_fields": [
+            "app",
+            "operation",
+            "workspace_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "list_windows",
+          "arguments": {
+            "operation": "list_windows",
+            "workspace_id": "workspace-example"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "press",
+          "arguments": {
+            "operation": "press",
+            "workspace_id": "workspace-example",
+            "window_id": "w-example-1",
+            "key": "Ctrl+s"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "window_id",
+            "key"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "right_click",
+          "arguments": {
+            "operation": "right_click",
+            "workspace_id": "workspace-example",
+            "element_ref": "@s-example:e1"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "element_ref"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "screenshot",
+          "arguments": {
+            "operation": "screenshot",
+            "workspace_id": "workspace-example",
+            "window_id": "w-example-1"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "window_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "scroll",
+          "arguments": {
+            "operation": "scroll",
+            "workspace_id": "workspace-example",
+            "window_id": "w-example-1",
+            "image_ref": "capture-example",
+            "x": 120,
+            "y": 100,
+            "delta_y": -3
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "window_id",
+            "image_ref",
+            "x",
+            "y",
+            "delta_y"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "scroll_to",
+          "arguments": {
+            "operation": "scroll_to",
+            "workspace_id": "workspace-example",
+            "element_ref": "@s-example:e1"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "element_ref"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "select",
+          "arguments": {
+            "operation": "select",
+            "workspace_id": "workspace-example",
+            "element_ref": "@s-example:e1",
+            "value": "Plain Text"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "element_ref",
+            "value"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "set_value",
+          "arguments": {
+            "operation": "set_value",
+            "workspace_id": "workspace-example",
+            "element_ref": "@s-example:e1",
+            "value": "Updated example note"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "element_ref",
+            "value"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "snapshot",
+          "arguments": {
+            "operation": "snapshot",
+            "workspace_id": "workspace-example",
+            "window_id": "w-example-1"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "window_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "status",
+          "arguments": {
+            "operation": "status",
+            "workspace_id": "workspace-example"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "toggle",
+          "arguments": {
+            "operation": "toggle",
+            "workspace_id": "workspace-example",
+            "element_ref": "@s-example:e1"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "element_ref"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "type",
+          "arguments": {
+            "operation": "type",
+            "workspace_id": "workspace-example",
+            "element_ref": "@s-example:e1",
+            "text": "Example note"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "element_ref",
+            "text"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "wait",
+          "arguments": {
+            "operation": "wait",
+            "workspace_id": "workspace-example",
+            "element_ref": "@s-example:e1",
+            "predicate": "actionable"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id",
+            "element_ref",
+            "predicate"
           ],
           "excluded_fields": []
         }
