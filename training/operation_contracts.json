@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "schema_sha256": "77269523015a58759c01e76aaa3e21d5203f37e5c6016e91fb87337d40e54478",
+  "schema_sha256": "2b7d3dbbc500fa27d3ab53eecb23e4f5b368088939084984c456c7220ec77d77",
   "tools": {
     "treg_call": {
       "default_arguments": {
@@ -3902,7 +3902,7 @@
       "default_arguments": {
         "job_id": "example-id",
         "operation": "read",
-        "path": "workspace/example.txt"
+        "path": "index.html"
       },
       "operations": [
         {
@@ -3911,7 +3911,7 @@
           "arguments": {
             "job_id": "example-id",
             "operation": "read",
-            "path": "workspace/example.txt"
+            "path": "index.html"
           },
           "required_fields": [
             "job_id",
@@ -3992,9 +3992,11 @@
           "arguments": {
             "job_id": "example-id",
             "operation": "write",
-            "path": "workspace/example.txt"
+            "path": "index.html",
+            "content": "<!doctype html><title>Game</title><button>Play</button>"
           },
           "required_fields": [
+            "content",
             "job_id",
             "operation",
             "path"
@@ -4005,16 +4007,29 @@
     },
     "game_maker_project": {
       "default_arguments": {
-        "job_id": "example-id",
-        "operation": "inspect"
+        "operation": "inspect",
+        "job_id": "example-job"
       },
       "operations": [
         {
           "selector": "operation",
-          "value": "get_plan",
+          "value": "build",
           "arguments": {
-            "job_id": "example-id",
-            "operation": "get_plan"
+            "operation": "build",
+            "job_id": "example-job"
+          },
+          "required_fields": [
+            "job_id",
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "finish",
+          "arguments": {
+            "operation": "finish",
+            "job_id": "example-job"
           },
           "required_fields": [
             "job_id",
@@ -4026,8 +4041,8 @@
           "selector": "operation",
           "value": "inspect",
           "arguments": {
-            "job_id": "example-id",
-            "operation": "inspect"
+            "operation": "inspect",
+            "job_id": "example-job"
           },
           "required_fields": [
             "job_id",
@@ -4039,8 +4054,8 @@
           "selector": "operation",
           "value": "list_files",
           "arguments": {
-            "job_id": "example-id",
-            "operation": "list_files"
+            "operation": "list_files",
+            "job_id": "example-job"
           },
           "required_fields": [
             "job_id",
@@ -4050,32 +4065,14 @@
         },
         {
           "selector": "operation",
-          "value": "scene_generate",
+          "value": "reference",
           "arguments": {
-            "dry_run": true,
-            "generate": {
-              "kind": "grid",
-              "region_id": "example-region",
-              "seed": 42,
-              "bounds": {
-                "min": [
-                  0,
-                  0,
-                  0
-                ],
-                "max": [
-                  960,
-                  540,
-                  0
-                ]
-              }
-            },
-            "job_id": "example-id",
-            "operation": "scene_generate"
+            "operation": "reference",
+            "job_id": "example-job",
+            "framework": "phaser"
           },
           "required_fields": [
-            "dry_run",
-            "generate",
+            "framework",
             "job_id",
             "operation"
           ],
@@ -4083,119 +4080,20 @@
         },
         {
           "selector": "operation",
-          "value": "scene_inspect",
+          "value": "use_template",
           "arguments": {
-            "job_id": "example-id",
-            "operation": "scene_inspect"
-          },
-          "required_fields": [
-            "job_id",
-            "operation"
-          ],
-          "excluded_fields": []
-        },
-        {
-          "selector": "operation",
-          "value": "scene_patch",
-          "arguments": {
-            "expected_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-            "job_id": "example-id",
-            "operation": "scene_patch",
-            "patch": {
-              "seed": 43
-            }
-          },
-          "required_fields": [
-            "expected_sha256",
-            "job_id",
-            "operation",
-            "patch"
-          ],
-          "excluded_fields": []
-        },
-        {
-          "selector": "operation",
-          "value": "scene_set",
-          "arguments": {
-            "expected_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-            "job_id": "example-id",
-            "operation": "scene_set",
-            "scene": {
-              "schema_version": 1,
-              "dimension": "2d",
-              "seed": 42,
-              "levels": [
-                {
-                  "id": "main",
-                  "active": true
-                }
-              ],
-              "world_bounds": {
-                "min": [
-                  0,
-                  0,
-                  0
-                ],
-                "max": [
-                  960,
-                  540,
-                  0
-                ]
-              }
-            }
-          },
-          "required_fields": [
-            "expected_sha256",
-            "job_id",
-            "operation",
-            "scene"
-          ],
-          "excluded_fields": []
-        },
-        {
-          "selector": "operation",
-          "value": "set_design",
-          "arguments": {
-            "design": {
-              "base": "topdown",
-              "objective": "Collect all stars",
-              "features": [
-                "Move with arrow keys",
-                "Collect five stars",
-                "Restart with R"
-              ]
-            },
-            "job_id": "example-id",
-            "operation": "set_design"
-          },
-          "required_fields": [
-            "design",
-            "job_id",
-            "operation"
-          ],
-          "excluded_fields": []
-        },
-        {
-          "selector": "operation",
-          "value": "set_plan",
-          "arguments": {
-            "job_id": "example-id",
-            "operation": "set_plan",
-            "plan": "{\"schema_version\": 3, \"template\": \"topdown\", \"objective\": \"Collect five stars\", \"core_loop\": \"Move, collect stars, and show progress\", \"scope\": [\"One arena with five stars\"], \"perspective\": \"top\", \"width\": 960, \"height\": 540, \"camera\": \"Fixed viewport\", \"controls\": {\"move\": \"Arrow keys\", \"restart\": \"R\"}, \"states\": [\"playing\", \"ended\"], \"rules\": {\"progress\": \"Each star adds one point\", \"failure\": \"No defeat condition\", \"completion\": \"Collect five stars\"}, \"assets\": [], \"assumptions\": [\"Single-player offline game\"], \"fallback\": \"Use labeled procedural shapes\"}"
+            "operation": "use_template",
+            "job_id": "example-job",
+            "template": "minimal"
           },
           "required_fields": [
             "job_id",
             "operation",
-            "plan"
+            "template"
           ],
           "excluded_fields": []
         }
       ]
-    },
-    "game_maker_validate": {
-      "default_arguments": {
-        "job_id": "example-id"
-      }
     },
     "generate_image": {
       "default_arguments": {
@@ -21717,6 +21615,90 @@
             "topic",
             "voice"
           ]
+        }
+      ]
+    },
+    "game_maker_preview": {
+      "default_arguments": {
+        "operation": "open"
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "close",
+          "arguments": {
+            "operation": "close"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "input",
+          "arguments": {
+            "operation": "input",
+            "actions": [
+              {
+                "type": "key_press",
+                "key": "ArrowRight"
+              },
+              {
+                "type": "wait",
+                "milliseconds": 100
+              }
+            ]
+          },
+          "required_fields": [
+            "actions",
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "logs",
+          "arguments": {
+            "operation": "logs"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "open",
+          "arguments": {
+            "operation": "open"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "reload",
+          "arguments": {
+            "operation": "reload"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "screenshot",
+          "arguments": {
+            "operation": "screenshot"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": []
         }
       ]
     }

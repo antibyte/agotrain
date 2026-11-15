@@ -26,8 +26,9 @@ belongs to a later task; no application prompt or dispatch behavior changes here
   resting. Do not create resources, schedule a launch, or train remotely now.
 - Store keys only in process memory/environment or an approved credential vault.
   Do not embed keys in source, command files, archives, manifests, or Git.
-- Full source manuals and curated operation contracts ground the corpus. Five
-  documented tools without a manual remain explicit absences, not invented labels.
+- Full source manuals and curated operation contracts ground the corpus. Tools without a manual remain explicit absences, not invented labels.
+  Game Maker uses one shared manual for its four bound tools; preserve existing
+  language/coverage quotas and total generation budgets when updating catalogs.
 - Candidate recall is selected on validation only. Injecting missing gold labels
   is allowed only in the declared training half; preserve real retrieval failures.
 - Blind reviewers must accept intentional translations within a scenario group
@@ -113,6 +114,7 @@ belongs to a later task; no application prompt or dispatch behavior changes here
 ## Work Guidance
 
 - Schedule generation balances positive-kind capacity between training languages before assigning manuals. Preserve total kind/language/split quotas and connected multistep choices; fail if the fixed budget cannot cover every manual. Catalog growth must never silently lower a language's minimum.
+- Connected secondary manuals count toward language coverage; use freed primary slots for uncovered operations before repeating covered families. Dataset size and paid-generation budgets stay fixed.
 
 - Run source and CPU checks before paid calls. Start with the 500-row pilot and
   stop bulk generation when its quality/cost gate fails. Never weaken quotas to

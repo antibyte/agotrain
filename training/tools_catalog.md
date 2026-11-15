@@ -3,7 +3,7 @@
 Generated deterministically from `BuildNativeToolSchemaSnapshot(...).StrictSchemas()` with all feature flags enabled.
 
 - Tools: **244**
-- Enumerated operations: **1441**
+- Enumerated operations: **1444**
 - Native format: assistant `tool_calls` followed by adjacent `role=tool` messages with matching `tool_call_id`.
 - Hidden format: `discover_tools`, then the returned binding `call_method` such as `invoke_tool`.
 
@@ -1167,7 +1167,7 @@ Fritz!Box DVB-C TV (cable models only): list channels with stream URLs.
 
 ## `game_maker_asset`
 
-Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d supply 1–64 exact asset_ids; only those models and dependencies are imported. Use three_example and local GLBs for 3D, phaser_example for sprites. Never guess paths, bones or clips. Import and generation require an accepted plan.
+Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d supply 1–64 exact asset_ids; only those models and dependencies are imported. Use three_example and local GLBs for 3D, phaser_example for sprites. Never guess paths, bones or clips. Import and generation are optional.
 
 - Tier: `rare`
 - Required: `_todo`, `assembly_id`, `asset_id`, `asset_ids`, `asset_kind`, `bpm`, `duration_seconds`, `job_id`, `kind`, `limit`, `operation`, `pack_id`, `path`, `prompt`, `query`, `seed`, `title`, `view`
@@ -1196,7 +1196,7 @@ Search matching sprite2d or model3d assets, then describe_asset for exact IDs, a
 
 ## `game_maker_file`
 
-Search a literal query in one file or, without path, across game.json and the text sources under src/. Read bounded lines with full-file sha256, replace a unique block, or write a complete file. replace_many checks all 1–8 existing file edits before saving and builds once. Supply path for read, write and replace. Writes return written and build.ok separately. Managed vendor/dist paths are read-only.
+Search a literal query in one file or, without path, across editable project text files, including HTML, CSS, JS and local libraries. Read bounded lines with full-file sha256, replace a unique block, or write a complete file. replace_many atomically saves 1–8 edits. Writes only save; request project build or finish separately. Supply path for read, write and replace. Writes return written and sha256. Managed vendor/dist paths are read-only.
 
 - Tier: `extended`
 - Required: `_todo`, `content`, `edits`, `end_line`, `expected_sha256`, `job_id`, `learning_reason`, `new_text`, `old_text`, `operation`, `path`, `query`, `start_line`
@@ -1218,42 +1218,35 @@ Search a literal query in one file or, without path, across game.json and the te
 | `query` | `string` | search: literal single-line text, 1–120 characters; returns up to 12 matching lines with each file's sha256 |
 | `start_line` | `integer` | First line, 1-based; default 1 |
 
-## `game_maker_project`
+## `game_maker_preview`
 
-Submit a short set_design (preferred), inspect examples, list files, or use the legacy full set_plan. scene_inspect accepts optional node_ids (up to 32) or region_id filters and returns only bounded node details and bindings. Planning must finish before code or asset mutations. Plans are internal and never player-facing.
-
-- Tier: `extended`
-- Required: `_todo`, `design`, `dry_run`, `expected_sha256`, `generate`, `job_id`, `node_ids`, `operation`, `patch`, `plan`, `region_id`, `scene`
-- Operations: 9
-
-| Parameter | Type | Description |
-|---|---|---|
-| `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
-| `design` | `object` |  |
-| `dry_run` | `boolean` | Validate or generate without writing |
-| `expected_sha256` | `string` | Current scene sha256 from scene_inspect; required for existing scene writes |
-| `generate` | `object` |  |
-| `job_id` | `string` | Active Game Maker job ID |
-| `node_ids` | `array` | scene_inspect only: return bounded details for these nodes and their bindings |
-| `operation` | `string` |  |
-| `patch` | `object` |  |
-| `plan` | `string` | Complete GamePlan object. Read inspect.plan_example, retain every required field, replace its example design and submit exact asset IDs from describe_asset.. Provide as a JSON object string. |
-| `region_id` | `string` | scene_inspect only: return bounded details for this region and its nodes |
-| `scene` | `object` |  |
-
-## `game_maker_validate`
-
-Validate the current build in the open Studio preview. scope startup (default) checks loading; gameplay/full also execute bounded input and state comparisons. Optional check_ids repeats up to 16 existing checks for repair feedback; targeted runs are never publishable. Missing observations never pass. The server requires full checks for 2D and guided 3D publication; repair at most three times across the job.
+Control the independent browser for this Studio job. open/reload build current files. logs returns build-tagged browser errors; screenshot captures the current viewport without resetting state. input accepts keyboard, mouse and waits. close releases the browser.
 
 - Tier: `rare`
-- Required: `_todo`, `check_ids`, `job_id`, `scope`
+- Required: `_todo`, `actions`, `operation`
+- Operations: 6
 
 | Parameter | Type | Description |
 |---|---|---|
 | `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
-| `check_ids` | `array` | Optional targeted repeat of existing checks; partial runs are never publishable |
-| `job_id` | `string` | Active Game Maker job ID |
-| `scope` | `string` |  |
+| `actions` | `array` |  |
+| `operation` | `string` |  |
+
+## `game_maker_project`
+
+Inspect project files, build, finish and publish, or request optional framework documentation/templates. finish ends the job only after a successful build.
+
+- Tier: `extended`
+- Required: `_todo`, `framework`, `job_id`, `operation`, `template`
+- Operations: 6
+
+| Parameter | Type | Description |
+|---|---|---|
+| `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
+| `framework` | `string` | reference: optional framework documentation; omit to inspect installed helpers |
+| `job_id` | `string` | Active job; omitted in Studio |
+| `operation` | `string` |  |
+| `template` | `string` | Optional template: minimal, shooter, platformer, topdown, blocks, board, three, fps, exploration, transport, flight, space, voxel. use_template replaces entry files; read existing work first. |
 
 ## `generate_image`
 

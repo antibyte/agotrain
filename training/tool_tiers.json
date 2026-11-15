@@ -227,7 +227,7 @@
     "fetch_discord",
     "fetch_email",
     "game_maker_asset",
-    "game_maker_validate",
+    "game_maker_preview",
     "get_skill_documentation",
     "list_discord_channels",
     "list_email_accounts",

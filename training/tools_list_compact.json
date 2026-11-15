@@ -2078,7 +2078,7 @@
   },
   {
     "name": "game_maker_asset",
-    "description": "Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d supply 1–64 exact asset_ids; only those models and dependencies are imported. Use three_example and local GLBs for 3D, phaser_example for sprites. Never guess paths, bones or clips. Import and generation require an accepted plan.",
+    "description": "Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d supply 1–64 exact asset_ids; only those models and dependencies are imported. Use three_example and local GLBs for 3D, phaser_example for sprites. Never guess paths, bones or clips. Import and generation are optional.",
     "required": [
       "_todo",
       "assembly_id",
@@ -2129,7 +2129,7 @@
   },
   {
     "name": "game_maker_file",
-    "description": "Search a literal query in one file or, without path, across game.json and the text sources under src/. Read bounded lines with full-file sha256, replace a unique block, or write a complete file. replace_many checks all 1–8 existing file edits before saving and builds once. Supply path for read, write and replace. Writes return written and build.ok separately. Managed vendor/dist paths are read-only.",
+    "description": "Search a literal query in one file or, without path, across editable project text files, including HTML, CSS, JS and local libraries. Read bounded lines with full-file sha256, replace a unique block, or write a complete file. replace_many atomically saves 1–8 edits. Writes only save; request project build or finish separately. Supply path for read, write and replace. Writes return written and sha256. Managed vendor/dist paths are read-only.",
     "required": [
       "_todo",
       "content",
@@ -2170,27 +2170,60 @@
     ]
   },
   {
-    "name": "game_maker_project",
-    "description": "Submit a short set_design (preferred), inspect examples, list files, or use the legacy full set_plan. scene_inspect accepts optional node_ids (up to 32) or region_id filters and returns only bounded node details and bindings. Planning must finish before code or asset mutations. Plans are internal and never player-facing.",
+    "name": "game_maker_preview",
+    "description": "Control the independent browser for this Studio job. open/reload build current files. logs returns build-tagged browser errors; screenshot captures the current viewport without resetting state. input accepts keyboard, mouse and waits. close releases the browser.",
     "required": [
       "_todo",
-      "design",
-      "dry_run",
-      "expected_sha256",
-      "generate",
+      "actions",
+      "operation"
+    ],
+    "tier": "rare",
+    "operations": [
+      {
+        "selector": "operation",
+        "value": "close"
+      },
+      {
+        "selector": "operation",
+        "value": "input"
+      },
+      {
+        "selector": "operation",
+        "value": "logs"
+      },
+      {
+        "selector": "operation",
+        "value": "open"
+      },
+      {
+        "selector": "operation",
+        "value": "reload"
+      },
+      {
+        "selector": "operation",
+        "value": "screenshot"
+      }
+    ]
+  },
+  {
+    "name": "game_maker_project",
+    "description": "Inspect project files, build, finish and publish, or request optional framework documentation/templates. finish ends the job only after a successful build.",
+    "required": [
+      "_todo",
+      "framework",
       "job_id",
-      "node_ids",
       "operation",
-      "patch",
-      "plan",
-      "region_id",
-      "scene"
+      "template"
     ],
     "tier": "extended",
     "operations": [
       {
         "selector": "operation",
-        "value": "get_plan"
+        "value": "build"
+      },
+      {
+        "selector": "operation",
+        "value": "finish"
       },
       {
         "selector": "operation",
@@ -2202,40 +2235,13 @@
       },
       {
         "selector": "operation",
-        "value": "scene_generate"
+        "value": "reference"
       },
       {
         "selector": "operation",
-        "value": "scene_inspect"
-      },
-      {
-        "selector": "operation",
-        "value": "scene_patch"
-      },
-      {
-        "selector": "operation",
-        "value": "scene_set"
-      },
-      {
-        "selector": "operation",
-        "value": "set_design"
-      },
-      {
-        "selector": "operation",
-        "value": "set_plan"
+        "value": "use_template"
       }
     ]
-  },
-  {
-    "name": "game_maker_validate",
-    "description": "Validate the current build in the open Studio preview. scope startup (default) checks loading; gameplay/full also execute bounded input and state comparisons. Optional check_ids repeats up to 16 existing checks for repair feedback; targeted runs are never publishable. Missing observations never pass. The server requires full checks for 2D and guided 3D publication; repair at most three times across the job.",
-    "required": [
-      "_todo",
-      "check_ids",
-      "job_id",
-      "scope"
-    ],
-    "tier": "rare"
   },
   {
     "name": "generate_image",

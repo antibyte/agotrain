@@ -70,12 +70,21 @@ def build_schedule(cat=None, cfg=None):
             kinds = kinds_all[kind_position:kind_position + per_language]
             kind_position += per_language
             positive = 0
+            manual_counts = Counter()
             for i, kind in enumerate(kinds):
                 primary = manuals[(positive + li * 37) % len(manuals)] if kind != "none" else None
-                if primary and split == "train" and positive >= 4 * len(manuals):
-                    debt = {mid: len(operations[mid]) - cursor[mid] for mid in manuals}
-                    if max(debt.values()) > 0:
-                        primary = max(manuals, key=lambda mid: (debt[mid], mid))
+                if primary and split == "train":
+                    # Connected secondary manuals also satisfy language coverage;
+                    # spend the freed primary slots on uncovered operations.
+                    minimum = cfg["minimum_manual_train"].get(language, 4)
+                    if manual_counts[primary] >= minimum:
+                        pending = next((mid for mid in manuals if manual_counts[mid] < minimum), None)
+                        if pending:
+                            primary = pending
+                        else:
+                            debt = {mid: len(operations[mid]) - cursor[mid] for mid in manuals}
+                            if max(debt.values()) > 0:
+                                primary = max(manuals, key=lambda mid: (debt[mid], mid))
                 selected = []
                 if primary:
                     positive += 1
@@ -87,6 +96,7 @@ def build_schedule(cat=None, cfg=None):
                         selected += rng.sample(choices, 1 + (i % 7 == 0) + (i % 17 == 0))
                 refs = []
                 for mid in selected:
+                    manual_counts[mid] += 1
                     if mid != primary and mid in REPORTING:
                         refs.append(REPORTING[mid])
                     else:
