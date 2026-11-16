@@ -2525,7 +2525,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/ansible.md",
-      "manual_snippet": "# ansible — Ansible Automation\n\nRun Ansible playbooks, ad-hoc commands, and inventory queries.\nTwo execution modes are supported — choose with `ansible.mode` in `config.yaml`:\n\n| Mode | How it works | When to use |\n|---|---|---|\n| `sidecar` (default) | Calls the Ansible HTTP sidecar API (`ansible.url`) | Docker / containerised deployments |\n| `local` | Runs `ansible` / `ansible-playbook` binaries directly on the host | Bare-metal / VM installs where Ansible is already installed |\n\n\u003e **Sidecar mode** requires the `ansible` container in `docker-compose.yml` plus matching `ansible.url` and `ansible.token`.\n\u003e **Local mode** requires `ansible` to be on the system `PATH` and `ansible.playbooks_dir` / `ansible.default_inventory` to be set.\n\nLocal mode requires the effective shell permission f…"
+      "manual_snippet": "# ansible — Ansible Automation\n\nLocal and sidecar inventories share the static-file restrictions below. Only the exact configured default may be outside the root. Inventory output excludes arbitrary variables and raw errors; child processes never inherit the API token. Existing sidecars must be rebuilt to advertise security policy 2. Read-only blocks all playbook runs, including check and dry-run: tasks can ignore Ansible check mode.\n\nRun Ansible playbooks, ad-hoc commands, and inventory queries.\nTwo execution modes are supported — choose with `ansible.mode` in `config.yaml`:\n\n| Mode | How it works | When to use |\n|---|---|---|\n| `sidecar` (default) | Calls the Ansible HTTP sidecar API (`ansible.url`) | Docker / containerised deployments |\n| `local` | Runs `ansible` / `ansible-playbook…"
     },
     {
       "name": "api_request",
@@ -5456,7 +5456,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/composio_call.md",
-      "manual_snippet": "# composio_call\n\n## Overview\n\n`composio_call` lets the agent search and use user-approved Composio toolkits through AuraGo's own policy gates. It is intentionally a single native tool entry point: do not expect every Composio tool to appear as an individual AuraGo tool.\n\nExecution requires available metadata identifying the requested tool and\ntoolkit. An unavailable lookup blocks execution; supplied toolkit names cannot\nreplace that evidence. Read-only mode always wins over explicit tool allowlists.\n\nUse it when the user wants to work through an external integration that has been selected in the Composio config UI, such as GitHub, Gmail, Slack, Notion, Google Calendar, or another Composio toolkit.\n\n## Operations\n\nList AuraGo-approved Composio capabilities:\n\n```json\n{\"action\":\"composio_call…"
+      "manual_snippet": "# composio_call\n\nExecution requires an ACTIVE account for the configured user and verified toolkit. A configured preferred_connected_account_id is binding. Without it, exactly one matching active account across all pages is required; ambiguity requires an explicit selection in Config. Model-supplied account IDs cannot override that binding.\n\n## Overview\n\n`composio_call` lets the agent search and use user-approved Composio toolkits through AuraGo's own policy gates. It is intentionally a single native tool entry point: do not expect every Composio tool to appear as an individual AuraGo tool.\n\nExecution requires available metadata identifying the requested tool and\ntoolkit. An unavailable lookup blocks execution; supplied toolkit names cannot\nreplace that evidence. Read-only mode always wins…"
     },
     {
       "name": "context_manager",
@@ -22337,7 +22337,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/home_assistant.md",
-      "manual_snippet": "# home_assistant — Smart Home Control\n\nControl Home Assistant devices and services via the HA REST API.\n\n\u003e **Requires** `home_assistant.enabled: true` and a valid Long-Lived Access Token stored in the Vault.\n\n## Operations\n\n### get_states\nRetrieve all entity states, optionally filtered by domain.\n\n```json\n{\"action\": \"home_assistant\", \"operation\": \"get_states\"}\n{\"action\": \"home_assistant\", \"operation\": \"get_states\", \"domain\": \"light\"}\n{\"action\": \"home_assistant\", \"operation\": \"get_states\", \"domain\": \"climate\"}\n```\n\nReturns: list of `{entity_id, state, friendly_name}` for each matching entity.\n\n---\n\n### get_state\nGet the full state of a single entity.\n\n```json\n{\"action\": \"home_assistant\", \"operation\": \"get_state\", \"entity_id\": \"light.living_room\"}\n{\"action\": \"home_assistant\", \"operation\": …"
+      "manual_snippet": "# home_assistant — Smart Home Control\n\nThe lock, alarm_control_panel and cover domains always require an explicit full service entry in allowed_services. home_assistant.readonly defaults to false; enabling it blocks every service call, including explicitly allowed services.\n\nControl Home Assistant devices and services via the HA REST API.\n\n\u003e **Requires** `home_assistant.enabled: true` and a valid Long-Lived Access Token stored in the Vault.\n\n## Operations\n\n### get_states\nRetrieve all entity states, optionally filtered by domain.\n\n```json\n{\"action\": \"home_assistant\", \"operation\": \"get_states\"}\n{\"action\": \"home_assistant\", \"operation\": \"get_states\", \"domain\": \"light\"}\n{\"action\": \"home_assistant\", \"operation\": \"get_states\", \"domain\": \"climate\"}\n```\n\nReturns: list of `{entity_id, state, frie…"
     },
     {
       "name": "homepage_deploy",
@@ -25138,7 +25138,7 @@
             ]
           },
           "private": {
-            "description": "Create a private repository when writes are enabled.",
+            "description": "Repository visibility for create_repo. Omitted or null means private; false requires huggingface.allow_publish.",
             "type": [
               "boolean",
               "null"
@@ -25399,7 +25399,7 @@
             "type": "string"
           },
           "private": {
-            "description": "Create a private repository when writes are enabled.",
+            "description": "Repository visibility for create_repo. Omitted or null means private; false requires huggingface.allow_publish.",
             "type": "boolean"
           },
           "query": {
@@ -25685,7 +25685,7 @@
           ]
         },
         "private": {
-          "description": "Create a private repository when writes are enabled.",
+          "description": "Repository visibility for create_repo. Omitted or null means private; false requires huggingface.allow_publish.",
           "type": [
             "boolean",
             "null"
@@ -25904,7 +25904,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/huggingface.md",
-      "manual_snippet": "# Hugging Face\n\nUse the `huggingface` tool for Hugging Face platform workflows, not only model inference.\n\nUse literal canonical repository IDs. Writes require `namespace/repository`;\nencoded IDs, traversal segments, backslashes and ambiguous IDs are rejected.\nAuthenticated API redirects remain at the configured origin. File downloads\nmay follow public HTTPS redirects without forwarding the Vault token.\n\nSupported read operations include Hub discovery (`search_models`, `get_model`, `search_datasets`, `get_dataset`, `search_spaces`, `get_space`, `list_files`), bounded workspace downloads, Dataset Viewer rows/search/filter/parquet/statistics, Papers, and Job status/log inspection with bounded snapshots via `tail`. Job inspection requires a Vault token and `allow_jobs=true`, but remains avail…"
+      "manual_snippet": "# Hugging Face\n\nUse the `huggingface` tool for Hugging Face platform workflows, not only model inference.\n\nUse literal canonical repository IDs. Writes require `namespace/repository`;\nencoded IDs, traversal segments, backslashes and ambiguous IDs are rejected.\n\n`create_repo` defaults to private when `private` is omitted or null. Explicit\n`private: false` requires `huggingface.allow_publish`. Uploads and discussion\nmutations check the repository visibility first: public targets require that\nsame grant; unknown visibility blocks the mutation. Read-only and write gates\nstill apply. The publication grant defaults off, including existing configs.\n\nAuthenticated API redirects remain at the configured origin. File downloads\nmay follow public HTTPS redirects without forwarding the Vault token.\n\nSu…"
     },
     {
       "name": "image_processing",
@@ -46021,7 +46021,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/obsidian.md",
-      "manual_snippet": "# Obsidian Tool\n\nInteract with an Obsidian vault using the Local REST API plugin.\n\n## Operations\n\n### Reading\n- `health` — Check API connectivity and version\n- `list_files` — List files/folders (optional: `directory`)\n- `read_note` — Read a note (required: `path`; optional: `target_type`, `target` for sub-document)\n- `document_map` — Get heading/block structure of a note (required: `path`)\n- `list_tags` — List all tags with usage counts\n- `list_commands` — List all available Obsidian commands\n\n### Searching\n- `search` — Full-text search (required: `query`; optional: `context_length`)\n- `search_dataview` — Dataview DQL query (required: `query`)\n\n### Writing\n- `create_note` — Create a new note (required: `path`, `content`)\n- `update_note` — Replace entire note content (re…"
+      "manual_snippet": "# Obsidian Tool\n\nArbitrary execute_command operations always require obsidian.allow_destructive, because installed commands may mutate or delete notes. Read-only still denies them. Fixed read/open-note operations keep their own policy.\n\nInteract with an Obsidian vault using the Local REST API plugin.\n\n## Operations\n\n### Reading\n- `health` — Check API connectivity and version\n- `list_files` — List files/folders (optional: `directory`)\n- `read_note` — Read a note (required: `path`; optional: `target_type`, `target` for sub-document)\n- `document_map` — Get heading/block structure of a note (required: `path`)\n- `list_tags` — List all tags with usage counts\n- `list_commands` — List all available Obsidian commands\n\n### Searching\n- `search` — Full-text search (required: `query`; opt…"
     },
     {
       "name": "office_document",
@@ -47491,7 +47491,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/onedrive.md",
-      "manual_snippet": "# OneDrive (`onedrive`)\n\nInteract with Microsoft OneDrive cloud storage. List, read, upload, search, delete, move, copy files and folders, check quota, and create share links.\n\n## Operations\n\n| Operation | Description |\n|-----------|-------------|\n| `list` | List files in a directory |\n| `info` | Get file/folder metadata |\n| `read` | Read text file content (max 512 KB) |\n| `download` | Download file content |\n| `search` | Search for files |\n| `quota` | Check storage quota |\n| `upload` | Upload a text file (`write` is alias) |\n| `mkdir` | Create a new folder |\n| `delete` | Delete a file or folder |\n| `move` | Move a file or folder |\n| `copy` | Copy a file or folder |\n| `share` | Create anonymous view-only sharing link |\n\n## Parameters\n\n| Parameter | Type | Required | Description |\n|--------…"
+      "manual_snippet": "# OneDrive (`onedrive`)\n\nInteract with Microsoft OneDrive cloud storage. List, read, upload, search, delete, move, copy files and folders, check quota, and create share links.\n\nAnonymous `share` requires `onedrive.allow_public_share` (default false) and\nread-only mode must be off. OAuth refresh reuses the existing grant without\nrequesting additional scopes; increased Microsoft permissions require signing in again.\n\n## Operations\n\n| Operation | Description |\n|-----------|-------------|\n| `list` | List files in a directory |\n| `info` | Get file/folder metadata |\n| `read` | Read text file content (max 512 KB) |\n| `download` | Download file content |\n| `search` | Search for files |\n| `quota` | Check storage quota |\n| `upload` | Upload a text file (`write` is alias) |\n| `mkdir` | Create a new f…"
     },
     {
       "name": "openscad_render",
@@ -52720,7 +52720,7 @@
       },
       "tier": "extended",
       "manual_path": "prompts/tools_manuals/question_user.md",
-      "manual_snippet": "# question_user\n\nUse `question_user` when you need the user to choose from explicit options before you can continue. It blocks until the user answers or the timeout expires.\n\nDo not use it for general chat or open-ended questions unless `allow_free_text` is enabled. For simple clarifying questions without choices, ask in plain text.\n\n## Parameters\n\n- `question` (required): The question shown to the user.\n- `options` (required): At least two objects with `label` and `value`. `description` is optional.\n- `allow_free_text` (optional): If true, the user may type a custom answer instead of choosing an option.\n- `timeout_seconds` (optional): Defaults to 120 seconds in webchat and 20 seconds in text channels.\n\n## Response\n\nOption selection:\n\n```json\n{\"status\":\"ok\",\"selected\":\"option_value\"}\n```\n\n…"
+      "manual_snippet": "# question_user\n\nUse `question_user` when you need the user to choose from explicit options before you can continue. It blocks until the user answers or the timeout expires.\n\nDo not use it for general chat or open-ended questions unless `allow_free_text` is enabled. For simple clarifying questions without choices, ask in plain text.\n\n## Parameters\n\n- `question` (required): The question shown to the user.\n- `options` (required): At least two objects with `label` and `value`. `description` is optional.\n- `allow_free_text` (optional): If true, the user may type a custom answer instead of choosing an option.\n- `timeout_seconds` (optional): Defaults to 120 seconds in webchat and 20 seconds in text channels.\n\n## Response\n\nOption selection:\n\n```json\n{\"question_id\":\"unique-question-id\",\"status\":\"o…"
     },
     {
       "name": "read_tool_output",
@@ -59632,7 +59632,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/sql_query.md",
-      "manual_snippet": "# SQL Query Tool Manual\n\n## Tool Name: `sql_query`\n\n## Purpose\nExecute SQL queries against registered external database connections. Supports PostgreSQL, MySQL/MariaDB, and SQLite databases. Each connection has granular permissions (read/write/change/delete) that are enforced per query.\n\n## Operations\n\n### `query`\nExecute a SQL statement against a database connection.\n- **connection_name** (required): Name of the registered database connection.\n- **sql_query** (required): SQL statement to execute.\n- Only single statements allowed (no semicolon-separated chains).\n- Permissions are checked: SELECT requires read, INSERT requires write, UPDATE requires change, DELETE requires delete permission.\n- Results are limited to the configured maximum rows (default: 1000).\n\n### `describe`\nGet the column…"
+      "manual_snippet": "# SQL Query Tool Manual\n\nCompound mutations require every applicable grant: insert/upsert updates need write plus change; replacements need delete as well as the underlying write/change permission. DROP, TRUNCATE and destructive DDL also require delete. Ordinary INSERT and ON CONFLICT DO NOTHING retain write-only admission. These checks use the dialect-normalized SQL structure, never raw keyword substring matching.\n\n## Tool Name: `sql_query`\n\n## Purpose\nExecute SQL queries against registered external database connections. Supports PostgreSQL, MySQL/MariaDB, and SQLite databases. Each connection has granular permissions (read/write/change/delete) that are enforced per query.\n\n## Operations\n\n### `query`\nExecute a SQL statement against a database connection.\n- **connection_name** (required): …"
     },
     {
       "name": "storymaker",
@@ -59994,7 +59994,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/storymaker.md",
-      "manual_snippet": "# Storymaker (explainer videos)\n\nUse `storymaker` when the user wants an explainer video from a topic. An isolated agent writes the story in the background in the Storymaker desktop app. This tool starts and follows that job; you never write scenes yourself.\n\nPass visual requirements in topic/instruction: the isolated author has bundled references for movement, speech cues, camera, timing/easing, highlights and sound, plus restricted code-scene effects with revision-safe source editing. It uses the existing catalog and sandbox; raw PixiJS/GSAP, unsupported filters and code-scene dialogue/lip-sync are unavailable. Do not promise those effects or verified pixel layout.\n\n## Operations\n\n- `create` with `topic` (1-2000 characters) starts a job and returns `project_id`, `job_id`, `state` and `et…"
+      "manual_snippet": "# Storymaker (explainer videos)\n\nUse `storymaker` when the user wants an explainer video from a topic. An isolated agent writes the story in the background in the Storymaker desktop app. This tool starts and follows that job; you never write scenes yourself.\n\nPass visual requirements in topic/instruction: the isolated author plans relevant catalog assets and supporting objects, searches concrete motifs and, when none fits, creates SVG path illustrations with the restricted drawing API. Its bundled references include executable asset-composition and effects examples, speech cues, camera, timing/easing, highlights and sound. Custom SVG paths are saved in revision-bound scene source, not imported as arbitrary SVG files. Speaking actors retain storyboard lip-sync; custom illustration scenes us…"
     },
     {
       "name": "system_metrics",
@@ -60263,7 +60263,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/tailscale.md",
-      "manual_snippet": "# tailscale — Tailscale VPN Management\n\nInspect and manage your Tailscale network via the Tailscale API v2.\n\n\u003e **Requires** `tailscale.enabled: true` and a Tailscale API key (`tskey-api-…`) in `config.yaml` under `tailscale.api_key` or `TAILSCALE_API_KEY` env var.\n\u003e The `tailscale.tailnet` field is optional — use `\"-\"` or leave blank for the default/personal tailnet.\n\n---\n\n## Operations\n\n### devices\nList all devices in the tailnet with their Tailscale IPs and online status.\n\n```json\n{\"action\": \"tailscale\", \"operation\": \"devices\"}\n{\"action\": \"tailscale\", \"operation\": \"list\"}\n```\n\nReturns: `{count, devices: [{id, hostname, name, addresses, os, last_seen, online}]}`\n\n---\n\n### device\nGet full details for a specific device by hostname, MagicDNS name, Tailscale IP, or node ID.\n\n```json\n{\"a…"
+      "manual_snippet": "# tailscale — Tailscale VPN Management\n\nDirect device IDs must be numeric IDs or supported stable node IDs. Path separators, query/fragment/control characters and percent-encoded input are refused. Hostname/IP lookup remains available and validates the returned ID before building a request path.\n\nInspect and manage your Tailscale network via the Tailscale API v2.\n\n\u003e **Requires** `tailscale.enabled: true` and a Tailscale API key (`tskey-api-…`) in `config.yaml` under `tailscale.api_key` or `TAILSCALE_API_KEY` env var.\n\u003e The `tailscale.tailnet` field is optional — use `\"-\"` or leave blank for the default/personal tailnet.\n\n---\n\n## Operations\n\n### devices\nList all devices in the tailnet with their Tailscale IPs and online status.\n\n```json\n{\"action\": \"tailscale\", \"operation\": \"devices\"}\n…"
     },
     {
       "name": "telnyx_call",
@@ -63307,7 +63307,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/vercel.md",
-      "manual_snippet": "# Vercel (`vercel`)\n\nManage Vercel projects, deployments, environment variables, domains, and aliases via the Vercel REST API.\n\n## Operations\n\n| Operation | Description |\n|-----------|-------------|\n| `check_connection` | Test Vercel API connectivity |\n| `list_projects` | List all projects in the account/team |\n| `get_project` | Get detailed project information |\n| `create_project` | Create a new Vercel project |\n| `update_project` | Update project settings |\n| `list_deployments` | List recent deployments for a project |\n| `get_deployment` | Get details about a specific deployment |\n| `rollback` | Roll back to a previous deployment |\n| `cancel_deploy` | Cancel a building deployment |\n| `list_env` | List project environment variables |\n| `get_env` | Get a specific environment variable |\n| `…"
+      "manual_snippet": "# Vercel (`vercel`)\n\nHomepage deployments to existing projects require vercel.default_project_id starting with prj_ and the matching team_id for team projects. Returned project/account IDs are verified and passed to the CLI. There is no folder-name fallback. New projects require allow_project_management and an explicit new name; conflicts fail without adopting another project. Bind the returned ID in Config for subsequent deployments.\n\nManage Vercel projects, deployments, environment variables, domains, and aliases via the Vercel REST API.\n\n## Operations\n\n| Operation | Description |\n|-----------|-------------|\n| `check_connection` | Test Vercel API connectivity |\n| `list_projects` | List all projects in the account/team |\n| `get_project` | Get detailed project information |\n| `create_proje…"
     },
     {
       "name": "video_download",

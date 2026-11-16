@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "schema_sha256": "14fb2f4aa5b04e2bfa215596ab1e88385e73b4a644bc1555f803f9961ebe662a",
+  "schema_sha256": "de8d1d29874ddf6fcf59c4ce07bcdbee36187e0d3f4d97dfde542b13a96a5d5d",
   "tools": {
     "treg_call": {
       "default_arguments": {

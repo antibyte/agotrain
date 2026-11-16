@@ -1943,7 +1943,7 @@ Use Hugging Face as a platform integration: discover Hub models, datasets and Sp
 | `operation` | `string` | Hugging Face operation. |
 | `paper_id` | `string` | Hugging Face paper ID. |
 | `path` | `string` | Repository file path. |
-| `private` | `boolean` | Create a private repository when writes are enabled. |
+| `private` | `boolean` | Repository visibility for create_repo. Omitted or null means private; false requires huggingface.allow_publish. |
 | `query` | `string` | Search query for Hub or Papers. |
 | `repo_id` | `string` | Hugging Face repository ID such as org/name. |
 | `repo_type` | `string` | Repository type: model, dataset, or space. |
