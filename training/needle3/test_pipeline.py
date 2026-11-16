@@ -14,7 +14,7 @@ from .common import canonical, catalog, config, digest, inference_query, write_j
 from .data import expand_group, validate_row, corpus_report
 from .evaluate import metrics, claim_final_test, paired_f2_advantage
 from .retrieval import CatalogSearch, choose_k, reciprocal_rank
-from .schedule import allocation, build_schedule, summary
+from .schedule import REPORTING, allocation, build_schedule, summary
 from .serialization import validate_output, schemas
 
 
@@ -51,6 +51,14 @@ class PipelineTests(unittest.TestCase):
         for m in self.cat["manuals"]:
             for lang in self.cfg["languages"]:
                 self.assertGreaterEqual(counts[m["id"], lang], self.cfg["minimum_manual_train"].get(lang, 4), (m["id"], lang))
+
+    def test_reporting_secondaries_match_current_manual_operations(self):
+        tools = {tool["name"]: tool for tool in self.cat["tools"]}
+        for manual_id, reference in REPORTING.items():
+            tool = tools[reference["tool"]]
+            self.assertEqual(tool["manual_id"], manual_id)
+            self.assertIn({key: value for key, value in reference.items() if key != "tool"},
+                          tool.get("operations") or [{"selector": "", "value": ""}])
 
     def test_manual_coverage_does_not_assume_secondary_examples(self):
         cfg = copy.deepcopy(self.cfg)

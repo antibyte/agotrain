@@ -356,6 +356,32 @@
     ]
   },
   {
+    "name": "beszel",
+    "description": "Read connected Beszel systems and latest host/container metrics, including timestamps and stale-data indicators. No administration or alerts.",
+    "required": [
+      "_todo",
+      "limit",
+      "offset",
+      "operation",
+      "system_id"
+    ],
+    "tier": "extended",
+    "operations": [
+      {
+        "selector": "operation",
+        "value": "container_metrics"
+      },
+      {
+        "selector": "operation",
+        "value": "host_metrics"
+      },
+      {
+        "selector": "operation",
+        "value": "list_systems"
+      }
+    ]
+  },
+  {
     "name": "bluetooth",
     "description": "Discover and control Bluetooth devices through the detected Linux BlueZ adapter. Pairing and connection operations appear only when write access is enabled; audio operations appear only when a usable per-stream PipeWire or PulseAudio backend is enabled.",
     "required": [
@@ -1617,6 +1643,33 @@
       {
         "selector": "operation",
         "value": "grep_recursive"
+      }
+    ]
+  },
+  {
+    "name": "filebrowser",
+    "description": "Read the connected FileBrowser source. Small text is returned inline; larger/binary files are copied to a new Shared path when file publication is allowed. No changes to source files.",
+    "required": [
+      "_todo",
+      "limit",
+      "offset",
+      "operation",
+      "path",
+      "query"
+    ],
+    "tier": "extended",
+    "operations": [
+      {
+        "selector": "operation",
+        "value": "list"
+      },
+      {
+        "selector": "operation",
+        "value": "read"
+      },
+      {
+        "selector": "operation",
+        "value": "search"
       }
     ]
   },
@@ -6200,6 +6253,28 @@
     ]
   },
   {
+    "name": "node_red",
+    "description": "List existing Node-RED flow names and allowed Inject nodes, or trigger one. A trigger acknowledges acceptance, not completion. No flow editing or runtime deployment.",
+    "required": [
+      "_todo",
+      "limit",
+      "node_id",
+      "offset",
+      "operation"
+    ],
+    "tier": "extended",
+    "operations": [
+      {
+        "selector": "operation",
+        "value": "list_flows"
+      },
+      {
+        "selector": "operation",
+        "value": "trigger"
+      }
+    ]
+  },
+  {
     "name": "obsidian",
     "description": "Interact with an Obsidian vault via the Local REST API plugin. Read, create, update, search, and manage notes in Obsidian. Supports sub-document targeting (headings, blocks, frontmatter), periodic notes (daily, weekly, monthly), full-text and Dataview DQL search, tag listing, command execution, and document structure maps.",
     "required": [
@@ -6386,6 +6461,34 @@
       {
         "selector": "operation",
         "value": "write"
+      }
+    ]
+  },
+  {
+    "name": "olivetin",
+    "description": "List allowed OliveTin actions, execute a predefined action, or inspect its execution. Unknown outcomes must not be retried automatically.",
+    "required": [
+      "_todo",
+      "action_id",
+      "arguments",
+      "execution_id",
+      "limit",
+      "offset",
+      "operation"
+    ],
+    "tier": "extended",
+    "operations": [
+      {
+        "selector": "operation",
+        "value": "execute"
+      },
+      {
+        "selector": "operation",
+        "value": "get_execution"
+      },
+      {
+        "selector": "operation",
+        "value": "list_actions"
       }
     ]
   },
@@ -7787,6 +7890,36 @@
       {
         "selector": "operation",
         "value": "query"
+      }
+    ]
+  },
+  {
+    "name": "stirling_pdf",
+    "description": "Process saved PDFs through the connected Stirling API. Outputs use new Shared paths; originals stay unchanged. Signing separately requires the administrator-approved server certificate; no private keys or certificate management.",
+    "required": [
+      "_todo",
+      "files",
+      "languages",
+      "operation",
+      "pages"
+    ],
+    "tier": "extended",
+    "operations": [
+      {
+        "selector": "operation",
+        "value": "cert_sign"
+      },
+      {
+        "selector": "operation",
+        "value": "merge"
+      },
+      {
+        "selector": "operation",
+        "value": "ocr"
+      },
+      {
+        "selector": "operation",
+        "value": "split"
       }
     ]
   },
@@ -9978,6 +10111,26 @@
       {
         "selector": "operation",
         "value": "video_info"
+      }
+    ]
+  },
+  {
+    "name": "ziro_export",
+    "description": "Export saved KiCad projects below Shared in an isolated KiCad 10 container. Produces a new KiCad netlist or a ZIP with Gerber-X2, Excellon drill files and a manifest. Never includes unsaved editor drafts or changes sources.",
+    "required": [
+      "_todo",
+      "operation",
+      "path"
+    ],
+    "tier": "extended",
+    "operations": [
+      {
+        "selector": "operation",
+        "value": "manufacturing"
+      },
+      {
+        "selector": "operation",
+        "value": "netlist"
       }
     ]
   }

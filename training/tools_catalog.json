@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
   "source": "aurago internal/agent.BuildNativeToolSchemaSnapshot.StrictSchemas (all feature flags enabled)",
-  "tool_count": 245,
-  "operation_count": 1469,
+  "tool_count": 251,
+  "operation_count": 1486,
   "call_format": "OpenAI-compatible native function calling with assistant tool_calls and role=tool results linked by tool_call_id.",
   "tools": [
     {
@@ -781,7 +781,7 @@
       },
       "tier": "extended",
       "manual_path": "prompts/tools_manuals/adguard.md",
-      "manual_snippet": "# AdGuard Home (`adguard`)\n\nManage AdGuard Home DNS server: filtering, rewrites, clients, DHCP, and statistics.\n\n## Operations\n\n| Operation | Description |\n|-----------|-------------|\n| `status` | Server status |\n| `stats` | Aggregated statistics |\n| `stats_top` | Top clients/domains |\n| `query_log` | DNS query log |\n| `filtering_status` | Filter list status |\n| `filtering_toggle` | Enable/disable filtering |\n| `filtering_add_url` | Add filter list URL |\n| `filtering_remove_url` | Remove filter list |\n| `filtering_set_rules` | Set custom filtering rules |\n| `rewrite_list` | List DNS rewrites |\n| `rewrite_add` | Add DNS rewrite |\n| `rewrite_delete` | Remove DNS rewrite |\n| `blocked_services_list` | List blocked services |\n| `blocked_services_set` | Set blocked services |\n| `clients` | List …"
+      "manual_snippet": "# AdGuard Home (`adguard`)\n\nManage AdGuard Home DNS server: filtering, rewrites, clients, DHCP, and statistics.\n\nStore installations connect through **Connect to agent** after AdGuard setup.\nCredentials stay in the existing Vault entry. Initial access is read-only;\nexecution needs a separate grant. Disabled, unverified or stopped Store bindings\nreject calls, including older agent snapshots. Ask the administrator to test the\nconnection instead of bypassing a rejected binding with shell or raw HTTP.\n\n## Operations\n\n| Operation | Description |\n|-----------|-------------|\n| `status` | Server status |\n| `stats` | Aggregated statistics |\n| `stats_top` | Top clients/domains |\n| `query_log` | DNS query log |\n| `filtering_status` | Filter list status |\n| `filtering_toggle` | Enable/disable filterin…"
     },
     {
       "name": "agentmail_drafts",
@@ -2851,6 +2851,163 @@
       ],
       "manual_path": "prompts/tools_manuals/archive.md",
       "manual_snippet": "# Tool: `archive`\n\n## Purpose\nCreate, extract, or list ZIP and TAR.GZ/TGZ archives. Uses Go's standard library — no external dependencies.\n\n## When to Use\n- Bundle multiple files into a single archive for transfer or backup.\n- Extract received archives to inspect or process their contents.\n- List archive contents without extracting to check what's inside.\n\n## Parameters\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `operation` | string | ✅ | `create`, `extract`, or `list` |\n| `path` | string | ✅ | Path to the archive file (target for create, source for extract/list) |\n| `destination` | string | ❌ | Target directory (extraction dest or source dir for create) |\n| `source_files` | string | ❌ | JSON array of specific file paths to inclu…"
+    },
+    {
+      "name": "beszel",
+      "description": "Read connected Beszel systems and latest host/container metrics, including timestamps and stale-data indicators. No administration or alerts.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "description": "Page size (default 25).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "offset": {
+            "description": "Page offset (default 0).",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "operation": {
+            "enum": [
+              "list_systems",
+              "host_metrics",
+              "container_metrics"
+            ],
+            "type": "string"
+          },
+          "system_id": {
+            "description": "Beszel system ID, required for host_metrics and container_metrics.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "_todo",
+          "limit",
+          "offset",
+          "operation",
+          "system_id"
+        ],
+        "type": "object"
+      },
+      "argument_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Page size (default 25).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Page offset (default 0).",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "operation": {
+            "enum": [
+              "list_systems",
+              "host_metrics",
+              "container_metrics"
+            ],
+            "type": "string"
+          },
+          "system_id": {
+            "description": "Beszel system ID, required for host_metrics and container_metrics.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "type": "object"
+      },
+      "required": [
+        "_todo",
+        "limit",
+        "offset",
+        "operation",
+        "system_id"
+      ],
+      "properties": {
+        "_todo": {
+          "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limit": {
+          "description": "Page size (default 25).",
+          "maximum": 50,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "offset": {
+          "description": "Page offset (default 0).",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "operation": {
+          "enum": [
+            "list_systems",
+            "host_metrics",
+            "container_metrics"
+          ],
+          "type": "string"
+        },
+        "system_id": {
+          "description": "Beszel system ID, required for host_metrics and container_metrics.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "tier": "extended",
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "container_metrics"
+        },
+        {
+          "selector": "operation",
+          "value": "host_metrics"
+        },
+        {
+          "selector": "operation",
+          "value": "list_systems"
+        }
+      ],
+      "manual_path": "prompts/tools_manuals/beszel.md",
+      "manual_snippet": "# Beszel (`beszel`)\n\nRead the connected Beszel hub using its normal user account. No administration,\nalert creation, container commands or additional monitoring loop is available.\n\n| Operation | Arguments | Result |\n|---|---|---|\n| `list_systems` | optional `limit` (1–50), `offset` | System IDs, names and status |\n| `host_metrics` | `system_id` | Latest one-minute host sample |\n| `container_metrics` | `system_id` | Latest one-minute container samples |\n\nEvery sample includes a timestamp and `stale` indicator (older than five minutes,\nmissing or invalid time). Never describe stale samples as live measurements.\nHost legacy memory/disk values use GiB, container memory MiB; byte fields and\npercentage fields have explicit units in the result.\n\n```json\n{\"action\":\"beszel\",\"operation\":\"list_syst…"
     },
     {
       "name": "bluetooth",
@@ -11428,6 +11585,183 @@
       ],
       "manual_path": "prompts/tools_manuals/file_search.md",
       "manual_snippet": "## Tool: File Search (`file_search`)\n\nSearch for text patterns inside files or find files by name within the workspace. Results are returned as structured JSON.\n\n### Operations\n\n| Operation | Description | Required Parameters |\n|---|---|---|\n| `grep` | Search a single file for a regex pattern | `pattern`, `file_path` |\n| `grep_recursive` | Search files matching a glob for a regex pattern | `pattern`, `glob` |\n| `find` | Find files by name matching a glob pattern | `glob` |\n\n### Parameters\n\n| Parameter | Description |\n|---|---|\n| `pattern` | Regex pattern to search for (grep/grep_recursive) |\n| `file_path` | File path relative to `agent_workspace/workdir` (alias `path`) |\n| `glob` | One or more glob patterns. Match against relative paths for recursive operations. Separate multiple globs wit…"
+    },
+    {
+      "name": "filebrowser",
+      "description": "Read the connected FileBrowser source. Small text is returned inline; larger/binary files are copied to a new Shared path when file publication is allowed. No changes to source files.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "description": "Page size (default 25).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "offset": {
+            "description": "Page offset (default 0).",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "operation": {
+            "enum": [
+              "list",
+              "search",
+              "read"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "description": "Path within the administrator-selected FileBrowser source (default root for list).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "query": {
+            "description": "Literal filename search term, required for search.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "_todo",
+          "limit",
+          "offset",
+          "operation",
+          "path",
+          "query"
+        ],
+        "type": "object"
+      },
+      "argument_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Page size (default 25).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Page offset (default 0).",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "operation": {
+            "enum": [
+              "list",
+              "search",
+              "read"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "description": "Path within the administrator-selected FileBrowser source (default root for list).",
+            "type": "string"
+          },
+          "query": {
+            "description": "Literal filename search term, required for search.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "type": "object"
+      },
+      "required": [
+        "_todo",
+        "limit",
+        "offset",
+        "operation",
+        "path",
+        "query"
+      ],
+      "properties": {
+        "_todo": {
+          "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limit": {
+          "description": "Page size (default 25).",
+          "maximum": 50,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "offset": {
+          "description": "Page offset (default 0).",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "operation": {
+          "enum": [
+            "list",
+            "search",
+            "read"
+          ],
+          "type": "string"
+        },
+        "path": {
+          "description": "Path within the administrator-selected FileBrowser source (default root for list).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "query": {
+          "description": "Literal filename search term, required for search.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "tier": "extended",
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "list"
+        },
+        {
+          "selector": "operation",
+          "value": "read"
+        },
+        {
+          "selector": "operation",
+          "value": "search"
+        }
+      ],
+      "manual_path": "prompts/tools_manuals/filebrowser.md",
+      "manual_snippet": "# FileBrowser (`filebrowser`)\n\nRead the administrator-selected source of the Store's FileBrowser Quantum.\nEvery call rechecks the dedicated API user's sole source and View/Download-only\nrights. Admin, sharing and source mutation permissions are refused. There is no\nvolume mount into the agent workspace and no source selector in tool arguments.\n\n| Operation | Arguments | Result |\n|---|---|---|\n| `list` | optional `path`, `limit` (1–50), `offset` | Directory entries without access tokens |\n| `search` | `query`, optional `limit` | Literal filename matches in the selected source |\n| `read` | `path` | Small UTF-8 content, or a new Shared file for binary/larger content |\n\n```json\n{\"action\":\"filebrowser\",\"operation\":\"search\",\"query\":\"invoice\"}\n```\n\n```json\n{\"action\":\"filebrowser\",\"operation\":\"r…"
     },
     {
       "name": "filesystem",
@@ -45585,6 +45919,156 @@
       "manual_snippet": "# Local network shares\n\nInspect and manage SMB and NFS server shares on the local AuraGo host. The tool\nis registered only when the saved configuration is enabled and at least one\nprotocol is readable. Its operation enum is reduced at runtime to the actions\npermitted by both policy and host capabilities.\n\n## Operations\n\n- `status`: Return the passive SMB/NFS capability snapshot and allowed-root\n  availability.\n- `list`: List visible file shares inside allowed roots. Optional `protocol` and\n  `managed` filters are supported.\n- `get`: Return one share by stable `id`.\n- `create`: Create an AuraGo-managed share for an existing directory.\n- `update`: Change only `comment`, `read_only`, and access settings.\n- `delete`: Remove only the share definition. It never removes the directory or\n  any fil…"
     },
     {
+      "name": "node_red",
+      "description": "List existing Node-RED flow names and allowed Inject nodes, or trigger one. A trigger acknowledges acceptance, not completion. No flow editing or runtime deployment.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "description": "Page size (default 25).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "node_id": {
+            "description": "Administratively allowed Inject ID, required for trigger; uses the node's existing payload.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "offset": {
+            "description": "Page offset (default 0).",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "operation": {
+            "enum": [
+              "list_flows",
+              "trigger"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "_todo",
+          "limit",
+          "node_id",
+          "offset",
+          "operation"
+        ],
+        "type": "object"
+      },
+      "argument_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Page size (default 25).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "node_id": {
+            "description": "Administratively allowed Inject ID, required for trigger; uses the node's existing payload.",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Page offset (default 0).",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "operation": {
+            "enum": [
+              "list_flows",
+              "trigger"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "type": "object"
+      },
+      "required": [
+        "_todo",
+        "limit",
+        "node_id",
+        "offset",
+        "operation"
+      ],
+      "properties": {
+        "_todo": {
+          "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limit": {
+          "description": "Page size (default 25).",
+          "maximum": 50,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "node_id": {
+          "description": "Administratively allowed Inject ID, required for trigger; uses the node's existing payload.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "offset": {
+          "description": "Page offset (default 0).",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "operation": {
+          "enum": [
+            "list_flows",
+            "trigger"
+          ],
+          "type": "string"
+        }
+      },
+      "tier": "extended",
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "list_flows"
+        },
+        {
+          "selector": "operation",
+          "value": "trigger"
+        }
+      ],
+      "manual_path": "prompts/tools_manuals/node_red.md",
+      "manual_snippet": "# Node-RED (`node_red`)\n\nUse an explicitly connected Store instance to inspect flow names and allowed\nInject nodes. Never substitute shell, raw HTTP, deployment or flow editing when\nthe connection or execution grant is unavailable.\n\n| Operation | Arguments | Result |\n|---|---|---|\n| `list_flows` | optional `limit` (1–50, default 25), `offset` | Flow IDs/names and administratively allowed Inject IDs/names |\n| `trigger` | `node_id` | Acceptance only; the flow may still be running or fail later |\n\n```json\n{\"action\":\"node_red\",\"operation\":\"list_flows\"}\n```\n\n```json\n{\"action\":\"node_red\",\"operation\":\"trigger\",\"node_id\":\"inject-backup\"}\n```\n\nTriggers use the Inject node's saved payload. Payload overrides, flow changes,\nruntime restarts and arbitrary nodes are unavailable. An uncertain response …"
+    },
+    {
       "name": "obsidian",
       "description": "Interact with an Obsidian vault via the Local REST API plugin. Read, create, update, search, and manage notes in Obsidian. Supports sub-document targeting (headings, blocks, frontmatter), periodic notes (daily, weekly, monthly), full-text and Dataview DQL search, tag listing, command execution, and document structure maps.",
       "parameters": {
@@ -47065,6 +47549,260 @@
       ],
       "manual_path": "prompts/tools_manuals/office_workbook.md",
       "manual_snippet": "# office_workbook\n\nUse `office_workbook` for agent-safe spreadsheet work inside AuraGo's virtual desktop workspace. It reads and writes `.xlsx`, `.xlsm`, and `.csv` through AuraGo's Go Office backend; XLSX persistence uses Excelize behind a structured workbook JSON model.\n\nThe tool requires `tools.office_workbook.enabled`, `virtual_desktop.enabled`, and `virtual_desktop.allow_agent_control`. Paths are jailed to `virtual_desktop.workspace_dir`; do not expose secrets in spreadsheet contents unless the user explicitly asked for that data.\n\nIf `tools.office_workbook.readonly` is enabled, only `read` and `evaluate_formula` are allowed. `write`, `set_cell`, `set_range`, `export`, and `insert_image` are blocked.\n\n## Operations\n\n- `read`: use `path`; returns `entry`, `workbook`, and `office_versio…"
+    },
+    {
+      "name": "olivetin",
+      "description": "List allowed OliveTin actions, execute a predefined action, or inspect its execution. Unknown outcomes must not be retried automatically.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "action_id": {
+            "description": "Allowed action binding ID, required for execute and get_execution.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "arguments": {
+            "description": "Configured action arguments only; no shell commands.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "description": "Argument name from the action definition.",
+                  "type": "string"
+                },
+                "value": {
+                  "description": "Argument value, validated by OliveTin.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "type": "object"
+            },
+            "maxItems": 64,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "execution_id": {
+            "description": "Execution tracking ID returned by execute; required for get_execution.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "description": "Page size (default 25).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "offset": {
+            "description": "Page offset (default 0).",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "operation": {
+            "enum": [
+              "list_actions",
+              "execute",
+              "get_execution"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "_todo",
+          "action_id",
+          "arguments",
+          "execution_id",
+          "limit",
+          "offset",
+          "operation"
+        ],
+        "type": "object"
+      },
+      "argument_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": "string"
+          },
+          "action_id": {
+            "description": "Allowed action binding ID, required for execute and get_execution.",
+            "type": "string"
+          },
+          "arguments": {
+            "description": "Configured action arguments only; no shell commands.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "description": "Argument name from the action definition.",
+                  "type": "string"
+                },
+                "value": {
+                  "description": "Argument value, validated by OliveTin.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "type": "object"
+            },
+            "maxItems": 64,
+            "type": "array"
+          },
+          "execution_id": {
+            "description": "Execution tracking ID returned by execute; required for get_execution.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Page size (default 25).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Page offset (default 0).",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "operation": {
+            "enum": [
+              "list_actions",
+              "execute",
+              "get_execution"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "type": "object"
+      },
+      "required": [
+        "_todo",
+        "action_id",
+        "arguments",
+        "execution_id",
+        "limit",
+        "offset",
+        "operation"
+      ],
+      "properties": {
+        "_todo": {
+          "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "action_id": {
+          "description": "Allowed action binding ID, required for execute and get_execution.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "arguments": {
+          "description": "Configured action arguments only; no shell commands.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "description": "Argument name from the action definition.",
+                "type": "string"
+              },
+              "value": {
+                "description": "Argument value, validated by OliveTin.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "value"
+            ],
+            "type": "object"
+          },
+          "maxItems": 64,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "execution_id": {
+          "description": "Execution tracking ID returned by execute; required for get_execution.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limit": {
+          "description": "Page size (default 25).",
+          "maximum": 50,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "offset": {
+          "description": "Page offset (default 0).",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "operation": {
+          "enum": [
+            "list_actions",
+            "execute",
+            "get_execution"
+          ],
+          "type": "string"
+        }
+      },
+      "tier": "extended",
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "execute"
+        },
+        {
+          "selector": "operation",
+          "value": "get_execution"
+        },
+        {
+          "selector": "operation",
+          "value": "list_actions"
+        }
+      ],
+      "manual_path": "prompts/tools_manuals/olivetin.md",
+      "manual_snippet": "# OliveTin (`olivetin`)\n\nRun only predefined, administratively selected OliveTin actions. The dedicated\nuser's upstream ACL and AuraGo's read/execute grants both apply.\n\n| Operation | Arguments | Result |\n|---|---|---|\n| `list_actions` | optional `limit` (1–50, default 25), `offset` | Allowed action binding IDs, names and argument definitions |\n| `execute` | `action_id`, optional `arguments` array of `{name,value}` | Accepted execution tracking ID |\n| `get_execution` | `action_id`, `execution_id` | Running/finished/blocked/queued state, exit code and bounded output |\n\n```json\n{\"action\":\"olivetin\",\"operation\":\"list_actions\"}\n```\n\n```json\n{\"action\":\"olivetin\",\"operation\":\"execute\",\"action_id\":\"backup\",\"arguments\":[{\"name\":\"target\",\"value\":\"local\"}]}\n```\n\n```json\n{\"action\":\"olivetin\",\"opera…"
     },
     {
       "name": "ollama",
@@ -59635,6 +60373,192 @@
       "manual_snippet": "# SQL Query Tool Manual\n\nCompound mutations require every applicable grant: insert/upsert updates need write plus change; replacements need delete as well as the underlying write/change permission. DROP, TRUNCATE and destructive DDL also require delete. Ordinary INSERT and ON CONFLICT DO NOTHING retain write-only admission. These checks use the dialect-normalized SQL structure, never raw keyword substring matching.\n\n## Tool Name: `sql_query`\n\n## Purpose\nExecute SQL queries against registered external database connections. Supports PostgreSQL, MySQL/MariaDB, and SQLite databases. Each connection has granular permissions (read/write/change/delete) that are enforced per query.\n\n## Operations\n\n### `query`\nExecute a SQL statement against a database connection.\n- **connection_name** (required): …"
     },
     {
+      "name": "stirling_pdf",
+      "description": "Process saved PDFs through the connected Stirling API. Outputs use new Shared paths; originals stay unchanged. Signing separately requires the administrator-approved server certificate; no private keys or certificate management.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "files": {
+            "description": "One PDF, or 2-20 PDFs to merge in the specified order.",
+            "items": {
+              "description": "Saved PDF path relative to the Desktop workspace.",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "type": "array"
+          },
+          "languages": {
+            "description": "Required for OCR.",
+            "items": {
+              "description": "Installed OCR language, e.g. deu or eng.",
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "operation": {
+            "enum": [
+              "ocr",
+              "split",
+              "merge",
+              "cert_sign"
+            ],
+            "type": "string"
+          },
+          "pages": {
+            "description": "Required for split: all, page numbers or ranges such as 2,5-8. Split points are inclusive.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "_todo",
+          "files",
+          "languages",
+          "operation",
+          "pages"
+        ],
+        "type": "object"
+      },
+      "argument_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": "string"
+          },
+          "files": {
+            "description": "One PDF, or 2-20 PDFs to merge in the specified order.",
+            "items": {
+              "description": "Saved PDF path relative to the Desktop workspace.",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "type": "array"
+          },
+          "languages": {
+            "description": "Required for OCR.",
+            "items": {
+              "description": "Installed OCR language, e.g. deu or eng.",
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array"
+          },
+          "operation": {
+            "enum": [
+              "ocr",
+              "split",
+              "merge",
+              "cert_sign"
+            ],
+            "type": "string"
+          },
+          "pages": {
+            "description": "Required for split: all, page numbers or ranges such as 2,5-8. Split points are inclusive.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation",
+          "files"
+        ],
+        "type": "object"
+      },
+      "required": [
+        "_todo",
+        "files",
+        "languages",
+        "operation",
+        "pages"
+      ],
+      "properties": {
+        "_todo": {
+          "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "files": {
+          "description": "One PDF, or 2-20 PDFs to merge in the specified order.",
+          "items": {
+            "description": "Saved PDF path relative to the Desktop workspace.",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array"
+        },
+        "languages": {
+          "description": "Required for OCR.",
+          "items": {
+            "description": "Installed OCR language, e.g. deu or eng.",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "operation": {
+          "enum": [
+            "ocr",
+            "split",
+            "merge",
+            "cert_sign"
+          ],
+          "type": "string"
+        },
+        "pages": {
+          "description": "Required for split: all, page numbers or ranges such as 2,5-8. Split points are inclusive.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "tier": "extended",
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "cert_sign"
+        },
+        {
+          "selector": "operation",
+          "value": "merge"
+        },
+        {
+          "selector": "operation",
+          "value": "ocr"
+        },
+        {
+          "selector": "operation",
+          "value": "split"
+        }
+      ],
+      "manual_path": "prompts/tools_manuals/stirling_pdf.md",
+      "manual_snippet": "# Stirling PDF (`stirling_pdf`)\n\nProcess saved Desktop PDF files through the connected Stirling API. Inputs are\nworkspace-relative paths, never URLs or arbitrary host paths. Originals remain\nunchanged; each result gets a unique `Shared/Store/stirling-pdf/` path.\n\n| Operation | Arguments | Result |\n|---|---|---|\n| `ocr` | one `files` entry, `languages` (1–8 installed Tesseract names) | PDF with OCR for pages without existing text |\n| `split` | one `files` entry, `pages` (`all` or inclusive split points/ranges) | ZIP of PDFs, or a PDF when upstream returns one |\n| `merge` | 2–20 `files` entries in desired order | Merged PDF |\n| `cert_sign` | one `files` entry | PDF signed using the administrator-selected server certificate |\n\n```json\n{\"action\":\"stirling_pdf\",\"operation\":\"ocr\",\"files\":[\"S…"
+    },
+    {
       "name": "storymaker",
       "description": "Explainer videos in the Storymaker desktop app: create a story from a topic as a background job, read its status, revise it, export an MP4, open the project or list projects.",
       "parameters": {
@@ -62884,7 +63808,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/uptime_kuma.md",
-      "manual_snippet": "# Uptime Kuma (`uptime_kuma`)\n\nRead monitor states from Uptime Kuma using the official Prometheus `/metrics` endpoint.\n\n## Operations\n\n| Operation | Description |\n|-----------|-------------|\n| `summary` | Return aggregated counts for `up`, `down`, and `unknown` monitors |\n| `list_monitors` | Return every exported monitor with current status and response time |\n| `get_monitor` | Return a single monitor by its friendly `monitor_name` |\n\n## Parameters\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `operation` | string | yes | One of `summary`, `list_monitors`, `get_monitor` |\n| `monitor_name` | string | for get_monitor | Friendly Uptime Kuma monitor name |\n\n## Examples\n\n**Get the overall health summary:**\n```json\n{\"action\": \"uptime_kuma\", \"opera…"
+      "manual_snippet": "# Uptime Kuma (`uptime_kuma`)\n\nRead monitor states from Uptime Kuma using the official Prometheus `/metrics` endpoint.\n\nStore installations connect through **Connect to agent** using a key created in\nKuma. Status-change notifications need their separate grant and keep the existing\nisolated, deduplicated poller. A stopped or unverified Store binding blocks access;\ndo not substitute shell or raw HTTP for a rejected connection.\n\n## Operations\n\n| Operation | Description |\n|-----------|-------------|\n| `summary` | Return aggregated counts for `up`, `down`, and `unknown` monitors |\n| `list_monitors` | Return every exported monitor with current status and response time |\n| `get_monitor` | Return a single monitor by its friendly `monitor_name` |\n\n## Parameters\n\n| Parameter | Type | Required | Desc…"
     },
     {
       "name": "vercel",
@@ -71604,6 +72528,102 @@
           "value": "video_info"
         }
       ]
+    },
+    {
+      "name": "ziro_export",
+      "description": "Export saved KiCad projects below Shared in an isolated KiCad 10 container. Produces a new KiCad netlist or a ZIP with Gerber-X2, Excellon drill files and a manifest. Never includes unsaved editor drafts or changes sources.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "operation": {
+            "enum": [
+              "netlist",
+              "manufacturing"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "description": "Saved Shared project path (.kicad_pro), or schematic for netlist / PCB for manufacturing. Keep relative libraries inside its project directory.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "_todo",
+          "operation",
+          "path"
+        ],
+        "type": "object"
+      },
+      "argument_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "netlist",
+              "manufacturing"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "description": "Saved Shared project path (.kicad_pro), or schematic for netlist / PCB for manufacturing. Keep relative libraries inside its project directory.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation",
+          "path"
+        ],
+        "type": "object"
+      },
+      "required": [
+        "_todo",
+        "operation",
+        "path"
+      ],
+      "properties": {
+        "_todo": {
+          "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "enum": [
+            "netlist",
+            "manufacturing"
+          ],
+          "type": "string"
+        },
+        "path": {
+          "description": "Saved Shared project path (.kicad_pro), or schematic for netlist / PCB for manufacturing. Keep relative libraries inside its project directory.",
+          "type": "string"
+        }
+      },
+      "tier": "extended",
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "manufacturing"
+        },
+        {
+          "selector": "operation",
+          "value": "netlist"
+        }
+      ],
+      "manual_path": "prompts/tools_manuals/ziro_export.md",
+      "manual_snippet": "# ziro_export\n\nExports saved KiCad 10 projects through the Store's isolated export worker.\n\n## Requirements\n\nConnect the installed Ziro Designer Store app and grant execution. Docker must\nbe enabled and writable, Desktop agent control and file publication enabled,\nand the versioned export image installed. A connection test checks the worker\nversion and CLI capabilities without exporting a project.\n\n## Operations\n\n- `netlist`: supply `path` to a saved `.kicad_sch` or matching `.kicad_pro`\n  below Shared. Returns a new `.net` file in KiCad S-expression format.\n- `manufacturing`: supply `path` to a saved `.kicad_pcb` or matching\n  `.kicad_pro`. Returns a ZIP containing Gerber-X2, Excellon drill files and\n  `export-manifest.json` with source/output hashes and KiCad version.\n\nKeep each project …"
     }
   ]
 }

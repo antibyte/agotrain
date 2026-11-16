@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "schema_sha256": "de8d1d29874ddf6fcf59c4ce07bcdbee36187e0d3f4d97dfde542b13a96a5d5d",
+  "schema_sha256": "522408140f5a4302d309055cd569ead02d6b98c25630bbdac51ee38ee855e4d8",
   "tools": {
     "treg_call": {
       "default_arguments": {
@@ -22112,6 +22112,325 @@
             "workspace_id",
             "element_ref",
             "predicate"
+          ],
+          "excluded_fields": []
+        }
+      ]
+    },
+    "node_red": {
+      "default_arguments": {
+        "operation": "list_flows"
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "list_flows",
+          "arguments": {
+            "operation": "list_flows"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": [
+            "node_id"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "trigger",
+          "arguments": {
+            "operation": "trigger",
+            "node_id": "approved-inject"
+          },
+          "required_fields": [
+            "node_id",
+            "operation"
+          ],
+          "excluded_fields": []
+        }
+      ]
+    },
+    "olivetin": {
+      "default_arguments": {
+        "operation": "list_actions"
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "execute",
+          "arguments": {
+            "operation": "execute",
+            "action_id": "approved-action",
+            "arguments": [
+              {
+                "name": "target",
+                "value": "staging"
+              }
+            ]
+          },
+          "required_fields": [
+            "action_id",
+            "arguments",
+            "operation"
+          ],
+          "excluded_fields": [
+            "execution_id"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "get_execution",
+          "arguments": {
+            "operation": "get_execution",
+            "action_id": "approved-action",
+            "execution_id": "execution-example"
+          },
+          "required_fields": [
+            "action_id",
+            "execution_id",
+            "operation"
+          ],
+          "excluded_fields": [
+            "arguments"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "list_actions",
+          "arguments": {
+            "operation": "list_actions"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": [
+            "action_id",
+            "arguments",
+            "execution_id"
+          ]
+        }
+      ]
+    },
+    "beszel": {
+      "default_arguments": {
+        "operation": "list_systems"
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "container_metrics",
+          "arguments": {
+            "operation": "container_metrics",
+            "system_id": "system123456789"
+          },
+          "required_fields": [
+            "operation",
+            "system_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "host_metrics",
+          "arguments": {
+            "operation": "host_metrics",
+            "system_id": "system123456789"
+          },
+          "required_fields": [
+            "operation",
+            "system_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "list_systems",
+          "arguments": {
+            "operation": "list_systems"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": [
+            "system_id"
+          ]
+        }
+      ]
+    },
+    "filebrowser": {
+      "default_arguments": {
+        "operation": "list",
+        "path": "/"
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "list",
+          "arguments": {
+            "operation": "list",
+            "path": "/"
+          },
+          "required_fields": [
+            "operation",
+            "path"
+          ],
+          "excluded_fields": [
+            "query"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "read",
+          "arguments": {
+            "operation": "read",
+            "path": "invoices/example.txt"
+          },
+          "required_fields": [
+            "operation",
+            "path"
+          ],
+          "excluded_fields": [
+            "query"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "search",
+          "arguments": {
+            "operation": "search",
+            "query": "invoice"
+          },
+          "required_fields": [
+            "operation",
+            "query"
+          ],
+          "excluded_fields": [
+            "path"
+          ]
+        }
+      ]
+    },
+    "stirling_pdf": {
+      "default_arguments": {
+        "operation": "ocr",
+        "files": [
+          "Shared/example.pdf"
+        ],
+        "languages": [
+          "deu",
+          "eng"
+        ]
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "cert_sign",
+          "arguments": {
+            "operation": "cert_sign",
+            "files": [
+              "Shared/example.pdf"
+            ]
+          },
+          "required_fields": [
+            "files",
+            "operation"
+          ],
+          "excluded_fields": [
+            "languages",
+            "pages"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "merge",
+          "arguments": {
+            "operation": "merge",
+            "files": [
+              "Shared/first.pdf",
+              "Shared/second.pdf"
+            ]
+          },
+          "required_fields": [
+            "files",
+            "operation"
+          ],
+          "excluded_fields": [
+            "languages",
+            "pages"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "ocr",
+          "arguments": {
+            "operation": "ocr",
+            "files": [
+              "Shared/example.pdf"
+            ],
+            "languages": [
+              "deu",
+              "eng"
+            ]
+          },
+          "required_fields": [
+            "files",
+            "languages",
+            "operation"
+          ],
+          "excluded_fields": [
+            "pages"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "split",
+          "arguments": {
+            "operation": "split",
+            "files": [
+              "Shared/example.pdf"
+            ],
+            "pages": "all"
+          },
+          "required_fields": [
+            "files",
+            "operation",
+            "pages"
+          ],
+          "excluded_fields": [
+            "languages"
+          ]
+        }
+      ]
+    },
+    "ziro_export": {
+      "default_arguments": {
+        "operation": "netlist",
+        "path": "Shared/Ziro/example/board.kicad_pro"
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "manufacturing",
+          "arguments": {
+            "operation": "manufacturing",
+            "path": "Shared/Ziro/example/board.kicad_pro"
+          },
+          "required_fields": [
+            "operation",
+            "path"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "netlist",
+          "arguments": {
+            "operation": "netlist",
+            "path": "Shared/Ziro/example/board.kicad_pro"
+          },
+          "required_fields": [
+            "operation",
+            "path"
           ],
           "excluded_fields": []
         }

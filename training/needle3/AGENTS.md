@@ -119,8 +119,9 @@ belongs to a later task; no application prompt or dispatch behavior changes here
 - Run source and CPU checks before paid calls. Start with the 500-row pilot and
   stop bulk generation when its quality/cost gate fails. Never weaken quotas to
   turn an incomplete pack green.
-- Use reporting/storage operations for connected multistep requests. Reserve
-  extra scenarios for large shared families such as YepAPI while preserving the
+- Use reporting/storage operations for connected multistep requests: message
+  delivery, notes, journal entries, files, Office reports, PDF reports and WebDAV
+  reports. Their fixed references must match the current catalog. Reserve extra scenarios for large shared families such as YepAPI while preserving the
   minimum coverage of every family in every language.
 - Report draft count, blind agreement, fully accepted count and actual spend
   separately. A successful untrained CPU smoke test is not training acceptance.

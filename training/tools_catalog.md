@@ -2,8 +2,8 @@
 
 Generated deterministically from `BuildNativeToolSchemaSnapshot(...).StrictSchemas()` with all feature flags enabled.
 
-- Tools: **245**
-- Enumerated operations: **1469**
+- Tools: **251**
+- Enumerated operations: **1486**
 - Native format: assistant `tool_calls` followed by adjacent `role=tool` messages with matching `tool_call_id`.
 - Hidden format: `discover_tools`, then the returned binding `call_method` such as `invoke_tool`.
 
@@ -241,6 +241,23 @@ Create, extract, or list ZIP and TAR.GZ archives. Operations: 'create' (build ar
 | `operation` | `string` | Archive operation to perform |
 | `path` | `string` | Path to the archive file (target for create, source for extract/list) |
 | `source_files` | `string` | JSON array of specific file paths to include (create only; alternative to destination) |
+
+## `beszel`
+
+Read connected Beszel systems and latest host/container metrics, including timestamps and stale-data indicators. No administration or alerts.
+
+- Tier: `extended`
+- Required: `_todo`, `limit`, `offset`, `operation`, `system_id`
+- Operations: 3
+- Manual: `prompts/tools_manuals/beszel.md`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
+| `limit` | `integer` | Page size (default 25). |
+| `offset` | `integer` | Page offset (default 0). |
+| `operation` | `string` |  |
+| `system_id` | `string` | Beszel system ID, required for host_metrics and container_metrics. |
 
 ## `bluetooth`
 
@@ -931,6 +948,24 @@ Search for text patterns across files or find files by name. Supports regex patt
 | `operation` | `string` | Search operation to perform |
 | `output_mode` | `string` | Output format: 'content' (default, shows matching lines) or 'count' (just counts) |
 | `pattern` | `string` | Search pattern (regex). Required for grep/grep_recursive. |
+
+## `filebrowser`
+
+Read the connected FileBrowser source. Small text is returned inline; larger/binary files are copied to a new Shared path when file publication is allowed. No changes to source files.
+
+- Tier: `extended`
+- Required: `_todo`, `limit`, `offset`, `operation`, `path`, `query`
+- Operations: 3
+- Manual: `prompts/tools_manuals/filebrowser.md`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
+| `limit` | `integer` | Page size (default 25). |
+| `offset` | `integer` | Page offset (default 0). |
+| `operation` | `string` |  |
+| `path` | `string` | Path within the administrator-selected FileBrowser source (default root for list). |
+| `query` | `string` | Literal filename search term, required for search. |
 
 ## `filesystem`
 
@@ -2950,6 +2985,23 @@ Inspect and manage local SMB and NFS server shares within administrator-approved
 | `protocol` | `string` | Share protocol for create or optional list filter. |
 | `read_only` | `boolean` | Whether clients receive read-only access. |
 
+## `node_red`
+
+List existing Node-RED flow names and allowed Inject nodes, or trigger one. A trigger acknowledges acceptance, not completion. No flow editing or runtime deployment.
+
+- Tier: `extended`
+- Required: `_todo`, `limit`, `node_id`, `offset`, `operation`
+- Operations: 2
+- Manual: `prompts/tools_manuals/node_red.md`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
+| `limit` | `integer` | Page size (default 25). |
+| `node_id` | `string` | Administratively allowed Inject ID, required for trigger; uses the node's existing payload. |
+| `offset` | `integer` | Page offset (default 0). |
+| `operation` | `string` |  |
+
 ## `obsidian`
 
 Interact with an Obsidian vault via the Local REST API plugin. Read, create, update, search, and manage notes in Obsidian. Supports sub-document targeting (headings, blocks, frontmatter), periodic notes (daily, weekly, monthly), full-text and Dataview DQL search, tag listing, command execution, and document structure maps.
@@ -3036,6 +3088,25 @@ Create, read, edit ranges, evaluate safe formulas, and export spreadsheets insid
 | `values` | `array` | 2D array for set_range. Cells may be strings or objects with value/formula. |
 | `width` | `integer` | Inserted image width in 96-DPI pixels; omit for intrinsic width. |
 | `workbook` | `string` | Workbook payload for write: {sheets:[{name, rows:[[ {value, formula} ]]}]}.. Provide as a JSON object string. |
+
+## `olivetin`
+
+List allowed OliveTin actions, execute a predefined action, or inspect its execution. Unknown outcomes must not be retried automatically.
+
+- Tier: `extended`
+- Required: `_todo`, `action_id`, `arguments`, `execution_id`, `limit`, `offset`, `operation`
+- Operations: 3
+- Manual: `prompts/tools_manuals/olivetin.md`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
+| `action_id` | `string` | Allowed action binding ID, required for execute and get_execution. |
+| `arguments` | `array` | Configured action arguments only; no shell commands. |
+| `execution_id` | `string` | Execution tracking ID returned by execute; required for get_execution. |
+| `limit` | `integer` | Page size (default 25). |
+| `offset` | `integer` | Page offset (default 0). |
+| `operation` | `string` |  |
 
 ## `ollama`
 
@@ -3958,6 +4029,23 @@ Execute a SQL query against a registered database connection. Supports SELECT, I
 | `operation` | `string` | Operation to perform |
 | `sql_query` | `string` | SQL statement to execute (for 'query' operation) |
 | `table_name` | `string` | Table name (for 'describe' operation) |
+
+## `stirling_pdf`
+
+Process saved PDFs through the connected Stirling API. Outputs use new Shared paths; originals stay unchanged. Signing separately requires the administrator-approved server certificate; no private keys or certificate management.
+
+- Tier: `extended`
+- Required: `_todo`, `files`, `languages`, `operation`, `pages`
+- Operations: 4
+- Manual: `prompts/tools_manuals/stirling_pdf.md`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
+| `files` | `array` | One PDF, or 2-20 PDFs to merge in the specified order. |
+| `languages` | `array` | Required for OCR. |
+| `operation` | `string` |  |
+| `pages` | `string` | Required for split: all, page numbers or ranges such as 2,5-8. Split points are inclusive. |
 
 ## `storymaker`
 
@@ -4885,4 +4973,19 @@ YouTube data via YepAPI: search videos, get video details, transcripts, comments
 | `tag` | `string` | Hashtag/tag without # (for hashtag operation) |
 | `url` | `string` | YouTube URL (for resolve operation) |
 | `video_id` | `string` | YouTube video ID (for video, video_info, metadata, transcript, subtitles, comments, related, screenshot, shorts_info operations) |
+
+## `ziro_export`
+
+Export saved KiCad projects below Shared in an isolated KiCad 10 container. Produces a new KiCad netlist or a ZIP with Gerber-X2, Excellon drill files and a manifest. Never includes unsaved editor drafts or changes sources.
+
+- Tier: `extended`
+- Required: `_todo`, `operation`, `path`
+- Operations: 2
+- Manual: `prompts/tools_manuals/ziro_export.md`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
+| `operation` | `string` |  |
+| `path` | `string` | Saved Shared project path (.kicad_pro), or schematic for netlist / PCB for manufacturing. Keep relative libraries inside its project directory. |
 

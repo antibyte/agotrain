@@ -18,6 +18,11 @@ REPORTING = {
     "discord": {"tool": "send_discord", "selector": "", "value": ""},
     "filesystem": {"tool": "filesystem", "selector": "operation", "value": "write_file"},
     "manage_notes": {"tool": "manage_notes", "selector": "operation", "value": "add"},
+    "manage_journal": {"tool": "manage_journal", "selector": "operation", "value": "add"},
+    "office_document": {"tool": "office_document", "selector": "operation", "value": "write"},
+    "webdav": {"tool": "webdav", "selector": "operation", "value": "write"},
+    "document_creator": {"tool": "document_creator", "selector": "operation", "value": "markdown_to_pdf"},
+    "office_workbook": {"tool": "office_workbook", "selector": "operation", "value": "write"},
 }
 
 
