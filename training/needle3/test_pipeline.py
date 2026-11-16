@@ -52,6 +52,12 @@ class PipelineTests(unittest.TestCase):
             for lang in self.cfg["languages"]:
                 self.assertGreaterEqual(counts[m["id"], lang], self.cfg["minimum_manual_train"].get(lang, 4), (m["id"], lang))
 
+    def test_manual_coverage_does_not_assume_secondary_examples(self):
+        cfg = copy.deepcopy(self.cfg)
+        cfg["kind_weights"] = {"single": 85, "none": 15}
+        with self.assertRaisesRegex(ValueError, "cannot cover every manual"):
+            build_schedule(self.cat, cfg)
+
     def test_context_is_part_of_search_query(self):
         row = {"query": "Nein, stattdessen per Discord.", "context": ["Schicke den Bericht per E-Mail."]}
         self.assertIn("Schicke den Bericht", inference_query(row))

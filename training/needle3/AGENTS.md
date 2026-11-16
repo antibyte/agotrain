@@ -114,7 +114,7 @@ belongs to a later task; no application prompt or dispatch behavior changes here
 ## Work Guidance
 
 - Schedule generation balances positive-kind capacity between training languages before assigning manuals. Preserve total kind/language/split quotas and connected multistep choices; fail if the fixed budget cannot cover every manual. Catalog growth must never silently lower a language's minimum.
-- Connected secondary manuals count toward language coverage; use freed primary slots for uncovered operations before repeating covered families. Dataset size and paid-generation budgets stay fixed.
+- Connected reporting/storage secondaries count toward capacity and language coverage; reserve primary slots for other manuals before covering remaining reporting or operation debt. Verify actual per-language coverage before returning a schedule, including configurations without secondary examples. Dataset size and paid-generation budgets stay fixed.
 
 - Run source and CPU checks before paid calls. Start with the 500-row pilot and
   stop bulk generation when its quality/cost gate fails. Never weaken quotas to

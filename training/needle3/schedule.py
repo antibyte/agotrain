@@ -49,10 +49,9 @@ def build_schedule(cat=None, cfg=None):
             raise ValueError("group count must divide evenly across secondary languages")
         per_language = count // len(other)
         if split == "train":
-            # Random kind chunks can leave one language below its minimum when
-            # the catalog grows. Swap kinds within training only: retain every
-            # kind/language/split quota and the connected multi-call policy.
-            minimum = cfg["minimum_manual_train"].get("other", 4) * len(manuals)
+            # Reporting/storage manuals also receive secondary coverage; reserve
+            # primary capacity for manuals that cannot appear there.
+            minimum = cfg["minimum_manual_train"].get("other", 4) * len(set(manuals) - REPORTING.keys())
             starts = [kind_position + li * per_language for li in range(len(other))]
             positive_counts = [sum(k != "none" for k in kinds_all[start:start + per_language]) for start in starts]
             for li, start in enumerate(starts):
@@ -77,8 +76,10 @@ def build_schedule(cat=None, cfg=None):
                     # Connected secondary manuals also satisfy language coverage;
                     # spend the freed primary slots on uncovered operations.
                     minimum = cfg["minimum_manual_train"].get(language, 4)
-                    if manual_counts[primary] >= minimum:
-                        pending = next((mid for mid in manuals if manual_counts[mid] < minimum), None)
+                    if primary in REPORTING or manual_counts[primary] >= minimum:
+                        pending = next((mid for mid in manuals if mid not in REPORTING and manual_counts[mid] < minimum), None)
+                        if pending is None:
+                            pending = next((mid for mid in manuals if manual_counts[mid] < minimum), None)
                         if pending:
                             primary = pending
                         else:
@@ -107,6 +108,8 @@ def build_schedule(cat=None, cfg=None):
                                "confusable_manual_ids": sorted({mid for cluster in CONFUSIONS if primary in cluster for mid in cluster if mid in manuals and mid not in selected}) if kind == "confusable" else [],
                                "operation_refs": refs, "variation": VARIATIONS[(i // 3) % 5] if i % 3 == 0 else "natural",
                                "challenge": False, "seed": rng.randrange(2**31)})
+            if split == "train" and any(manual_counts[mid] < cfg["minimum_manual_train"].get(language, 4) for mid in manuals):
+                raise ValueError("training budget cannot cover every manual in every language")
     hard = [g for g in result if g["split"] == "test" and g["kind"] in ("multi", "confusable", "context")]
     rng.shuffle(hard)
     if len(hard) * 4 < cfg["challenge_rows"]:
