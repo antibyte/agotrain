@@ -2525,7 +2525,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/ansible.md",
-      "manual_snippet": "# ansible — Ansible Automation\n\nLocal and sidecar inventories share the static-file restrictions below. Only the exact configured default may be outside the root. Inventory output excludes arbitrary variables and raw errors; child processes never inherit the API token. Existing sidecars must be rebuilt to advertise security policy 2. Read-only blocks all playbook runs, including check and dry-run: tasks can ignore Ansible check mode.\n\nRun Ansible playbooks, ad-hoc commands, and inventory queries.\nTwo execution modes are supported — choose with `ansible.mode` in `config.yaml`:\n\n| Mode | How it works | When to use |\n|---|---|---|\n| `sidecar` (default) | Calls the Ansible HTTP sidecar API (`ansible.url`) | Docker / containerised deployments |\n| `local` | Runs `ansible` / `ansible-playbook…"
+      "manual_snippet": "# ansible — Ansible Automation\n\nLocal and sidecar inventories share the static-file restrictions below. Only the exact configured default may be outside the root. Inventory output excludes arbitrary variables and raw errors; child processes never inherit the API token. Existing sidecars must be rebuilt to advertise security policy 3. Managed images also require the matching `io.aurago.ansible.security-policy=3` label. Read-only blocks all playbook runs, including check and dry-run: tasks can ignore Ansible check mode.\n\nBoth modes require literal UTF-8 inventories: no Jinja templates/lookups, including escaped forms. Host/group patterns must resolve entirely to explicitly declared inventory hosts; implicit localhost and host-file limits (`@file`) are rejected. With no configured default, …"
     },
     {
       "name": "api_request",
@@ -27361,7 +27361,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/invasion_tasks.md",
-      "manual_snippet": "# invasion_tasks\n\nInvasion must be enabled. Read-only blocks new tasks and secret delivery. Only\nworkers admitted by Bridge protocol 3 can receive work; report upgrade refusals\nto the operator. Keep secret values out of task text and result messages.\n\nSend, inspect, list, and cancel Invasion Control tasks.\n\nEgg names are not tool names. Use `egg_id` or `egg_name` plus a task instruction for `send_task`.\n"
+      "manual_snippet": "# invasion_tasks\n\nInvasion must be enabled. Read-only blocks new tasks and secret delivery. Only\nworkers admitted by Bridge protocol 3 can receive work; report upgrade refusals\nto the operator. Keep secret values out of task text and result messages.\n\nSend, inspect, list, and cancel Invasion Control tasks.\n\nEgg names are not tool names. Use `egg_id` or `egg_name` plus a task instruction for `send_task`.\n\nNest-name lookup is case-insensitive and must match exactly one nest. If the name\nis ambiguous, list the nests and use the intended `nest_id`; never guess a target.\n"
     },
     {
       "name": "invoke_tool",
@@ -47028,7 +47028,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/office_document.md",
-      "manual_snippet": "# office_document\n\nUse `office_document` for agent-safe Writer document work inside AuraGo's virtual desktop workspace. It reads and writes `.docx`, `.html`, `.md`, and `.txt` through AuraGo's Go Office backend, so the agent can create and edit documents without an open browser.\n\nThe tool requires `tools.office_document.enabled`, `virtual_desktop.enabled`, and `virtual_desktop.allow_agent_control`. Paths are jailed to `virtual_desktop.workspace_dir`; never include secrets or vault values in documents unless the user explicitly asked for that content.\n\nIf `tools.office_document.readonly` is enabled, only `read` is allowed. `write`, `patch`, `export`, and `insert_image` are blocked.\n\n## Operations\n\n- `read`: use `path`; returns `entry`, `document`, and `office_version`.\n- `write`: use `path`…"
+      "manual_snippet": "# office_document\n\nUse `office_document` for agent-safe Writer document work inside AuraGo's virtual desktop workspace. It reads and writes `.docx`, `.html`, `.md`, and `.txt` through AuraGo's Go Office backend, so the agent can create and edit documents without an open browser.\n\nThe tool requires `tools.office_document.enabled`, `virtual_desktop.enabled`, and `virtual_desktop.allow_agent_control`. Paths are jailed to `virtual_desktop.workspace_dir`; never include secrets or vault values in documents unless the user explicitly asked for that content.\n\nIf `tools.office_document.readonly` is enabled, only `read` is allowed. `write`, `patch`, `export`, and `insert_image` are blocked.\n\nA2A peers may only read, regardless of write grants. Local co-agents retain their ordinary permissions.\n\n## O…"
     },
     {
       "name": "office_workbook",
@@ -47548,7 +47548,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/office_workbook.md",
-      "manual_snippet": "# office_workbook\n\nUse `office_workbook` for agent-safe spreadsheet work inside AuraGo's virtual desktop workspace. It reads and writes `.xlsx`, `.xlsm`, and `.csv` through AuraGo's Go Office backend; XLSX persistence uses Excelize behind a structured workbook JSON model.\n\nThe tool requires `tools.office_workbook.enabled`, `virtual_desktop.enabled`, and `virtual_desktop.allow_agent_control`. Paths are jailed to `virtual_desktop.workspace_dir`; do not expose secrets in spreadsheet contents unless the user explicitly asked for that data.\n\nIf `tools.office_workbook.readonly` is enabled, only `read` and `evaluate_formula` are allowed. `write`, `set_cell`, `set_range`, `export`, and `insert_image` are blocked.\n\n## Operations\n\n- `read`: use `path`; returns `entry`, `workbook`, and `office_versio…"
+      "manual_snippet": "# office_workbook\n\nUse `office_workbook` for agent-safe spreadsheet work inside AuraGo's virtual desktop workspace. It reads and writes `.xlsx`, `.xlsm`, and `.csv` through AuraGo's Go Office backend; XLSX persistence uses Excelize behind a structured workbook JSON model.\n\nThe tool requires `tools.office_workbook.enabled`, `virtual_desktop.enabled`, and `virtual_desktop.allow_agent_control`. Paths are jailed to `virtual_desktop.workspace_dir`; do not expose secrets in spreadsheet contents unless the user explicitly asked for that data.\n\nIf `tools.office_workbook.readonly` is enabled, only `read` and `evaluate_formula` are allowed. `write`, `set_cell`, `set_range`, `export`, and `insert_image` are blocked.\n\nA2A peers may only read or evaluate formulas, regardless of write grants. Legacy wri…"
     },
     {
       "name": "olivetin",
