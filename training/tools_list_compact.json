@@ -3489,7 +3489,7 @@
   },
   {
     "name": "homepage_project",
-    "description": "Manage homepage project lifecycle in the homepage workspace.",
+    "description": "Manage homepage projects and install local browser libraries in the homepage workspace.",
     "required": [
       "_todo",
       "auto_fix",
@@ -3498,6 +3498,7 @@
       "design",
       "force",
       "framework",
+      "library",
       "managed_site_id",
       "name",
       "operation",
@@ -3505,13 +3506,18 @@
       "port",
       "project_dir",
       "reason",
-      "template"
+      "template",
+      "version"
     ],
     "tier": "extended",
     "operations": [
       {
         "selector": "operation",
         "value": "build"
+      },
+      {
+        "selector": "operation",
+        "value": "compile_tailwind"
       },
       {
         "selector": "operation",
@@ -3536,6 +3542,10 @@
       {
         "selector": "operation",
         "value": "install_deps"
+      },
+      {
+        "selector": "operation",
+        "value": "install_library"
       },
       {
         "selector": "operation",

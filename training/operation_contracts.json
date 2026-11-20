@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "schema_sha256": "522408140f5a4302d309055cd569ead02d6b98c25630bbdac51ee38ee855e4d8",
+  "schema_sha256": "90eb7464ada02af3a32d7af622ee58a3adeea6460bd1477ce3a73d45edce56a9",
   "tools": {
     "treg_call": {
       "default_arguments": {
@@ -5588,6 +5588,28 @@
         },
         {
           "selector": "operation",
+          "value": "compile_tailwind",
+          "arguments": {
+            "operation": "compile_tailwind",
+            "project_dir": "demo-site",
+            "reason": "Prepare local website assets",
+            "version": "4.3.5"
+          },
+          "required_fields": [
+            "operation",
+            "project_dir",
+            "reason",
+            "version"
+          ],
+          "excluded_fields": [
+            "command",
+            "force",
+            "library",
+            "packages"
+          ]
+        },
+        {
+          "selector": "operation",
           "value": "destroy",
           "arguments": {
             "force": false,
@@ -5682,6 +5704,28 @@
           ],
           "excluded_fields": [
             "force"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "install_library",
+          "arguments": {
+            "operation": "install_library",
+            "project_dir": "demo-site",
+            "reason": "Prepare local website assets",
+            "library": "chartjs"
+          },
+          "required_fields": [
+            "library",
+            "operation",
+            "project_dir",
+            "reason"
+          ],
+          "excluded_fields": [
+            "command",
+            "force",
+            "packages",
+            "version"
           ]
         },
         {

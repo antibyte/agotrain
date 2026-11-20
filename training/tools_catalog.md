@@ -3,7 +3,7 @@
 Generated deterministically from `BuildNativeToolSchemaSnapshot(...).StrictSchemas()` with all feature flags enabled.
 
 - Tools: **251**
-- Enumerated operations: **1486**
+- Enumerated operations: **1488**
 - Native format: assistant `tool_calls` followed by adjacent `role=tool` messages with matching `tool_call_id`.
 - Hidden format: `discover_tools`, then the returned binding `call_method` such as `invoke_tool`.
 
@@ -1867,11 +1867,11 @@ Manage homepage project git and revision history.
 
 ## `homepage_project`
 
-Manage homepage project lifecycle in the homepage workspace.
+Manage homepage projects and install local browser libraries in the homepage workspace.
 
 - Tier: `extended`
-- Required: `_todo`, `auto_fix`, `build_dir`, `command`, `design`, `force`, `framework`, `managed_site_id`, `name`, `operation`, `packages`, `port`, `project_dir`, `reason`, `template`
-- Operations: 17
+- Required: `_todo`, `auto_fix`, `build_dir`, `command`, `design`, `force`, `framework`, `library`, `managed_site_id`, `name`, `operation`, `packages`, `port`, `project_dir`, `reason`, `template`, `version`
+- Operations: 19
 - Manual: `prompts/tools_manuals/homepage_project.md`
 
 | Parameter | Type | Description |
@@ -1883,14 +1883,16 @@ Manage homepage project lifecycle in the homepage workspace.
 | `design` | `string` | Optional design template id for init_project (from the homepage design catalog, e.g. genesis). Writes the matching DESIGN.md into the new project so the design system applies. |
 | `force` | `boolean` | Required true only for destructive destroy. |
 | `framework` | `string` | Framework for init_project: next, vite, astro, svelte, vue, html. |
+| `library` | `string` | Required for install_library. Installs the latest stable release as local project assets. |
 | `managed_site_id` | `integer` | Internal managed website ID; distinct from provider site_id/project_id. |
 | `name` | `string` | Project name for init_project. |
 | `operation` | `string` | Project operation. |
 | `packages` | `array` | NPM packages for install_deps. |
 | `port` | `integer` | Port for tunnel; defaults to 3000. |
-| `project_dir` | `string` | Required workspace-relative project subdirectory for build, install_deps, dev, publish_local, and other project-scoped mutations. |
+| `project_dir` | `string` | Workspace-relative directory for project-scoped mutations. Library operations require this or managed_site_id. |
 | `reason` | `string` | Required for mutations: short purpose of the change. |
 | `template` | `string` | Optional starter template. |
+| `version` | `string` | Required for compile_tailwind. Exact installed Tailwind CSS version returned by install_library. |
 
 ## `homepage_quality`
 
