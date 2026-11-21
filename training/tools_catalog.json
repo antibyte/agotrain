@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "source": "aurago internal/agent.BuildNativeToolSchemaSnapshot.StrictSchemas (all feature flags enabled)",
   "tool_count": 251,
-  "operation_count": 1488,
+  "operation_count": 1490,
   "call_format": "OpenAI-compatible native function calling with assistant tool_calls and role=tool results linked by tool_call_id.",
   "tools": [
     {
@@ -14595,7 +14595,7 @@
     },
     {
       "name": "game_maker_asset",
-      "description": "Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d supply 1–64 exact asset_ids; only those models and dependencies are imported. Use three_example and local GLBs for 3D, phaser_example for sprites. Never guess paths, bones or clips. Import and generation are optional.",
+      "description": "Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d supply 1–64 exact asset_ids; only those models and dependencies are imported. generate supports image, music or local procedural sfx (.wav + ZzFX). Never guess paths, bones or clips. Import and generation are optional.",
       "parameters": {
         "additionalProperties": false,
         "properties": {
@@ -14653,7 +14653,7 @@
             ]
           },
           "duration_seconds": {
-            "description": "Local music duration, default 120; within the active profile limit, at most 600 seconds",
+            "description": "Local music or sfx duration; music default 120 (max 600), sfx 0.06–3.0 seconds",
             "type": [
               "number",
               "null"
@@ -14667,6 +14667,7 @@
             "enum": [
               "image",
               "music",
+              "sfx",
               null
             ],
             "type": [
@@ -14698,7 +14699,7 @@
             ]
           },
           "pack_id": {
-            "description": "Exact pack_id from the same search_assets match; required for describe_asset, describe_pack and import_pack. An unambiguous accepted plan binding may supply it for describe_asset.",
+            "description": "Exact pack_id from search_assets or list_packs; required for describe_pack and import_pack, and recommended for describe_asset (auto-resolved when asset_id/assembly_id is unique across packs).",
             "type": [
               "string",
               "null"
@@ -14726,7 +14727,7 @@
             ]
           },
           "seed": {
-            "description": "Local music seed, 0–2147483647; omit for random",
+            "description": "Local music or sfx seed, 0–2147483647; omit for automatic/random",
             "type": [
               "integer",
               "null"
@@ -14814,7 +14815,7 @@
             "type": "integer"
           },
           "duration_seconds": {
-            "description": "Local music duration, default 120; within the active profile limit, at most 600 seconds",
+            "description": "Local music or sfx duration; music default 120 (max 600), sfx 0.06–3.0 seconds",
             "type": "number"
           },
           "job_id": {
@@ -14824,7 +14825,8 @@
           "kind": {
             "enum": [
               "image",
-              "music"
+              "music",
+              "sfx"
             ],
             "type": "string"
           },
@@ -14845,7 +14847,7 @@
             "type": "string"
           },
           "pack_id": {
-            "description": "Exact pack_id from the same search_assets match; required for describe_asset, describe_pack and import_pack. An unambiguous accepted plan binding may supply it for describe_asset.",
+            "description": "Exact pack_id from search_assets or list_packs; required for describe_pack and import_pack, and recommended for describe_asset (auto-resolved when asset_id/assembly_id is unique across packs).",
             "type": "string"
           },
           "path": {
@@ -14861,7 +14863,7 @@
             "type": "string"
           },
           "seed": {
-            "description": "Local music seed, 0–2147483647; omit for random",
+            "description": "Local music or sfx seed, 0–2147483647; omit for automatic/random",
             "type": "integer"
           },
           "title": {
@@ -14959,7 +14961,7 @@
           ]
         },
         "duration_seconds": {
-          "description": "Local music duration, default 120; within the active profile limit, at most 600 seconds",
+          "description": "Local music or sfx duration; music default 120 (max 600), sfx 0.06–3.0 seconds",
           "type": [
             "number",
             "null"
@@ -14973,6 +14975,7 @@
           "enum": [
             "image",
             "music",
+            "sfx",
             null
           ],
           "type": [
@@ -15004,7 +15007,7 @@
           ]
         },
         "pack_id": {
-          "description": "Exact pack_id from the same search_assets match; required for describe_asset, describe_pack and import_pack. An unambiguous accepted plan binding may supply it for describe_asset.",
+          "description": "Exact pack_id from search_assets or list_packs; required for describe_pack and import_pack, and recommended for describe_asset (auto-resolved when asset_id/assembly_id is unique across packs).",
           "type": [
             "string",
             "null"
@@ -15032,7 +15035,7 @@
           ]
         },
         "seed": {
-          "description": "Local music seed, 0–2147483647; omit for random",
+          "description": "Local music or sfx seed, 0–2147483647; omit for automatic/random",
           "type": [
             "integer",
             "null"
@@ -15492,7 +15495,7 @@
     },
     {
       "name": "game_maker_preview",
-      "description": "Control the independent browser for this Studio job. open/reload build current files. logs returns build-tagged browser errors; screenshot captures the current viewport without resetting state. input accepts keyboard, mouse and waits. close releases the browser.",
+      "description": "Control the independent browser for this Studio job. open/reload build current files. logs returns build-tagged browser errors; screenshot captures the current viewport without resetting state. input accepts keyboard, mouse, touch, waits and inline capture actions (2–6 captures return a stitched contact sheet). probe reads window.__gameDebug and HUD/canvas telemetry. close releases the browser.",
       "parameters": {
         "additionalProperties": false,
         "properties": {
@@ -15542,7 +15545,12 @@
                     "mouse_down",
                     "mouse_up",
                     "click",
-                    "wait"
+                    "touch_start",
+                    "touch_move",
+                    "touch_end",
+                    "tap",
+                    "wait",
+                    "capture"
                   ],
                   "type": "string"
                 },
@@ -15584,15 +15592,24 @@
               "logs",
               "screenshot",
               "input",
+              "probe",
               "close"
             ],
             "type": "string"
+          },
+          "viewport": {
+            "description": "Optional viewport preset or size: landscape (1024x768), hd (1280x720), portrait/mobile (430x932), tablet (768x1024) or WIDTHxHEIGHT (320..1920)",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
           "_todo",
           "actions",
-          "operation"
+          "operation",
+          "viewport"
         ],
         "type": "object"
       },
@@ -15632,7 +15649,12 @@
                     "mouse_down",
                     "mouse_up",
                     "click",
-                    "wait"
+                    "touch_start",
+                    "touch_move",
+                    "touch_end",
+                    "tap",
+                    "wait",
+                    "capture"
                   ],
                   "type": "string"
                 },
@@ -15660,8 +15682,13 @@
               "logs",
               "screenshot",
               "input",
+              "probe",
               "close"
             ],
+            "type": "string"
+          },
+          "viewport": {
+            "description": "Optional viewport preset or size: landscape (1024x768), hd (1280x720), portrait/mobile (430x932), tablet (768x1024) or WIDTHxHEIGHT (320..1920)",
             "type": "string"
           }
         },
@@ -15673,7 +15700,8 @@
       "required": [
         "_todo",
         "actions",
-        "operation"
+        "operation",
+        "viewport"
       ],
       "properties": {
         "_todo": {
@@ -15722,7 +15750,12 @@
                   "mouse_down",
                   "mouse_up",
                   "click",
-                  "wait"
+                  "touch_start",
+                  "touch_move",
+                  "touch_end",
+                  "tap",
+                  "wait",
+                  "capture"
                 ],
                 "type": "string"
               },
@@ -15764,9 +15797,17 @@
             "logs",
             "screenshot",
             "input",
+            "probe",
             "close"
           ],
           "type": "string"
+        },
+        "viewport": {
+          "description": "Optional viewport preset or size: landscape (1024x768), hd (1280x720), portrait/mobile (430x932), tablet (768x1024) or WIDTHxHEIGHT (320..1920)",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "tier": "rare",
@@ -15789,6 +15830,10 @@
         },
         {
           "selector": "operation",
+          "value": "probe"
+        },
+        {
+          "selector": "operation",
           "value": "reload"
         },
         {
@@ -15799,7 +15844,7 @@
     },
     {
       "name": "game_maker_project",
-      "description": "Inspect project files, build, finish and publish, or request optional framework documentation/templates. finish ends the job only after a successful build.",
+      "description": "Inspect project files and capabilities, build, finish and publish, add local runtime libraries without overwriting source, or request optional framework documentation, craft recipes and starter templates. finish ends the job only after a successful build.",
       "parameters": {
         "additionalProperties": false,
         "properties": {
@@ -15811,7 +15856,7 @@
             ]
           },
           "framework": {
-            "description": "reference: optional framework documentation; omit to inspect installed helpers",
+            "description": "reference: optional framework documentation; omit to inspect installed helpers and available topics/libraries",
             "enum": [
               "phaser",
               "three",
@@ -15830,6 +15875,23 @@
               "null"
             ]
           },
+          "library": {
+            "description": "add_library: local runtime/helper bundle to copy into vendor/ without overwriting index.html or src/main.ts",
+            "enum": [
+              "phaser",
+              "three",
+              "voxel",
+              "effects-2d",
+              "effects-3d",
+              "zzfx",
+              "all",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "operation": {
             "enum": [
               "inspect",
@@ -15837,12 +15899,31 @@
               "build",
               "finish",
               "reference",
-              "use_template"
+              "use_template",
+              "add_library"
             ],
             "type": "string"
           },
           "template": {
-            "description": "Optional template: minimal, shooter, platformer, topdown, blocks, board, three, fps, exploration, transport, flight, space, voxel. use_template replaces entry files; read existing work first.",
+            "description": "Optional template: canvas, shooter, platformer, topdown, blocks, board, minimal, three, fps, exploration, transport, flight, space, voxel. use_template replaces entry files; read existing work first.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "topic": {
+            "description": "reference: optional craft recipe topic with copy-pasteable JS/TS snippets",
+            "enum": [
+              "juice",
+              "particles",
+              "procedural-audio",
+              "procgen",
+              "pathfinding",
+              "save",
+              "tweening",
+              "ui-hud",
+              null
+            ],
             "type": [
               "string",
               "null"
@@ -15853,8 +15934,10 @@
           "_todo",
           "framework",
           "job_id",
+          "library",
           "operation",
-          "template"
+          "template",
+          "topic"
         ],
         "type": "object"
       },
@@ -15866,7 +15949,7 @@
             "type": "string"
           },
           "framework": {
-            "description": "reference: optional framework documentation; omit to inspect installed helpers",
+            "description": "reference: optional framework documentation; omit to inspect installed helpers and available topics/libraries",
             "enum": [
               "phaser",
               "three",
@@ -15878,6 +15961,19 @@
             "description": "Active job; omitted in Studio",
             "type": "string"
           },
+          "library": {
+            "description": "add_library: local runtime/helper bundle to copy into vendor/ without overwriting index.html or src/main.ts",
+            "enum": [
+              "phaser",
+              "three",
+              "voxel",
+              "effects-2d",
+              "effects-3d",
+              "zzfx",
+              "all"
+            ],
+            "type": "string"
+          },
           "operation": {
             "enum": [
               "inspect",
@@ -15885,12 +15981,27 @@
               "build",
               "finish",
               "reference",
-              "use_template"
+              "use_template",
+              "add_library"
             ],
             "type": "string"
           },
           "template": {
-            "description": "Optional template: minimal, shooter, platformer, topdown, blocks, board, three, fps, exploration, transport, flight, space, voxel. use_template replaces entry files; read existing work first.",
+            "description": "Optional template: canvas, shooter, platformer, topdown, blocks, board, minimal, three, fps, exploration, transport, flight, space, voxel. use_template replaces entry files; read existing work first.",
+            "type": "string"
+          },
+          "topic": {
+            "description": "reference: optional craft recipe topic with copy-pasteable JS/TS snippets",
+            "enum": [
+              "juice",
+              "particles",
+              "procedural-audio",
+              "procgen",
+              "pathfinding",
+              "save",
+              "tweening",
+              "ui-hud"
+            ],
             "type": "string"
           }
         },
@@ -15903,8 +16014,10 @@
         "_todo",
         "framework",
         "job_id",
+        "library",
         "operation",
-        "template"
+        "template",
+        "topic"
       ],
       "properties": {
         "_todo": {
@@ -15915,7 +16028,7 @@
           ]
         },
         "framework": {
-          "description": "reference: optional framework documentation; omit to inspect installed helpers",
+          "description": "reference: optional framework documentation; omit to inspect installed helpers and available topics/libraries",
           "enum": [
             "phaser",
             "three",
@@ -15934,6 +16047,23 @@
             "null"
           ]
         },
+        "library": {
+          "description": "add_library: local runtime/helper bundle to copy into vendor/ without overwriting index.html or src/main.ts",
+          "enum": [
+            "phaser",
+            "three",
+            "voxel",
+            "effects-2d",
+            "effects-3d",
+            "zzfx",
+            "all",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "operation": {
           "enum": [
             "inspect",
@@ -15941,12 +16071,31 @@
             "build",
             "finish",
             "reference",
-            "use_template"
+            "use_template",
+            "add_library"
           ],
           "type": "string"
         },
         "template": {
-          "description": "Optional template: minimal, shooter, platformer, topdown, blocks, board, three, fps, exploration, transport, flight, space, voxel. use_template replaces entry files; read existing work first.",
+          "description": "Optional template: canvas, shooter, platformer, topdown, blocks, board, minimal, three, fps, exploration, transport, flight, space, voxel. use_template replaces entry files; read existing work first.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "topic": {
+          "description": "reference: optional craft recipe topic with copy-pasteable JS/TS snippets",
+          "enum": [
+            "juice",
+            "particles",
+            "procedural-audio",
+            "procgen",
+            "pathfinding",
+            "save",
+            "tweening",
+            "ui-hud",
+            null
+          ],
           "type": [
             "string",
             "null"
@@ -15955,6 +16104,10 @@
       },
       "tier": "extended",
       "operations": [
+        {
+          "selector": "operation",
+          "value": "add_library"
+        },
         {
           "selector": "operation",
           "value": "build"
@@ -68388,7 +68541,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/virtual_workspace.md",
-      "manual_snippet": "# virtual_workspace\n\nCreate and control a stateful agent workspace inside a boring-computers Firecracker VM. Commands run as root inside the guest, never on the AuraGo host. AuraGo binds every workspace to the trusted current chat or mission; owner identifiers are not accepted from tool arguments.\n\n## Lifecycle\n\n- Use `open` with `template=desktop` when a visible browser is needed, or `template=python` for shell-only work.\n- Workspaces are ephemeral by default. `checkpoint` creates an explicit `workspace_v2` volume that contains only `/workspace`.\n- Use `get` and `list` to inspect state. Always use `close` when the work is complete; closing stops jobs and browser sessions, revokes grants, clears runtime state, and destroys the VM.\n- A missing workspace-agent capability returns `workspace_a…"
+      "manual_snippet": "# virtual_workspace\n\nCreate and control a stateful agent workspace inside a boring-computers Firecracker VM. Commands run as root inside the guest, never on the AuraGo host. AuraGo binds every workspace to the trusted current chat or mission; owner identifiers are not accepted from tool arguments.\n\n## Lifecycle\n\n- Use `open` with `template=desktop` when a visible browser is needed, or `template=python` for shell-only work.\n- Workspaces are ephemeral by default. `checkpoint` creates an explicit `workspace_v2` volume that contains only `/workspace`. Checkpoints made by the agent are temporary: they keep the configured volume retention, clamped to the maximum, and are never permanent or locked. A checkpoint into a locked volume is refused with `volume_locked`; ask the user to unlock it.\n- Use…"
     },
     {
       "name": "virustotal_scan",

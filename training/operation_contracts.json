@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "schema_sha256": "90eb7464ada02af3a32d7af622ee58a3adeea6460bd1477ce3a73d45edce56a9",
+  "schema_sha256": "58be209ae53ec1a06acc8fca32267ef6687632e011c0bf662451776bb3b59b34",
   "tools": {
     "treg_call": {
       "default_arguments": {
@@ -4011,6 +4011,21 @@
         "job_id": "example-job"
       },
       "operations": [
+        {
+          "selector": "operation",
+          "value": "add_library",
+          "arguments": {
+            "job_id": "example-job",
+            "library": "phaser",
+            "operation": "add_library"
+          },
+          "required_fields": [
+            "job_id",
+            "library",
+            "operation"
+          ],
+          "excluded_fields": []
+        },
         {
           "selector": "operation",
           "value": "build",
@@ -21716,6 +21731,17 @@
           "value": "open",
           "arguments": {
             "operation": "open"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "probe",
+          "arguments": {
+            "operation": "probe"
           },
           "required_fields": [
             "operation"

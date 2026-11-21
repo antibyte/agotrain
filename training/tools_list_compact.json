@@ -2131,7 +2131,7 @@
   },
   {
     "name": "game_maker_asset",
-    "description": "Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d supply 1–64 exact asset_ids; only those models and dependencies are imported. Use three_example and local GLBs for 3D, phaser_example for sprites. Never guess paths, bones or clips. Import and generation are optional.",
+    "description": "Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d supply 1–64 exact asset_ids; only those models and dependencies are imported. generate supports image, music or local procedural sfx (.wav + ZzFX). Never guess paths, bones or clips. Import and generation are optional.",
     "required": [
       "_todo",
       "assembly_id",
@@ -2224,11 +2224,12 @@
   },
   {
     "name": "game_maker_preview",
-    "description": "Control the independent browser for this Studio job. open/reload build current files. logs returns build-tagged browser errors; screenshot captures the current viewport without resetting state. input accepts keyboard, mouse and waits. close releases the browser.",
+    "description": "Control the independent browser for this Studio job. open/reload build current files. logs returns build-tagged browser errors; screenshot captures the current viewport without resetting state. input accepts keyboard, mouse, touch, waits and inline capture actions (2–6 captures return a stitched contact sheet). probe reads window.__gameDebug and HUD/canvas telemetry. close releases the browser.",
     "required": [
       "_todo",
       "actions",
-      "operation"
+      "operation",
+      "viewport"
     ],
     "tier": "rare",
     "operations": [
@@ -2250,6 +2251,10 @@
       },
       {
         "selector": "operation",
+        "value": "probe"
+      },
+      {
+        "selector": "operation",
         "value": "reload"
       },
       {
@@ -2260,16 +2265,22 @@
   },
   {
     "name": "game_maker_project",
-    "description": "Inspect project files, build, finish and publish, or request optional framework documentation/templates. finish ends the job only after a successful build.",
+    "description": "Inspect project files and capabilities, build, finish and publish, add local runtime libraries without overwriting source, or request optional framework documentation, craft recipes and starter templates. finish ends the job only after a successful build.",
     "required": [
       "_todo",
       "framework",
       "job_id",
+      "library",
       "operation",
-      "template"
+      "template",
+      "topic"
     ],
     "tier": "extended",
     "operations": [
+      {
+        "selector": "operation",
+        "value": "add_library"
+      },
       {
         "selector": "operation",
         "value": "build"

@@ -3,7 +3,7 @@
 Generated deterministically from `BuildNativeToolSchemaSnapshot(...).StrictSchemas()` with all feature flags enabled.
 
 - Tools: **251**
-- Enumerated operations: **1488**
+- Enumerated operations: **1490**
 - Native format: assistant `tool_calls` followed by adjacent `role=tool` messages with matching `tool_call_id`.
 - Hidden format: `discover_tools`, then the returned binding `call_method` such as `invoke_tool`.
 
@@ -1202,7 +1202,7 @@ Fritz!Box DVB-C TV (cable models only): list channels with stream URLs.
 
 ## `game_maker_asset`
 
-Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d supply 1–64 exact asset_ids; only those models and dependencies are imported. Use three_example and local GLBs for 3D, phaser_example for sprites. Never guess paths, bones or clips. Import and generation are optional.
+Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d supply 1–64 exact asset_ids; only those models and dependencies are imported. generate supports image, music or local procedural sfx (.wav + ZzFX). Never guess paths, bones or clips. Import and generation are optional.
 
 - Tier: `rare`
 - Required: `_todo`, `assembly_id`, `asset_id`, `asset_ids`, `asset_kind`, `bpm`, `duration_seconds`, `job_id`, `kind`, `limit`, `operation`, `pack_id`, `path`, `prompt`, `query`, `seed`, `title`, `view`
@@ -1216,16 +1216,16 @@ Search matching sprite2d or model3d assets, then describe_asset for exact IDs, a
 | `asset_ids` | `array` | Required exact IDs for model3d, atlas sprite schema 2, effect or audio import_pack; omit only for legacy whole-sheet sprite packs |
 | `asset_kind` | `string` |  |
 | `bpm` | `integer` | Local music BPM, 30–300; omit for automatic |
-| `duration_seconds` | `number` | Local music duration, default 120; within the active profile limit, at most 600 seconds |
+| `duration_seconds` | `number` | Local music or sfx duration; music default 120 (max 600), sfx 0.06–3.0 seconds |
 | `job_id` | `string` | Active Game Maker job ID |
 | `kind` | `string` |  |
 | `limit` | `integer` |  |
 | `operation` | `string` |  |
-| `pack_id` | `string` | Exact pack_id from the same search_assets match; required for describe_asset, describe_pack and import_pack. An unambiguous accepted plan binding may supply it for describe_asset. |
+| `pack_id` | `string` | Exact pack_id from search_assets or list_packs; required for describe_pack and import_pack, and recommended for describe_asset (auto-resolved when asset_id/assembly_id is unique across packs). |
 | `path` | `string` | Destination under assets/ |
 | `prompt` | `string` | Concise asset prompt |
 | `query` | `string` | English asset search terms; returns six compact matches by default |
-| `seed` | `integer` | Local music seed, 0–2147483647; omit for random |
+| `seed` | `integer` | Local music or sfx seed, 0–2147483647; omit for automatic/random |
 | `title` | `string` | Optional music title |
 | `view` | `string` |  |
 
@@ -1255,33 +1255,36 @@ Search a literal query in one file or, without path, across editable project tex
 
 ## `game_maker_preview`
 
-Control the independent browser for this Studio job. open/reload build current files. logs returns build-tagged browser errors; screenshot captures the current viewport without resetting state. input accepts keyboard, mouse and waits. close releases the browser.
+Control the independent browser for this Studio job. open/reload build current files. logs returns build-tagged browser errors; screenshot captures the current viewport without resetting state. input accepts keyboard, mouse, touch, waits and inline capture actions (2–6 captures return a stitched contact sheet). probe reads window.__gameDebug and HUD/canvas telemetry. close releases the browser.
 
 - Tier: `rare`
-- Required: `_todo`, `actions`, `operation`
-- Operations: 6
+- Required: `_todo`, `actions`, `operation`, `viewport`
+- Operations: 7
 
 | Parameter | Type | Description |
 |---|---|---|
 | `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
 | `actions` | `array` |  |
 | `operation` | `string` |  |
+| `viewport` | `string` | Optional viewport preset or size: landscape (1024x768), hd (1280x720), portrait/mobile (430x932), tablet (768x1024) or WIDTHxHEIGHT (320..1920) |
 
 ## `game_maker_project`
 
-Inspect project files, build, finish and publish, or request optional framework documentation/templates. finish ends the job only after a successful build.
+Inspect project files and capabilities, build, finish and publish, add local runtime libraries without overwriting source, or request optional framework documentation, craft recipes and starter templates. finish ends the job only after a successful build.
 
 - Tier: `extended`
-- Required: `_todo`, `framework`, `job_id`, `operation`, `template`
-- Operations: 6
+- Required: `_todo`, `framework`, `job_id`, `library`, `operation`, `template`, `topic`
+- Operations: 7
 
 | Parameter | Type | Description |
 |---|---|---|
 | `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
-| `framework` | `string` | reference: optional framework documentation; omit to inspect installed helpers |
+| `framework` | `string` | reference: optional framework documentation; omit to inspect installed helpers and available topics/libraries |
 | `job_id` | `string` | Active job; omitted in Studio |
+| `library` | `string` | add_library: local runtime/helper bundle to copy into vendor/ without overwriting index.html or src/main.ts |
 | `operation` | `string` |  |
-| `template` | `string` | Optional template: minimal, shooter, platformer, topdown, blocks, board, three, fps, exploration, transport, flight, space, voxel. use_template replaces entry files; read existing work first. |
+| `template` | `string` | Optional template: canvas, shooter, platformer, topdown, blocks, board, minimal, three, fps, exploration, transport, flight, space, voxel. use_template replaces entry files; read existing work first. |
+| `topic` | `string` | reference: optional craft recipe topic with copy-pasteable JS/TS snippets |
 
 ## `generate_image`
 
