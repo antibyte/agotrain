@@ -31,6 +31,7 @@
     "cloudflare_tunnel",
     "co_agent",
     "code_graph",
+    "code_studio_workspace",
     "composio_call",
     "context_manager",
     "context_memory",

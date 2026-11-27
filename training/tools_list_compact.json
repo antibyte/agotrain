@@ -800,6 +800,64 @@
     ]
   },
   {
+    "name": "code_studio_workspace",
+    "description": "Read, search, write and patch files and run shell commands in a saved Code Studio SSH workspace (a folder on a remote host). Use only the workspace_id named by Code Studio; local Code Studio files use virtual_desktop_files.",
+    "required": [
+      "_todo",
+      "allow_empty",
+      "case_sensitive",
+      "command",
+      "content",
+      "cwd",
+      "exclude",
+      "find",
+      "include",
+      "line_count",
+      "line_start",
+      "max_matches",
+      "operation",
+      "path",
+      "query",
+      "regex",
+      "replace",
+      "replacements",
+      "timeout_seconds",
+      "whole_word",
+      "workspace_id"
+    ],
+    "tier": "extended",
+    "operations": [
+      {
+        "selector": "operation",
+        "value": "list_files"
+      },
+      {
+        "selector": "operation",
+        "value": "patch_file"
+      },
+      {
+        "selector": "operation",
+        "value": "read_file"
+      },
+      {
+        "selector": "operation",
+        "value": "read_file_excerpt"
+      },
+      {
+        "selector": "operation",
+        "value": "run_command"
+      },
+      {
+        "selector": "operation",
+        "value": "search"
+      },
+      {
+        "selector": "operation",
+        "value": "write_file"
+      }
+    ]
+  },
+  {
     "name": "composio_call",
     "description": "Search and use user-approved Composio toolkits through AuraGo policy gates, including services such as Gmail, Slack, Notion, GitHub, and Google Calendar when selected. Use capabilities/list_connected_accounts to inspect availability, then search_tools/get_tool before execute_tool. If a narrow search returns no tools, retry broadly through composio_call; do not switch to direct third-party APIs for connected services.",
     "required": [
@@ -7954,6 +8012,7 @@
       "instruction",
       "language",
       "length_seconds",
+      "mode",
       "operation",
       "project_id",
       "silent",

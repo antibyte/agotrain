@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
   "source": "aurago internal/agent.BuildNativeToolSchemaSnapshot.StrictSchemas (all feature flags enabled)",
-  "tool_count": 251,
-  "operation_count": 1490,
+  "tool_count": 252,
+  "operation_count": 1497,
   "call_format": "OpenAI-compatible native function calling with assistant tool_calls and role=tool results linked by tool_call_id.",
   "tools": [
     {
@@ -5344,6 +5344,512 @@
       "manual_snippet": "# code_graph\n\nNative, read-only structural analysis of the current server-authorized project.\nRequires `code_graph.enabled`. First use builds a resident index; active project\nindexes are refreshed from content fingerprints. No root/path argument can grant\naccess to another project, container or host directory.\n\nOperations:\n\n- `status`: freshness, coverage, skipped-file reasons, unresolved-edge count,\n  retained index estimate and last indexing duration.\n- `search`: symbol-name fragment in `query`; returns IDs, locations and snippets.\n- `outline`: definitions in a project-relative `file`.\n- `callers`, `callees`: exact `symbol` ID from search/outline; optionally `file`\n  disambiguates a name. A missing target ID means an unresolved call.\n- `impact`: incoming relationships, bounded by `depth`…"
     },
     {
+      "name": "code_studio_workspace",
+      "description": "Read, search, write and patch files and run shell commands in a saved Code Studio SSH workspace (a folder on a remote host). Use only the workspace_id named by Code Studio; local Code Studio files use virtual_desktop_files.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "allow_empty": {
+            "description": "write_file: allow an intentionally empty file.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "case_sensitive": {
+            "description": "search: match case.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "command": {
+            "description": "run_command: shell command, run by /bin/sh -c.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "content": {
+            "description": "write_file: complete file content.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cwd": {
+            "description": "run_command: working directory relative to the workspace folder.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exclude": {
+            "description": "search: file glob to exclude.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "find": {
+            "description": "patch_file: exact text that occurs exactly once.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "include": {
+            "description": "search: file glob to include, e.g. *.go.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "line_count": {
+            "description": "read_file_excerpt: number of lines, max 240.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "line_start": {
+            "description": "read_file_excerpt: 1-based first line.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_matches": {
+            "description": "search: maximum matches, 1-200.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "operation": {
+            "description": "Workspace operation.",
+            "enum": [
+              "list_files",
+              "read_file",
+              "read_file_excerpt",
+              "search",
+              "write_file",
+              "patch_file",
+              "run_command"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "description": "Path relative to the remote workspace folder, e.g. src/main.go; /workspace/src/main.go is accepted.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "query": {
+            "description": "search: text, or an extended regular expression with regex=true.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "regex": {
+            "description": "search: treat query as a regular expression.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "replace": {
+            "description": "patch_file: replacement text.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "replacements": {
+            "description": "patch_file: [{find, replace}] applied in order; each find must occur once.",
+            "items": {
+              "description": "replacements item. Provide as a JSON object string.",
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "timeout_seconds": {
+            "description": "run_command: timeout in seconds, 1-120 (default 60).",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "whole_word": {
+            "description": "search: whole words only.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "workspace_id": {
+            "description": "Code Studio SSH workspace id from the chat context.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "_todo",
+          "allow_empty",
+          "case_sensitive",
+          "command",
+          "content",
+          "cwd",
+          "exclude",
+          "find",
+          "include",
+          "line_count",
+          "line_start",
+          "max_matches",
+          "operation",
+          "path",
+          "query",
+          "regex",
+          "replace",
+          "replacements",
+          "timeout_seconds",
+          "whole_word",
+          "workspace_id"
+        ],
+        "type": "object"
+      },
+      "argument_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": "string"
+          },
+          "allow_empty": {
+            "description": "write_file: allow an intentionally empty file.",
+            "type": "boolean"
+          },
+          "case_sensitive": {
+            "description": "search: match case.",
+            "type": "boolean"
+          },
+          "command": {
+            "description": "run_command: shell command, run by /bin/sh -c.",
+            "type": "string"
+          },
+          "content": {
+            "description": "write_file: complete file content.",
+            "type": "string"
+          },
+          "cwd": {
+            "description": "run_command: working directory relative to the workspace folder.",
+            "type": "string"
+          },
+          "exclude": {
+            "description": "search: file glob to exclude.",
+            "type": "string"
+          },
+          "find": {
+            "description": "patch_file: exact text that occurs exactly once.",
+            "type": "string"
+          },
+          "include": {
+            "description": "search: file glob to include, e.g. *.go.",
+            "type": "string"
+          },
+          "line_count": {
+            "description": "read_file_excerpt: number of lines, max 240.",
+            "type": "integer"
+          },
+          "line_start": {
+            "description": "read_file_excerpt: 1-based first line.",
+            "type": "integer"
+          },
+          "max_matches": {
+            "description": "search: maximum matches, 1-200.",
+            "type": "integer"
+          },
+          "operation": {
+            "description": "Workspace operation.",
+            "enum": [
+              "list_files",
+              "read_file",
+              "read_file_excerpt",
+              "search",
+              "write_file",
+              "patch_file",
+              "run_command"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "description": "Path relative to the remote workspace folder, e.g. src/main.go; /workspace/src/main.go is accepted.",
+            "type": "string"
+          },
+          "query": {
+            "description": "search: text, or an extended regular expression with regex=true.",
+            "type": "string"
+          },
+          "regex": {
+            "description": "search: treat query as a regular expression.",
+            "type": "boolean"
+          },
+          "replace": {
+            "description": "patch_file: replacement text.",
+            "type": "string"
+          },
+          "replacements": {
+            "description": "patch_file: [{find, replace}] applied in order; each find must occur once.",
+            "items": {
+              "description": "replacements item. Provide as a JSON object string.",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "timeout_seconds": {
+            "description": "run_command: timeout in seconds, 1-120 (default 60).",
+            "type": "integer"
+          },
+          "whole_word": {
+            "description": "search: whole words only.",
+            "type": "boolean"
+          },
+          "workspace_id": {
+            "description": "Code Studio SSH workspace id from the chat context.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation",
+          "workspace_id"
+        ],
+        "type": "object"
+      },
+      "required": [
+        "_todo",
+        "allow_empty",
+        "case_sensitive",
+        "command",
+        "content",
+        "cwd",
+        "exclude",
+        "find",
+        "include",
+        "line_count",
+        "line_start",
+        "max_matches",
+        "operation",
+        "path",
+        "query",
+        "regex",
+        "replace",
+        "replacements",
+        "timeout_seconds",
+        "whole_word",
+        "workspace_id"
+      ],
+      "properties": {
+        "_todo": {
+          "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "allow_empty": {
+          "description": "write_file: allow an intentionally empty file.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "case_sensitive": {
+          "description": "search: match case.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "command": {
+          "description": "run_command: shell command, run by /bin/sh -c.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content": {
+          "description": "write_file: complete file content.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cwd": {
+          "description": "run_command: working directory relative to the workspace folder.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exclude": {
+          "description": "search: file glob to exclude.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "find": {
+          "description": "patch_file: exact text that occurs exactly once.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "include": {
+          "description": "search: file glob to include, e.g. *.go.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "line_count": {
+          "description": "read_file_excerpt: number of lines, max 240.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "line_start": {
+          "description": "read_file_excerpt: 1-based first line.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "max_matches": {
+          "description": "search: maximum matches, 1-200.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Workspace operation.",
+          "enum": [
+            "list_files",
+            "read_file",
+            "read_file_excerpt",
+            "search",
+            "write_file",
+            "patch_file",
+            "run_command"
+          ],
+          "type": "string"
+        },
+        "path": {
+          "description": "Path relative to the remote workspace folder, e.g. src/main.go; /workspace/src/main.go is accepted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "query": {
+          "description": "search: text, or an extended regular expression with regex=true.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "regex": {
+          "description": "search: treat query as a regular expression.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "replace": {
+          "description": "patch_file: replacement text.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "replacements": {
+          "description": "patch_file: [{find, replace}] applied in order; each find must occur once.",
+          "items": {
+            "description": "replacements item. Provide as a JSON object string.",
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "timeout_seconds": {
+          "description": "run_command: timeout in seconds, 1-120 (default 60).",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "whole_word": {
+          "description": "search: whole words only.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "workspace_id": {
+          "description": "Code Studio SSH workspace id from the chat context.",
+          "type": "string"
+        }
+      },
+      "tier": "extended",
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "list_files"
+        },
+        {
+          "selector": "operation",
+          "value": "patch_file"
+        },
+        {
+          "selector": "operation",
+          "value": "read_file"
+        },
+        {
+          "selector": "operation",
+          "value": "read_file_excerpt"
+        },
+        {
+          "selector": "operation",
+          "value": "run_command"
+        },
+        {
+          "selector": "operation",
+          "value": "search"
+        },
+        {
+          "selector": "operation",
+          "value": "write_file"
+        }
+      ],
+      "manual_path": "prompts/tools_manuals/code_studio_workspace.md",
+      "manual_snippet": "# code_studio_workspace\n\nWork in a saved **SSH workspace** of Code Studio: a folder on a remote host that the user opened in Code Studio. The Code Studio chat context names the `workspace_id`; use exactly that id.\n\nOnly for SSH workspaces. The local Code Studio workspace (`workspace_id` \"local\" or none) is the virtual desktop workspace: use `virtual_desktop_files` there. Never use `virtual_desktop_files`, `virtual_desktop_apps` `open_in_app`, `file_editor`, `filesystem` or shell tools for SSH workspace paths; they do not reach the remote folder.\n\nPaths are relative to the remote folder (`src/main.go`); `/workspace/src/main.go` from the Code Studio context is the same file. Host paths, `~` and `..` are refused.\n\nOperations:\n- `list_files`: `path` (optional, default the folder root).\n- `read…"
+    },
+    {
       "name": "composio_call",
       "description": "Search and use user-approved Composio toolkits through AuraGo policy gates, including services such as Gmail, Slack, Notion, GitHub, and Google Calendar when selected. Use capabilities/list_connected_accounts to inspect availability, then search_tools/get_tool before execute_tool. If a narrow search returns no tools, retry broadly through composio_call; do not switch to direct third-party APIs for connected services.",
       "parameters": {
@@ -8926,7 +9432,7 @@
             ]
           },
           "eseries": {
-            "description": "calculate: E-series for standard-value suggestions (default E24).",
+            "description": "calculate: E-series of the suggestions (default E24).",
             "enum": [
               "E3",
               "E6",
@@ -8957,7 +9463,7 @@
             ]
           },
           "inputs": {
-            "description": "calculate, open: known values as {name, value}, for example 4k7, 12 V or 25 °C. A bare number is in the variable's default unit.",
+            "description": "calculate, open: known values as {name, value}, e.g. 4k7, 12 V or 25 °C. A bare number is in the variable's default unit.",
             "items": {
               "additionalProperties": false,
               "properties": {
@@ -8988,6 +9494,7 @@
               "ceramic_temp",
               "inductor_bands",
               "resistor_bands",
+              "smd_inductor",
               "smd_resistor",
               null
             ],
@@ -9187,7 +9694,7 @@
             "type": "string"
           },
           "eseries": {
-            "description": "calculate: E-series for standard-value suggestions (default E24).",
+            "description": "calculate: E-series of the suggestions (default E24).",
             "enum": [
               "E3",
               "E6",
@@ -9208,7 +9715,7 @@
             "type": "string"
           },
           "inputs": {
-            "description": "calculate, open: known values as {name, value}, for example 4k7, 12 V or 25 °C. A bare number is in the variable's default unit.",
+            "description": "calculate, open: known values as {name, value}, e.g. 4k7, 12 V or 25 °C. A bare number is in the variable's default unit.",
             "items": {
               "additionalProperties": false,
               "properties": {
@@ -9236,6 +9743,7 @@
               "ceramic_temp",
               "inductor_bands",
               "resistor_bands",
+              "smd_inductor",
               "smd_resistor"
             ],
             "type": "string"
@@ -9404,7 +9912,7 @@
           ]
         },
         "eseries": {
-          "description": "calculate: E-series for standard-value suggestions (default E24).",
+          "description": "calculate: E-series of the suggestions (default E24).",
           "enum": [
             "E3",
             "E6",
@@ -9435,7 +9943,7 @@
           ]
         },
         "inputs": {
-          "description": "calculate, open: known values as {name, value}, for example 4k7, 12 V or 25 °C. A bare number is in the variable's default unit.",
+          "description": "calculate, open: known values as {name, value}, e.g. 4k7, 12 V or 25 °C. A bare number is in the variable's default unit.",
           "items": {
             "additionalProperties": false,
             "properties": {
@@ -9466,6 +9974,7 @@
             "ceramic_temp",
             "inductor_bands",
             "resistor_bands",
+            "smd_inductor",
             "smd_resistor",
             null
           ],
@@ -16351,7 +16860,7 @@
             ]
           },
           "lyrics": {
-            "description": "Song lyrics with structure tags ([Verse], [Chorus], [Bridge], etc.). If empty and not instrumental, lyrics are auto-generated from the prompt.",
+            "description": "Song lyrics with section tags in square brackets, each on its own line. Tags differ by provider (MiniMax: only its 14 tags such as [Verse], [Pre Chorus], [Chorus], no numbers, max 3500 characters; ACE-Step: [Verse 1], [Chorus - anthemic], (parentheses) = backing vocals). If empty and not instrumental, lyrics are auto-generated from the prompt.",
             "type": [
               "string",
               "null"
@@ -16416,7 +16925,7 @@
             "type": "boolean"
           },
           "lyrics": {
-            "description": "Song lyrics with structure tags ([Verse], [Chorus], [Bridge], etc.). If empty and not instrumental, lyrics are auto-generated from the prompt.",
+            "description": "Song lyrics with section tags in square brackets, each on its own line. Tags differ by provider (MiniMax: only its 14 tags such as [Verse], [Pre Chorus], [Chorus], no numbers, max 3500 characters; ACE-Step: [Verse 1], [Chorus - anthemic], (parentheses) = backing vocals). If empty and not instrumental, lyrics are auto-generated from the prompt.",
             "type": "string"
           },
           "prompt": {
@@ -16482,7 +16991,7 @@
           ]
         },
         "lyrics": {
-          "description": "Song lyrics with structure tags ([Verse], [Chorus], [Bridge], etc.). If empty and not instrumental, lyrics are auto-generated from the prompt.",
+          "description": "Song lyrics with section tags in square brackets, each on its own line. Tags differ by provider (MiniMax: only its 14 tags such as [Verse], [Pre Chorus], [Chorus], no numbers, max 3500 characters; ACE-Step: [Verse 1], [Chorus - anthemic], (parentheses) = backing vocals). If empty and not instrumental, lyrics are auto-generated from the prompt.",
           "type": [
             "string",
             "null"
@@ -16516,7 +17025,7 @@
       },
       "tier": "extended",
       "manual_path": "prompts/tools_manuals/generate_music.md",
-      "manual_snippet": "# generate_music\n\nGenerate music from text prompts using AI music generation models.\n\n## Supported Providers\n- **ACE-Step 1.5 local** — managed Docker runtime; no cloud key, GPU preferred, CPU opt-in\n- **MiniMax** (`music-2.5+`, `music-2.5`) — High-quality AI music generation with lyrics support\n- **Google Lyria** (`lyria-3-clip-preview`, `lyria-3-pro-preview`) — Google's music generation via Gemini API\n\n## Parameters\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `prompt` | string | yes | Description of the music to generate (style, mood, genre, instruments) |\n| `lyrics` | string | no | Song lyrics in tagged format: `[Verse]`, `[Chorus]`, `[Bridge]`, etc. |\n| `instrumental` | boolean | no | Set to `true` for instrumental music without v…"
+      "manual_snippet": "# generate_music\n\nGenerate music from text prompts using AI music generation models.\n\n## Supported Providers\n- **ACE-Step 1.5 local** — managed Docker runtime; no cloud key, GPU preferred, CPU opt-in\n- **MiniMax** (`music-2.5+`, `music-2.5`) — High-quality AI music generation with lyrics support\n- **Google Lyria** (`lyria-3-clip-preview`, `lyria-3-pro-preview`) — Google's music generation via Gemini API\n\n## Parameters\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `prompt` | string | yes | Description of the music to generate (style, mood, genre, instruments) |\n| `lyrics` | string | no | Song lyrics with section tags in square brackets, each on its own line. The tags depend on the provider; see \"Lyrics tags by provider\". |\n| `instrumenta…"
     },
     {
       "name": "generate_video",
@@ -60848,6 +61357,18 @@
               "null"
             ]
           },
+          "mode": {
+            "description": "create: catalog builds the film from the built-in catalog of people, props and environments (default); free lets the agent draw and animate everything itself in code",
+            "enum": [
+              "catalog",
+              "free",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "operation": {
             "description": "create starts a job from a topic, status reads the latest job, revise changes a story, render exports, open shows the project, list names recent projects",
             "enum": [
@@ -60917,6 +61438,7 @@
           "instruction",
           "language",
           "length_seconds",
+          "mode",
           "operation",
           "project_id",
           "silent",
@@ -60956,6 +61478,14 @@
           "length_seconds": {
             "description": "create: target length in seconds, default 60; the server clamps it",
             "type": "integer"
+          },
+          "mode": {
+            "description": "create: catalog builds the film from the built-in catalog of people, props and environments (default); free lets the agent draw and animate everything itself in code",
+            "enum": [
+              "catalog",
+              "free"
+            ],
+            "type": "string"
           },
           "operation": {
             "description": "create starts a job from a topic, status reads the latest job, revise changes a story, render exports, open shows the project, list names recent projects",
@@ -61009,6 +61539,7 @@
         "instruction",
         "language",
         "length_seconds",
+        "mode",
         "operation",
         "project_id",
         "silent",
@@ -61061,6 +61592,18 @@
           "description": "create: target length in seconds, default 60; the server clamps it",
           "type": [
             "integer",
+            "null"
+          ]
+        },
+        "mode": {
+          "description": "create: catalog builds the film from the built-in catalog of people, props and environments (default); free lets the agent draw and animate everything itself in code",
+          "enum": [
+            "catalog",
+            "free",
+            null
+          ],
+          "type": [
+            "string",
             "null"
           ]
         },
@@ -61154,7 +61697,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/storymaker.md",
-      "manual_snippet": "# Storymaker (explainer videos)\n\nUse `storymaker` when the user wants an explainer video from a topic. An isolated agent writes the story in the background in the Storymaker desktop app. This tool starts and follows that job; you never write scenes yourself.\n\nPass visual requirements in topic/instruction: the isolated author plans relevant catalog assets and supporting objects, searches concrete motifs and, when none fits, creates SVG path illustrations with the restricted drawing API. Its bundled references include executable asset-composition and effects examples, speech cues, camera, timing/easing, highlights and sound. Custom SVG paths are saved in revision-bound scene source, not imported as arbitrary SVG files. Speaking actors retain storyboard lip-sync; custom illustration scenes us…"
+      "manual_snippet": "# Storymaker (explainer videos)\n\nUse `storymaker` when the user wants an explainer video from a topic. An isolated agent writes the story in the background in the Storymaker desktop app. This tool starts and follows that job; you never write scenes yourself.\n\nPass visual requirements in topic/instruction: the isolated author plans relevant catalog assets and supporting objects, searches concrete motifs and, when none fits, creates SVG path illustrations with the restricted drawing API. Its bundled references include executable asset-composition and effects examples, speech cues (a beat names the narration words it starts on with `cue_phrase`; the Studio sets the markers), camera, timing/easing, highlights and sound. Custom SVG paths are saved in revision-bound scene source, not imported as…"
     },
     {
       "name": "system_metrics",

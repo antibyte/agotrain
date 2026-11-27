@@ -1,7 +1,128 @@
 {
   "version": 2,
-  "schema_sha256": "58be209ae53ec1a06acc8fca32267ef6687632e011c0bf662451776bb3b59b34",
+  "schema_sha256": "383457f4d934612f097e5573edde9227be9b89bd4d51506beae14e48bb1c6e91",
   "tools": {
+    "code_studio_workspace": {
+      "default_arguments": {
+        "operation": "list_files",
+        "workspace_id": "example-id"
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "list_files",
+          "arguments": {
+            "operation": "list_files",
+            "workspace_id": "example-id"
+          },
+          "required_fields": [
+            "operation",
+            "workspace_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "patch_file",
+          "arguments": {
+            "find": "old text",
+            "operation": "patch_file",
+            "path": "src/main.go",
+            "replace": "new text",
+            "workspace_id": "example-id"
+          },
+          "required_fields": [
+            "find",
+            "operation",
+            "path",
+            "replace",
+            "workspace_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "read_file",
+          "arguments": {
+            "operation": "read_file",
+            "path": "src/main.go",
+            "workspace_id": "example-id"
+          },
+          "required_fields": [
+            "operation",
+            "path",
+            "workspace_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "read_file_excerpt",
+          "arguments": {
+            "line_count": 40,
+            "line_start": 1,
+            "operation": "read_file_excerpt",
+            "path": "src/main.go",
+            "workspace_id": "example-id"
+          },
+          "required_fields": [
+            "line_count",
+            "line_start",
+            "operation",
+            "path",
+            "workspace_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "run_command",
+          "arguments": {
+            "command": "go test ./...",
+            "operation": "run_command",
+            "workspace_id": "example-id"
+          },
+          "required_fields": [
+            "command",
+            "operation",
+            "workspace_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "search",
+          "arguments": {
+            "operation": "search",
+            "query": "TODO",
+            "workspace_id": "example-id"
+          },
+          "required_fields": [
+            "operation",
+            "query",
+            "workspace_id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "write_file",
+          "arguments": {
+            "content": "Example content",
+            "operation": "write_file",
+            "path": "src/main.go",
+            "workspace_id": "example-id"
+          },
+          "required_fields": [
+            "content",
+            "operation",
+            "path",
+            "workspace_id"
+          ],
+          "excluded_fields": []
+        }
+      ]
+    },
     "treg_call": {
       "default_arguments": {
         "endpoint_id": "example.endpoint",

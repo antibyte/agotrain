@@ -2,8 +2,8 @@
 
 Generated deterministically from `BuildNativeToolSchemaSnapshot(...).StrictSchemas()` with all feature flags enabled.
 
-- Tools: **251**
-- Enumerated operations: **1490**
+- Tools: **252**
+- Enumerated operations: **1497**
 - Native format: assistant `tool_calls` followed by adjacent `role=tool` messages with matching `tool_call_id`.
 - Hidden format: `discover_tools`, then the returned binding `call_method` such as `invoke_tool`.
 
@@ -444,6 +444,39 @@ Read the native Go/JS/JSX/TS/TSX/Python graph of the server-authorized project. 
 | `query` | `string` | Symbol name fragment for search. |
 | `symbol` | `string` | Exact symbol ID returned by search or outline. |
 
+## `code_studio_workspace`
+
+Read, search, write and patch files and run shell commands in a saved Code Studio SSH workspace (a folder on a remote host). Use only the workspace_id named by Code Studio; local Code Studio files use virtual_desktop_files.
+
+- Tier: `extended`
+- Required: `_todo`, `allow_empty`, `case_sensitive`, `command`, `content`, `cwd`, `exclude`, `find`, `include`, `line_count`, `line_start`, `max_matches`, `operation`, `path`, `query`, `regex`, `replace`, `replacements`, `timeout_seconds`, `whole_word`, `workspace_id`
+- Operations: 7
+- Manual: `prompts/tools_manuals/code_studio_workspace.md`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
+| `allow_empty` | `boolean` | write_file: allow an intentionally empty file. |
+| `case_sensitive` | `boolean` | search: match case. |
+| `command` | `string` | run_command: shell command, run by /bin/sh -c. |
+| `content` | `string` | write_file: complete file content. |
+| `cwd` | `string` | run_command: working directory relative to the workspace folder. |
+| `exclude` | `string` | search: file glob to exclude. |
+| `find` | `string` | patch_file: exact text that occurs exactly once. |
+| `include` | `string` | search: file glob to include, e.g. *.go. |
+| `line_count` | `integer` | read_file_excerpt: number of lines, max 240. |
+| `line_start` | `integer` | read_file_excerpt: 1-based first line. |
+| `max_matches` | `integer` | search: maximum matches, 1-200. |
+| `operation` | `string` | Workspace operation. |
+| `path` | `string` | Path relative to the remote workspace folder, e.g. src/main.go; /workspace/src/main.go is accepted. |
+| `query` | `string` | search: text, or an extended regular expression with regex=true. |
+| `regex` | `boolean` | search: treat query as a regular expression. |
+| `replace` | `string` | patch_file: replacement text. |
+| `replacements` | `array` | patch_file: [{find, replace}] applied in order; each find must occur once. |
+| `timeout_seconds` | `integer` | run_command: timeout in seconds, 1-120 (default 60). |
+| `whole_word` | `boolean` | search: whole words only. |
+| `workspace_id` | `string` | Code Studio SSH workspace id from the chat context. |
+
 ## `composio_call`
 
 Search and use user-approved Composio toolkits through AuraGo policy gates, including services such as Gmail, Slack, Notion, GitHub, and Google Calendar when selected. Use capabilities/list_connected_accounts to inspect availability, then search_tools/get_tool before execute_tool. If a narrow search returns no tools, retry broadly through composio_call; do not switch to direct third-party APIs for connected services.
@@ -730,10 +763,10 @@ Electronics calculators, tables, component codes and pinouts: search, describe, 
 | `choices` | `array` | calculate, open: choice selections as {name, option}. |
 | `class` | `string` | encode: ceramic class 1 or 2. |
 | `code` | `string` | decode: code as printed or band colours. |
-| `eseries` | `string` | calculate: E-series for standard-value suggestions (default E24). |
+| `eseries` | `string` | calculate: E-series of the suggestions (default E24). |
 | `filter` | `string` | table, pinout: rows containing this text. |
 | `id` | `string` | describe, calculate, table, pinout, open: id from search. |
-| `inputs` | `array` | calculate, open: known values as {name, value}, for example 4k7, 12 V or 25 °C. A bare number is in the variable's default unit. |
+| `inputs` | `array` | calculate, open: known values as {name, value}, e.g. 4k7, 12 V or 25 °C. A bare number is in the variable's default unit. |
 | `kind` | `string` | decode, encode: code kind. |
 | `limit` | `integer` | search 1-25 (10), table 1-50 (20), pinout 1-50 (50). |
 | `lookup` | `object` | table: exact finds the row, ge the row with the smallest cell >= value, interp interpolates output. |
@@ -1319,7 +1352,7 @@ Generate music from text prompts using MiniMax, Google Lyria or managed local AC
 | `bpm` | `integer` | ACE-Step only: tempo from 30 to 300; omit for automatic. |
 | `duration_seconds` | `number` | ACE-Step only: duration in seconds, 10 to the hardware limit (maximum 600, default 120). |
 | `instrumental` | `boolean` | If true, generate instrumental music without vocals (default: false) |
-| `lyrics` | `string` | Song lyrics with structure tags ([Verse], [Chorus], [Bridge], etc.). If empty and not instrumental, lyrics are auto-generated from the prompt. |
+| `lyrics` | `string` | Song lyrics with section tags in square brackets, each on its own line. Tags differ by provider (MiniMax: only its 14 tags such as [Verse], [Pre Chorus], [Chorus], no numbers, max 3500 characters; ACE-Step: [Verse 1], [Chorus - anthemic], (parentheses) = backing vocals). If empty and not instrumental, lyrics are auto-generated from the prompt. |
 | `prompt` | `string` | Description of the music style, mood, genre, instruments, tempo, etc. Be specific for best results. |
 | `seed` | `integer` | ACE-Step only: seed from 0 to 2147483647; omit for random. Without the local LM, provide lyrics or choose instrumental. |
 | `title` | `string` | Title for the generated track (optional, defaults to a truncated prompt) |
@@ -4057,7 +4090,7 @@ Process saved PDFs through the connected Stirling API. Outputs use new Shared pa
 Explainer videos in the Storymaker desktop app: create a story from a topic as a background job, read its status, revise it, export an MP4, open the project or list projects.
 
 - Tier: `extended`
-- Required: `_todo`, `audience`, `format`, `instruction`, `language`, `length_seconds`, `operation`, `project_id`, `silent`, `topic`, `voice`
+- Required: `_todo`, `audience`, `format`, `instruction`, `language`, `length_seconds`, `mode`, `operation`, `project_id`, `silent`, `topic`, `voice`
 - Operations: 6
 - Manual: `prompts/tools_manuals/storymaker.md`
 
@@ -4069,6 +4102,7 @@ Explainer videos in the Storymaker desktop app: create a story from a topic as a
 | `instruction` | `string` | revise: the change to make, 1-2000 characters |
 | `language` | `string` | create: language of the film, such as de; default is the UI language |
 | `length_seconds` | `integer` | create: target length in seconds, default 60; the server clamps it |
+| `mode` | `string` | create: catalog builds the film from the built-in catalog of people, props and environments (default); free lets the agent draw and animate everything itself in code |
 | `operation` | `string` | create starts a job from a topic, status reads the latest job, revise changes a story, render exports, open shows the project, list names recent projects |
 | `project_id` | `string` | status, revise, render, open: project id from create or list |
 | `silent` | `boolean` | render: export without speech when no voice is ready; the app can restore the speech |
