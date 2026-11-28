@@ -115,6 +115,7 @@ belongs to a later task; no application prompt or dispatch behavior changes here
 
 - Schedule generation balances positive-kind capacity between training languages before assigning manuals. Preserve total kind/language/split quotas and connected multistep choices; fail if the fixed budget cannot cover every manual. Catalog growth must never silently lower a language's minimum.
 - Connected reporting/storage secondaries count toward capacity and language coverage; reserve primary slots for other manuals before covering remaining reporting or operation debt. Verify actual per-language coverage before returning a schedule, including configurations without secondary examples. Dataset size and paid-generation budgets stay fixed.
+- Training slack is tight (about 90 groups at 220 manuals): operation debt subtracts the minimum primaries later languages still guarantee, primaries take the next uncovered operation, and reporting secondaries cover their family's other operations once after the storage operation. Slack left after full coverage becomes reporting primary rows.
 
 - Run source and CPU checks before paid calls. Start with the 500-row pilot and
   stop bulk generation when its quality/cost gate fails. Never weaken quotas to

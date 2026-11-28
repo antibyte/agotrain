@@ -34,6 +34,10 @@ def allocation(total, weights):
     return result
 
 
+def _op_key(ref):
+    return ref["tool"], ref.get("selector", ""), str(ref.get("value", ""))
+
+
 def build_schedule(cat=None, cfg=None):
     cat, cfg = cat or catalog(), cfg or config()
     rng = random.Random(cfg["seed"])
@@ -44,6 +48,9 @@ def build_schedule(cat=None, cfg=None):
             for op in tool.get("operations") or [{"selector": "", "value": ""}]:
                 operations[tool["manual_id"]].append({"tool": tool["name"], **op})
     cursor = Counter()
+    covered = set()  # operation keys already planned in training
+    primary_counts = Counter()
+    reporting = [mid for mid in manuals if mid in REPORTING]
     result = []
     other = cfg["languages"][2:]
     kinds_all = [kind for kind, count in allocation(sum(cfg["groups"].values()), cfg["kind_weights"]).items() for _ in range(count)]
@@ -88,9 +95,21 @@ def build_schedule(cat=None, cfg=None):
                         if pending:
                             primary = pending
                         else:
-                            debt = {mid: len(operations[mid]) - cursor[mid] for mid in manuals}
+                            # Later languages still give every non-reporting manual its
+                            # minimum primaries, and each of those covers a new operation;
+                            # spend this slack only on operations they cannot reach.
+                            later = (len(other) - li - 1) * minimum
+                            debt = {mid: sum(_op_key(op) not in covered for op in operations[mid])
+                                    - (0 if mid in REPORTING else later) for mid in manuals}
                             if max(debt.values()) > 0:
                                 primary = max(manuals, key=lambda mid: (debt[mid], mid))
+                            elif reporting:
+                                # Nothing is left uncovered: the reporting families
+                                # otherwise appear only as secondaries, so they get
+                                # the remaining primary rows.
+                                primary = min(reporting, key=lambda mid: (primary_counts[mid], mid))
+                if primary and split == "train":
+                    primary_counts[primary] += 1
                 selected = []
                 if primary:
                     positive += 1
@@ -104,10 +123,21 @@ def build_schedule(cat=None, cfg=None):
                 for mid in selected:
                     manual_counts[mid] += 1
                     if mid != primary and mid in REPORTING:
-                        refs.append(REPORTING[mid])
+                        ref = REPORTING[mid]
+                        if split == "train" and _op_key(ref) in covered:
+                            # Secondaries far exceed the language minimum; once the storage
+                            # operation is planned, let them cover the family's others once.
+                            ref = next((op for op in operations[mid] if _op_key(op) not in covered), ref)
+                        refs.append(ref)
                     else:
-                        refs.append(operations[mid][cursor[mid] % len(operations[mid])])
-                        cursor[mid] += 1
+                        ops = operations[mid]
+                        # Training takes the next operation no earlier group covered; a
+                        # reporting manual's storage operation is covered by secondaries.
+                        offset = next((k for k in range(len(ops)) if _op_key(ops[(cursor[mid] + k) % len(ops)]) not in covered), 0) if split == "train" else 0
+                        refs.append(ops[(cursor[mid] + offset) % len(ops)])
+                        cursor[mid] += offset + 1
+                if split == "train":
+                    covered.update(_op_key(ref) for ref in refs)
                 result.append({"group_id": f"{split}-{language}-{i:04d}", "split": split,
                                "language": language, "kind": kind, "manual_ids": selected,
                                "confusable_manual_ids": sorted({mid for cluster in CONFUSIONS if primary in cluster for mid in cluster if mid in manuals and mid not in selected}) if kind == "confusable" else [],
