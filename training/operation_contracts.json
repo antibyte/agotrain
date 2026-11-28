@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "schema_sha256": "383457f4d934612f097e5573edde9227be9b89bd4d51506beae14e48bb1c6e91",
+  "schema_sha256": "4942cd61e3c6a7e09034bc48de7de3642f731dcccbd54899d6fc28a1ee27a88b",
   "tools": {
     "code_studio_workspace": {
       "default_arguments": {
@@ -1466,10 +1466,12 @@
           "value": "quick_tunnel",
           "arguments": {
             "operation": "quick_tunnel",
-            "project_dir": "my-site"
+            "project_dir": "my-site",
+            "reason": "Share a preview of the website"
           },
           "required_fields": [
-            "operation"
+            "operation",
+            "reason"
           ],
           "excluded_fields": []
         },
@@ -6140,11 +6142,13 @@
           "value": "delete_history",
           "arguments": {
             "history_id": 1,
-            "operation": "delete_history"
+            "operation": "delete_history",
+            "reason": "Remove the outdated history note"
           },
           "required_fields": [
             "history_id",
-            "operation"
+            "operation",
+            "reason"
           ],
           "excluded_fields": []
         },

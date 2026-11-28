@@ -676,7 +676,8 @@
     "required": [
       "_todo",
       "operation",
-      "project_dir"
+      "project_dir",
+      "reason"
     ],
     "tier": "extended",
     "operations": [
@@ -1367,7 +1368,7 @@
   },
   {
     "name": "ecalc",
-    "description": "Electronics calculators, tables, component codes and pinouts: search, describe, calculate, read tables or pinouts, decode/encode codes, or open in the ECalc app.",
+    "description": "Electronics calculators, tables, component codes and pinouts: search, describe, calculate, table, pinout, decode/encode, or open in the ECalc app.",
     "required": [
       "_todo",
       "bands",

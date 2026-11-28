@@ -4770,12 +4770,20 @@
               "string",
               "null"
             ]
+          },
+          "reason": {
+            "description": "Required for quick_tunnel: short purpose of publishing this project snapshot.",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
           "_todo",
           "operation",
-          "project_dir"
+          "project_dir",
+          "reason"
         ],
         "type": "object"
       },
@@ -4803,6 +4811,10 @@
           "project_dir": {
             "description": "Registered Homepage project for quick_tunnel or quick start/restart; defaults to the administrator-selected quick_project_dir. Build static output first.",
             "type": "string"
+          },
+          "reason": {
+            "description": "Required for quick_tunnel: short purpose of publishing this project snapshot.",
+            "type": "string"
           }
         },
         "required": [
@@ -4813,7 +4825,8 @@
       "required": [
         "_todo",
         "operation",
-        "project_dir"
+        "project_dir",
+        "reason"
       ],
       "properties": {
         "_todo": {
@@ -4839,6 +4852,13 @@
         },
         "project_dir": {
           "description": "Registered Homepage project for quick_tunnel or quick start/restart; defaults to the administrator-selected quick_project_dir. Build static output first.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "description": "Required for quick_tunnel: short purpose of publishing this project snapshot.",
           "type": [
             "string",
             "null"
@@ -4881,7 +4901,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/cloudflare_tunnel.md",
-      "manual_snippet": "# Cloudflare Tunnel Tool (`cloudflare_tunnel`)\n\nManage administrative named/token tunnels and temporary publication of registered Homepage projects.\n\n## Operations\n\n| Operation | Description | Parameters |\n|-----------|-------------|------------|\n| `start` | Start the tunnel | — |\n| `stop` | Stop the tunnel | — |\n| `restart` | Restart the tunnel | — |\n| `status` | Get tunnel status | — |\n| `quick_tunnel` | Publish a registered Homepage static snapshot | `project_dir` |\n| `logs` | View tunnel logs | — |\n| `list_routes` | List configured routes | — |\n| `install` | Install cloudflared binary | — |\n\n## Examples\n\n```json\n{\"action\": \"cloudflare_tunnel\", \"operation\": \"status\"}\n```\n\n```json\n{\"action\": \"cloudflare_tunnel\", \"operation\": \"quick_tunnel\", \"project_dir\": \"my-site\"}\n```\n\n``…"
+      "manual_snippet": "# Cloudflare Tunnel Tool (`cloudflare_tunnel`)\n\nManage administrative named/token tunnels and temporary publication of registered Homepage projects.\n\n## Operations\n\n| Operation | Description | Parameters |\n|-----------|-------------|------------|\n| `start` | Start the tunnel | — |\n| `stop` | Stop the tunnel | — |\n| `restart` | Restart the tunnel | — |\n| `status` | Get tunnel status | — |\n| `quick_tunnel` | Publish a registered Homepage static snapshot | `project_dir`, `reason` |\n| `logs` | View tunnel logs | — |\n| `list_routes` | List configured routes | — |\n| `install` | Install cloudflared binary | — |\n\n## Examples\n\n```json\n{\"action\": \"cloudflare_tunnel\", \"operation\": \"status\"}\n```\n\n```json\n{\"action\": \"cloudflare_tunnel\", \"operation\": \"quick_tunnel\", \"project_dir\": \"my-site…"
     },
     {
       "name": "co_agent",
@@ -9374,7 +9394,7 @@
     },
     {
       "name": "ecalc",
-      "description": "Electronics calculators, tables, component codes and pinouts: search, describe, calculate, read tables or pinouts, decode/encode codes, or open in the ECalc app.",
+      "description": "Electronics calculators, tables, component codes and pinouts: search, describe, calculate, table, pinout, decode/encode, or open in the ECalc app.",
       "parameters": {
         "additionalProperties": false,
         "properties": {
@@ -9492,6 +9512,7 @@
             "enum": [
               "capacitor",
               "ceramic_temp",
+              "date_code",
               "inductor_bands",
               "resistor_bands",
               "smd_inductor",
@@ -9512,7 +9533,7 @@
           },
           "lookup": {
             "additionalProperties": false,
-            "description": "table: exact finds the row, ge the row with the smallest cell \u003e= value, interp interpolates output.",
+            "description": "table: exact finds the row, ge the smallest cell \u003e= value, interp interpolates output.",
             "properties": {
               "column": {
                 "description": "Column id.",
@@ -9564,7 +9585,7 @@
             ]
           },
           "operation": {
-            "description": "search finds items; describe lists variables, columns, code forms or variants; table reads rows or one lookup; pinout reads pins; decode/encode convert codes; open shows it in the app.",
+            "description": "search finds items; describe lists variables, columns, code forms or variants; table reads rows or a lookup; pinout reads pins; decode/encode convert codes; open shows it in the app.",
             "enum": [
               "search",
               "describe",
@@ -9606,7 +9627,7 @@
             ]
           },
           "value": {
-            "description": "encode: value, e.g. 4k7 or 100n.",
+            "description": "encode: value (4k7, 100n) or a date YYYY-MM-DD.",
             "type": [
               "string",
               "null"
@@ -9741,6 +9762,7 @@
             "enum": [
               "capacitor",
               "ceramic_temp",
+              "date_code",
               "inductor_bands",
               "resistor_bands",
               "smd_inductor",
@@ -9754,7 +9776,7 @@
           },
           "lookup": {
             "additionalProperties": false,
-            "description": "table: exact finds the row, ge the row with the smallest cell \u003e= value, interp interpolates output.",
+            "description": "table: exact finds the row, ge the smallest cell \u003e= value, interp interpolates output.",
             "properties": {
               "column": {
                 "description": "Column id.",
@@ -9787,7 +9809,7 @@
             "type": "integer"
           },
           "operation": {
-            "description": "search finds items; describe lists variables, columns, code forms or variants; table reads rows or one lookup; pinout reads pins; decode/encode convert codes; open shows it in the app.",
+            "description": "search finds items; describe lists variables, columns, code forms or variants; table reads rows or a lookup; pinout reads pins; decode/encode convert codes; open shows it in the app.",
             "enum": [
               "search",
               "describe",
@@ -9817,7 +9839,7 @@
             "type": "string"
           },
           "value": {
-            "description": "encode: value, e.g. 4k7 or 100n.",
+            "description": "encode: value (4k7, 100n) or a date YYYY-MM-DD.",
             "type": "string"
           },
           "variant": {
@@ -9972,6 +9994,7 @@
           "enum": [
             "capacitor",
             "ceramic_temp",
+            "date_code",
             "inductor_bands",
             "resistor_bands",
             "smd_inductor",
@@ -9992,7 +10015,7 @@
         },
         "lookup": {
           "additionalProperties": false,
-          "description": "table: exact finds the row, ge the row with the smallest cell \u003e= value, interp interpolates output.",
+          "description": "table: exact finds the row, ge the smallest cell \u003e= value, interp interpolates output.",
           "properties": {
             "column": {
               "description": "Column id.",
@@ -10044,7 +10067,7 @@
           ]
         },
         "operation": {
-          "description": "search finds items; describe lists variables, columns, code forms or variants; table reads rows or one lookup; pinout reads pins; decode/encode convert codes; open shows it in the app.",
+          "description": "search finds items; describe lists variables, columns, code forms or variants; table reads rows or a lookup; pinout reads pins; decode/encode convert codes; open shows it in the app.",
           "enum": [
             "search",
             "describe",
@@ -10086,7 +10109,7 @@
           ]
         },
         "value": {
-          "description": "encode: value, e.g. 4k7 or 100n.",
+          "description": "encode: value (4k7, 100n) or a date YYYY-MM-DD.",
           "type": [
             "string",
             "null"
@@ -25352,7 +25375,7 @@
         }
       ],
       "manual_path": "prompts/tools_manuals/homepage_quality.md",
-      "manual_snippet": "# homepage_quality\n\nRun homepage quality checks: Lighthouse, screenshots, JavaScript console checks, and lint.\n\nUse this after file or project changes before deployment.\n\n\n## Managed website identity and change reasons\n\nQuery homepage_registry overview/get_site before changing an existing page. Every mutation requires reason, a short statement of purpose. managed_site_id is the internal identity, distinct from provider IDs. Exec requires project_dir and starts there. Changes and outcomes are recorded automatically; avoid duplicate routine notes. Use list_events for what changed and why, and discover_workspace/adopt for unregistered projects. Historical unknown reasons remain unknown.\n"
+      "manual_snippet": "# homepage_quality\n\nRun homepage quality checks: Lighthouse, screenshots, JavaScript console checks, and lint.\n\nUse this after file or project changes before deployment.\n\n## Lighthouse score attribution\n\n`lighthouse` stores its score on a site only when `managed_site_id` is given, or when the audited URL exactly matches the URL of exactly one site or deploy target (trailing slash and scheme/host case ignored). Otherwise the result carries the note `lighthouse_score not stored: pass managed_site_id to attribute the score`.\n\n\n## Managed website identity and change reasons\n\nQuery homepage_registry overview/get_site before changing an existing page. Every mutation requires reason, a short statement of purpose. managed_site_id is the internal identity, distinct from provider IDs. Exec requires …"
     },
     {
       "name": "homepage_registry",

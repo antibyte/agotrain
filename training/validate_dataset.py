@@ -20,8 +20,8 @@ except ImportError as exc:  # pragma: no cover - exercised by CLI environments
 
 
 SCHEMA_VERSION = "2.0"
-EXPECTED_TOOLS = 251
-EXPECTED_SCENARIOS = 5400
+EXPECTED_TOOLS = 252
+EXPECTED_SCENARIOS = 5600
 EXPECTED_CHALLENGE = EXPECTED_TOOLS * 2
 MAX_TOOLS = 20
 MAX_SCHEMA_TOKENS = 12000  # Keep aligned with the exporter; train with at least 16K sequences.

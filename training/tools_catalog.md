@@ -395,7 +395,7 @@ Control Chromecast devices that are in the inventory or the latest discovery. di
 Manage administrative named/token tunnels, or temporarily publish a registered Homepage project snapshot. Quick tunnels cannot expose arbitrary ports or the AuraGo UI.
 
 - Tier: `extended`
-- Required: `_todo`, `operation`, `project_dir`
+- Required: `_todo`, `operation`, `project_dir`, `reason`
 - Operations: 8
 - Manual: `prompts/tools_manuals/cloudflare_tunnel.md`
 
@@ -404,6 +404,7 @@ Manage administrative named/token tunnels, or temporarily publish a registered H
 | `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
 | `operation` | `string` | Operation to perform |
 | `project_dir` | `string` | Registered Homepage project for quick_tunnel or quick start/restart; defaults to the administrator-selected quick_project_dir. Build static output first. |
+| `reason` | `string` | Required for quick_tunnel: short purpose of publishing this project snapshot. |
 
 ## `co_agent`
 
@@ -749,7 +750,7 @@ Create/convert PDFs, merge PDFs, or capture webpage screenshots/PDFs through the
 
 ## `ecalc`
 
-Electronics calculators, tables, component codes and pinouts: search, describe, calculate, read tables or pinouts, decode/encode codes, or open in the ECalc app.
+Electronics calculators, tables, component codes and pinouts: search, describe, calculate, table, pinout, decode/encode, or open in the ECalc app.
 
 - Tier: `extended`
 - Required: `_todo`, `bands`, `choices`, `class`, `code`, `eseries`, `filter`, `id`, `inputs`, `kind`, `limit`, `lookup`, `offset`, `operation`, `pin`, `query`, `tempco`, `tolerance`, `value`, `variant`, `voltage`
@@ -769,14 +770,14 @@ Electronics calculators, tables, component codes and pinouts: search, describe, 
 | `inputs` | `array` | calculate, open: known values as {name, value}, e.g. 4k7, 12 V or 25 °C. A bare number is in the variable's default unit. |
 | `kind` | `string` | decode, encode: code kind. |
 | `limit` | `integer` | search 1-25 (10), table 1-50 (20), pinout 1-50 (50). |
-| `lookup` | `object` | table: exact finds the row, ge the row with the smallest cell >= value, interp interpolates output. |
+| `lookup` | `object` | table: exact finds the row, ge the smallest cell >= value, interp interpolates output. |
 | `offset` | `integer` | table, pinout: first row. |
-| `operation` | `string` | search finds items; describe lists variables, columns, code forms or variants; table reads rows or one lookup; pinout reads pins; decode/encode convert codes; open shows it in the app. |
+| `operation` | `string` | search finds items; describe lists variables, columns, code forms or variants; table reads rows or a lookup; pinout reads pins; decode/encode convert codes; open shows it in the app. |
 | `pin` | `string` | pinout: pin number or name. |
 | `query` | `string` | search: topic, part or formula, English or German. Empty lists the categories. |
 | `tempco` | `string` | encode: ppm/K. |
 | `tolerance` | `string` | encode: e.g. 5% or K. |
-| `value` | `string` | encode: value, e.g. 4k7 or 100n. |
+| `value` | `string` | encode: value (4k7, 100n) or a date YYYY-MM-DD. |
 | `variant` | `string` | pinout: variant id. |
 | `voltage` | `string` | encode: rated V. |
 
