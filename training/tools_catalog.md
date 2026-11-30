@@ -2,8 +2,8 @@
 
 Generated deterministically from `BuildNativeToolSchemaSnapshot(...).StrictSchemas()` with all feature flags enabled.
 
-- Tools: **252**
-- Enumerated operations: **1497**
+- Tools: **253**
+- Enumerated operations: **1503**
 - Native format: assistant `tool_calls` followed by adjacent `role=tool` messages with matching `tool_call_id`.
 - Hidden format: `discover_tools`, then the returned binding `call_method` such as `invoke_tool`.
 
@@ -4360,6 +4360,28 @@ Convert text to speech (TTS). The generated audio will AUTOMATICALLY be sent to 
 | `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
 | `language` | `string` | Language code for the speech (e.g. 'en', 'de', 'es', 'fr'). Defaults to the configured TTS language. |
 | `text` | `string` | Text to synthesize into speech. Can be a sentence, paragraph, or any text content. |
+
+## `tubewatch`
+
+Followed YouTube channels in the owner's TubeWatch desktop app: list unseen videos or channels, add or remove a channel, set its mode, or get the summary of a listed video. Summaries are delivered only to the owner's configured TubeWatch channel; this tool never sends messages.
+
+- Tier: `extended`
+- Required: `_todo`, `channel`, `id`, `include_shorts`, `input`, `limit`, `mode`, `operation`, `query`, `video`
+- Operations: 6
+- Manual: `prompts/tools_manuals/tubewatch.md`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
+| `channel` | `string` | list_new: optional UC... channel ID filter |
+| `id` | `string` | remove_channel, set_mode: UC... channel ID from list_channels |
+| `include_shorts` | `boolean` | add_channel, set_mode: also list Shorts (default false) |
+| `input` | `string` | add_channel: @handle, youtube.com channel or video address, or UC... channel ID |
+| `limit` | `integer` | list_new: 1-50, default 20 |
+| `mode` | `string` | add_channel (default list) and set_mode (required): list, notify or summarize |
+| `operation` | `string` | list_new and list_channels read; add_channel, remove_channel and set_mode change the list; summarize_video returns or requests a summary |
+| `query` | `string` | list_channels: optional text filter on title or handle |
+| `video` | `string` | summarize_video: YouTube video address or 11-character video ID of a video TubeWatch lists |
 
 ## `upnp_scan`
 

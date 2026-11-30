@@ -76,6 +76,20 @@ def build_schedule(cat=None, cfg=None):
                     kinds_all[empty], kinds_all[source] = kinds_all[source], kinds_all[empty]
                     positive_counts[li] += 1
                     positive_counts[donor] -= 1
+            # Manuals with more operations than their per-language minimum primaries
+            # reach (yepapi: 108) need extra primary rows. Reserve that many positive
+            # groups from the held-out splits; the global kind quotas stay exact.
+            reach = cfg["minimum_manual_train"].get("other", 4) * len(other)
+            extra = sum(max(0, len(operations[mid]) - reach) for mid in manuals if mid not in REPORTING)
+            train_end = kind_position + len(other) * per_language
+            for li, start in enumerate(starts):
+                while positive_counts[li] < minimum + -(-extra // len(other)):
+                    empty = next((i for i in range(start, start + per_language) if kinds_all[i] == "none"), None)
+                    source = next((i for i in range(train_end, len(kinds_all)) if kinds_all[i] != "none"), None)
+                    if empty is None or source is None:
+                        break
+                    kinds_all[empty], kinds_all[source] = kinds_all[source], kinds_all[empty]
+                    positive_counts[li] += 1
         for li, language in enumerate(other):
             per_language = count // len(other)
             kinds = kinds_all[kind_position:kind_position + per_language]

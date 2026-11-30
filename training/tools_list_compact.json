@@ -8566,6 +8566,49 @@
     "tier": "extended"
   },
   {
+    "name": "tubewatch",
+    "description": "Followed YouTube channels in the owner's TubeWatch desktop app: list unseen videos or channels, add or remove a channel, set its mode, or get the summary of a listed video. Summaries are delivered only to the owner's configured TubeWatch channel; this tool never sends messages.",
+    "required": [
+      "_todo",
+      "channel",
+      "id",
+      "include_shorts",
+      "input",
+      "limit",
+      "mode",
+      "operation",
+      "query",
+      "video"
+    ],
+    "tier": "extended",
+    "operations": [
+      {
+        "selector": "operation",
+        "value": "add_channel"
+      },
+      {
+        "selector": "operation",
+        "value": "list_channels"
+      },
+      {
+        "selector": "operation",
+        "value": "list_new"
+      },
+      {
+        "selector": "operation",
+        "value": "remove_channel"
+      },
+      {
+        "selector": "operation",
+        "value": "set_mode"
+      },
+      {
+        "selector": "operation",
+        "value": "summarize_video"
+      }
+    ]
+  },
+  {
     "name": "upnp_scan",
     "description": "Discover UPnP/SSDP devices on the local network (routers, Smart TVs, NAS, media renderers, printers, IoT devices). Returns device name, manufacturer, model, type, and exposed services. Use search_target 'ssdp:all' (default) to find everything, or filter by device type (e.g. 'upnp:rootdevice', 'urn:schemas-upnp-org:device:MediaRenderer:1'). Set auto_register=true to bulk-import all discovered devices into the device registry in a single call.",
     "required": [

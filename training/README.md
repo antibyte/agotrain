@@ -11,7 +11,7 @@ small model on AuraGo's native tools. The current pack is generated from
 
 Current generated inventory:
 
-- 252 tools and 1,497 schema-declared operations
+- 253 tools and 1,503 schema-declared operations
 - 5,600 training scenarios: 3,360 German and 2,240 English
 - deterministic family-level train/validation/test splits
 - Permanently held-out challenge scenarios, exactly two per tool

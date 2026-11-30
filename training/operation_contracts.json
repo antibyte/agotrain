@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "schema_sha256": "4942cd61e3c6a7e09034bc48de7de3642f731dcccbd54899d6fc28a1ee27a88b",
+  "schema_sha256": "82cec7035e743e1502011a7a20364a29cf2a6431d9f72a4e14f0052920826226",
   "tools": {
     "code_studio_workspace": {
       "default_arguments": {
@@ -22626,6 +22626,93 @@
           "required_fields": [
             "operation",
             "path"
+          ],
+          "excluded_fields": []
+        }
+      ]
+    },
+    "tubewatch": {
+      "default_arguments": {
+        "operation": "list_new"
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "add_channel",
+          "arguments": {
+            "operation": "add_channel",
+            "input": "@examplechannel",
+            "mode": "list"
+          },
+          "required_fields": [
+            "input",
+            "mode",
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "list_channels",
+          "arguments": {
+            "operation": "list_channels",
+            "query": "cooking"
+          },
+          "required_fields": [
+            "operation",
+            "query"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "list_new",
+          "arguments": {
+            "operation": "list_new"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "remove_channel",
+          "arguments": {
+            "operation": "remove_channel",
+            "id": "UCexampleChannel00000001"
+          },
+          "required_fields": [
+            "id",
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "set_mode",
+          "arguments": {
+            "operation": "set_mode",
+            "id": "UCexampleChannel00000001",
+            "mode": "notify"
+          },
+          "required_fields": [
+            "id",
+            "mode",
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "summarize_video",
+          "arguments": {
+            "operation": "summarize_video",
+            "video": "exampleVid1"
+          },
+          "required_fields": [
+            "operation",
+            "video"
           ],
           "excluded_fields": []
         }
