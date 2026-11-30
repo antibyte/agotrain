@@ -21,23 +21,23 @@
     "tool_recovery": 375
   },
   "split_counts": {
-    "test": 562,
+    "test": 565,
     "train": 4445,
-    "validation": 593
+    "validation": 590
   },
   "sha256": {
-    "dataset_alpaca.jsonl": "01943aab33aca9e0168c116e900eb9da5515bbbf60ee87c49d192ca4f2d8f2bb",
+    "dataset_alpaca.jsonl": "8df693e09cc6e86b1fa638571459bfe13d66050c7888bcb48c31784a598491d5",
     "dataset_challenge_native_fc.jsonl": "708708c3b232c28779e19ea1b413d8a331e80633f864c3566e65226e40495326",
-    "dataset_chatml.jsonl": "5c5ba03935aaecb700ee5b01e2a697db720eb9c87c3cde78d66d87ce139e6b02",
-    "dataset_native_fc.jsonl": "5c5ba03935aaecb700ee5b01e2a697db720eb9c87c3cde78d66d87ce139e6b02",
-    "dataset_native_fc_test.jsonl": "7506cf784d86cf96e8ccc0685397b9bab0153940b151a75432058582fb26f298",
-    "dataset_native_fc_train.jsonl": "b8bbf1857bfcb03d4f488d719ad3a8a9f2cb04c763e31666aa1b765855acc42b",
-    "dataset_native_fc_validation.jsonl": "470ff458e6746bb32f526916d22ac0a8ef54474be3745a47e132aab3334aae12",
-    "dataset_sharegpt.jsonl": "df8f8a6cedfc3564e9313a7b7b4eea0e291fec16c80edbf02f0938639a5c55a7",
-    "dataset_tagged_fc.jsonl": "07bdc75236c762f21f39d5fe4cf3da664374cebf2b5c2c96461f0cad7900acdc",
-    "dataset_tagged_fc_test.jsonl": "8519aea6e96e06a442d8d40bba3b74b0c0add7ece3a67a95e92934b7ed902de3",
-    "dataset_tagged_fc_train.jsonl": "4d830ccf6d8ddf1c742ce5b43c300cff7c5df9119a094168c4bdb1fc3dc7b4d6",
-    "dataset_tagged_fc_validation.jsonl": "ae1a557843c1ff2e027b905b2b516a681eb96819a168d896974e1c3071c65f32",
+    "dataset_chatml.jsonl": "472a79a7a9c9a0316d7f97d07fb7a4814cb4be74a68049d08834f2805cbd4e0e",
+    "dataset_native_fc.jsonl": "472a79a7a9c9a0316d7f97d07fb7a4814cb4be74a68049d08834f2805cbd4e0e",
+    "dataset_native_fc_test.jsonl": "92f6e5799fb94ab0bbef54d69566b42b0274a35090edad6ecb4cccfb21d9bc87",
+    "dataset_native_fc_train.jsonl": "212d1256353198f59e954549b5e743af98a872f2f887c4ebfd77c7c22183efae",
+    "dataset_native_fc_validation.jsonl": "88d364978fecce983a79156b60cb2cc06f054d41515d36d34597a76c7d9ca575",
+    "dataset_sharegpt.jsonl": "455db0e771fc2696ba2d153fd3d6ca8fad37a72235322a5483f6db11d483bc51",
+    "dataset_tagged_fc.jsonl": "a86ceaf30e30080c078aa8763d7bac4868de98f67e3ca4308db4a9b56b33aa03",
+    "dataset_tagged_fc_test.jsonl": "9ccfa12039d6c209ab12e295727b668bb98c5eb5302017609560320ef2502382",
+    "dataset_tagged_fc_train.jsonl": "308f1a1e680968ef5f12fd35adc834fb40fe60da3d7f40ed3b4d2c48302586d2",
+    "dataset_tagged_fc_validation.jsonl": "d6dec4a267ad13e28b020e65a533d4ee8874d900a513b13329e638c03a63aace",
     "tools_catalog.json": "047f57bb3e2cc38bfbd765a8396209d1ee10da5a0336e1a02f19b5ab9390246a",
     "tools_catalog.md": "bdd236b2f0b04e5458c415c3d7500cc6459fb72a94f84d0be93f5509fb73d0e4",
     "tools_list_compact.json": "db525c58c9083779738059c6c1130d961ba58206d3b6c0bfdd27526a4d4b348c"

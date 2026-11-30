@@ -45,6 +45,10 @@
   and scan for secrets before committing. Documentation and comments use English.
 - For sub-agents use Luna at Extra High. Suggest a better solution when one exists.
 
+- No automatic-retry (`tool_recovery`) example targets a mutation. The pinned
+  exporter classifies fixtures with AuraGo's runtime action policy, retries only
+  reads and rejects any conversation that repeats an identical mutating call.
+
 - Native desktop examples cover all 25 `virtual_computer_ui` operations in German and English, bind an explicit workspace, and use fresh element/image references. Keep webpages on `virtual_browser`; uncertain native mutations must never receive automatic retry scenarios.
 
 - Game Maker examples use a continuous file/build/preview/finish workflow. Frameworks and templates are optional; never teach mandatory design approval, gameplay validation, repair budgets or image quotas. Preview is server-bound to the active Studio job. Preserve paired DE/EN coverage for every current operation.
