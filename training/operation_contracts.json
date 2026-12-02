@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "schema_sha256": "82cec7035e743e1502011a7a20364a29cf2a6431d9f72a4e14f0052920826226",
+  "schema_sha256": "3c8df8142e48c7f170f1af145ce994a46e91b2d9bb0467e9a78de44a91b9f5da",
   "tools": {
     "code_studio_workspace": {
       "default_arguments": {
@@ -22713,6 +22713,65 @@
           "required_fields": [
             "operation",
             "video"
+          ],
+          "excluded_fields": []
+        }
+      ]
+    },
+    "browser_linux": {
+      "default_arguments": {
+        "operation": "status"
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "exec",
+          "arguments": {
+            "operation": "exec",
+            "command": "uname -a"
+          },
+          "required_fields": [
+            "command",
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "read_file",
+          "arguments": {
+            "operation": "read_file",
+            "path": "~/notes.txt"
+          },
+          "required_fields": [
+            "operation",
+            "path"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "status",
+          "arguments": {
+            "operation": "status"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "write_file",
+          "arguments": {
+            "operation": "write_file",
+            "path": "~/hello.txt",
+            "content": "hello"
+          },
+          "required_fields": [
+            "content",
+            "operation",
+            "path"
           ],
           "excluded_fields": []
         }
