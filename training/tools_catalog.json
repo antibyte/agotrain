@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
   "source": "aurago internal/agent.BuildNativeToolSchemaSnapshot.StrictSchemas (all feature flags enabled)",
-  "tool_count": 254,
-  "operation_count": 1507,
+  "tool_count": 256,
+  "operation_count": 1519,
   "call_format": "OpenAI-compatible native function calling with assistant tool_calls and role=tool results linked by tool_call_id.",
   "tools": [
     {
@@ -10688,7 +10688,7 @@
     },
     {
       "name": "execute_python",
-      "description": "Save and execute a Python script on the HOST system (unsandboxed). Use ONLY for persistent tools (save_tool), registered skills, or when execute_sandbox is unavailable. Prefer execute_sandbox for all other code execution.",
+      "description": "Execute a Python script in an isolated sandbox container (working directory /sandbox). The script cannot see agent workspace files, and files it writes are discarded after the run. Read, write and check workspace files with filesystem; put any file content the script needs into the code.",
       "parameters": {
         "additionalProperties": false,
         "properties": {
@@ -11075,7 +11075,7 @@
     },
     {
       "name": "execute_shell",
-      "description": "Run a shell command on the local system. Use for system info and commands that truly need a shell. For background work, do not pipe through tail because that masks the command exit code; AuraGo already keeps bounded logs. Wait with wait_for_event(process_exited), not sleep polling. Do not use for Virtual Desktop paths such as Apps/, Widgets/, agent_workspace/virtual_desktop, or Code Studio /workspace paths; use virtual_desktop instead. Do not use for homepage project files; use homepage instead.",
+      "description": "Run a shell command in an isolated container without the agent workspace; use filesystem for workspace files. Use for system info and commands that truly need a shell. For background work, do not pipe through tail because that masks the command exit code; AuraGo already keeps bounded logs. Wait with wait_for_event(process_exited), not sleep polling. Do not use for Virtual Desktop paths such as Apps/, Widgets/, agent_workspace/virtual_desktop, or Code Studio /workspace paths; use virtual_desktop instead. Do not use for homepage project files; use homepage instead.",
       "parameters": {
         "additionalProperties": false,
         "properties": {
@@ -13846,6 +13846,325 @@
       "manual_snippet": "# `form_automation` Tool\n\nThe **form_automation** tool allows you to interact with web forms using a headless Chromium browser (go-rod). It can inspect form fields on any page, fill them programmatically, and submit them.\n\n**Requires:** `tools.form_automation.enabled: true` and `tools.web_capture.enabled: true` in config.\n\n## Operations\n\n### `get_fields` — Inspect form inputs\nReturns a list of all input, textarea, select, and submit button elements on the page with their CSS selectors, types, names, and current values.\n\n### `fill_submit` — Fill fields and submit\nFills in form fields using CSS selectors as keys and the desired values as values. Optionally clicks a specific submit button; if no submit selector is given, the first submit button is used automatically. Optionally saves a sc…"
     },
     {
+      "name": "forma_model",
+      "description": "Create and revise editable CAD models in Forma-Pipe, e.g. part = box(1, 1, 1). Read the local language reference, list the private library, inspect geometry (optionally request PNG visual feedback), recover editable source, or export a pinned revision.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "format": {
+            "enum": [
+              "forma",
+              "glb",
+              "stl",
+              "3mf",
+              "png",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "library model ID from create or list",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "create: model name; revise: optional replacement name",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "offset": {
+            "description": "read and reference: byte offset from the prior next_offset, default 0",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "operation": {
+            "description": "reference, list, create, inspect, read source, revise, or export",
+            "enum": [
+              "reference",
+              "list",
+              "create",
+              "inspect",
+              "read",
+              "revise",
+              "export"
+            ],
+            "type": "string"
+          },
+          "query": {
+            "description": "list: optional name search",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "description": "explicit revision for revise and export, optional exact revision for read and inspect",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "source": {
+            "description": "complete Forma-Pipe source for create or revise, optional unsaved source for inspect",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "topic": {
+            "description": "reference: optional local language reference topic",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "visual": {
+            "description": "inspect: request actual rendered PNG feedback using an available private multimodal route",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "_todo",
+          "format",
+          "id",
+          "name",
+          "offset",
+          "operation",
+          "query",
+          "revision",
+          "source",
+          "topic",
+          "visual"
+        ],
+        "type": "object"
+      },
+      "argument_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": "string"
+          },
+          "format": {
+            "enum": [
+              "forma",
+              "glb",
+              "stl",
+              "3mf",
+              "png"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "library model ID from create or list",
+            "type": "string"
+          },
+          "name": {
+            "description": "create: model name; revise: optional replacement name",
+            "type": "string"
+          },
+          "offset": {
+            "description": "read and reference: byte offset from the prior next_offset, default 0",
+            "type": "integer"
+          },
+          "operation": {
+            "description": "reference, list, create, inspect, read source, revise, or export",
+            "enum": [
+              "reference",
+              "list",
+              "create",
+              "inspect",
+              "read",
+              "revise",
+              "export"
+            ],
+            "type": "string"
+          },
+          "query": {
+            "description": "list: optional name search",
+            "type": "string"
+          },
+          "revision": {
+            "description": "explicit revision for revise and export, optional exact revision for read and inspect",
+            "type": "integer"
+          },
+          "source": {
+            "description": "complete Forma-Pipe source for create or revise, optional unsaved source for inspect",
+            "type": "string"
+          },
+          "topic": {
+            "description": "reference: optional local language reference topic",
+            "type": "string"
+          },
+          "visual": {
+            "description": "inspect: request actual rendered PNG feedback using an available private multimodal route",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "type": "object"
+      },
+      "required": [
+        "_todo",
+        "format",
+        "id",
+        "name",
+        "offset",
+        "operation",
+        "query",
+        "revision",
+        "source",
+        "topic",
+        "visual"
+      ],
+      "properties": {
+        "_todo": {
+          "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "format": {
+          "enum": [
+            "forma",
+            "glb",
+            "stl",
+            "3mf",
+            "png",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "library model ID from create or list",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "create: model name; revise: optional replacement name",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "offset": {
+          "description": "read and reference: byte offset from the prior next_offset, default 0",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "reference, list, create, inspect, read source, revise, or export",
+          "enum": [
+            "reference",
+            "list",
+            "create",
+            "inspect",
+            "read",
+            "revise",
+            "export"
+          ],
+          "type": "string"
+        },
+        "query": {
+          "description": "list: optional name search",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revision": {
+          "description": "explicit revision for revise and export, optional exact revision for read and inspect",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "source": {
+          "description": "complete Forma-Pipe source for create or revise, optional unsaved source for inspect",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "topic": {
+          "description": "reference: optional local language reference topic",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visual": {
+          "description": "inspect: request actual rendered PNG feedback using an available private multimodal route",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "tier": "extended",
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "create"
+        },
+        {
+          "selector": "operation",
+          "value": "export"
+        },
+        {
+          "selector": "operation",
+          "value": "inspect"
+        },
+        {
+          "selector": "operation",
+          "value": "list"
+        },
+        {
+          "selector": "operation",
+          "value": "read"
+        },
+        {
+          "selector": "operation",
+          "value": "reference"
+        },
+        {
+          "selector": "operation",
+          "value": "revise"
+        }
+      ],
+      "manual_path": "prompts/tools_manuals/forma_model.md",
+      "manual_snippet": "# Forma model\n\nUse `forma_model` to create and revise editable Forma-Pipe CAD models in the\nprivate owner library. The normal chat tool works without Virtual Desktop.\nStudio shows the same saved models when enabled.\n\n- `reference` reads the pinned local Forma-Pipe reference. Send an optional\n  `topic` and continue with the returned `next_offset` until `total_bytes`.\n- `list` accepts a model-name `query` and an optional row `offset`.\n- `inspect` accepts either unsaved `source`, or a model `id` and optional\n  `revision`. It returns bounds, triangle count, per-part and build diagnostics.\n  `visual: true` explicitly requests feedback from a private PNG-capable model\n  route when configured. Describe numeric results if visual feedback is unavailable.\n- `create` accepts `name` and complete `sour…"
+    },
+    {
       "name": "frigate",
       "description": "Query Frigate NVR: camera status, object detection events, review summaries, snapshots, clips, recordings, and config.",
       "parameters": {
@@ -15385,7 +15704,7 @@
     },
     {
       "name": "game_maker_asset",
-      "description": "Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d supply 1–64 exact asset_ids; only those models and dependencies are imported. generate supports image, music or local procedural sfx (.wav + ZzFX). Never guess paths, bones or clips. Import and generation are optional.",
+      "description": "Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d packs supply 1–64 exact asset_ids. generate supports image, music, procedural sfx (.wav + ZzFX) or model3d from Forma-Pipe in an enabled 3D Studio job. Never guess paths, bones or clips. Import and generation are optional.",
       "parameters": {
         "additionalProperties": false,
         "properties": {
@@ -15458,6 +15777,7 @@
               "image",
               "music",
               "sfx",
+              "model3d",
               null
             ],
             "type": [
@@ -15470,6 +15790,13 @@
             "minimum": 1,
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Optional label for a generated Forma model",
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -15523,6 +15850,13 @@
               "null"
             ]
           },
+          "source": {
+            "description": "Complete Forma-Pipe for generate kind=model3d in an enabled 3D Studio job",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "title": {
             "description": "Optional music title",
             "type": [
@@ -15556,12 +15890,14 @@
           "job_id",
           "kind",
           "limit",
+          "name",
           "operation",
           "pack_id",
           "path",
           "prompt",
           "query",
           "seed",
+          "source",
           "title",
           "view"
         ],
@@ -15616,7 +15952,8 @@
             "enum": [
               "image",
               "music",
-              "sfx"
+              "sfx",
+              "model3d"
             ],
             "type": "string"
           },
@@ -15624,6 +15961,10 @@
             "maximum": 12,
             "minimum": 1,
             "type": "integer"
+          },
+          "name": {
+            "description": "Optional label for a generated Forma model",
+            "type": "string"
           },
           "operation": {
             "enum": [
@@ -15656,6 +15997,10 @@
             "description": "Local music or sfx seed, 0–2147483647; omit for automatic/random",
             "type": "integer"
           },
+          "source": {
+            "description": "Complete Forma-Pipe for generate kind=model3d in an enabled 3D Studio job",
+            "type": "string"
+          },
           "title": {
             "description": "Optional music title",
             "type": "string"
@@ -15687,12 +16032,14 @@
         "job_id",
         "kind",
         "limit",
+        "name",
         "operation",
         "pack_id",
         "path",
         "prompt",
         "query",
         "seed",
+        "source",
         "title",
         "view"
       ],
@@ -15766,6 +16113,7 @@
             "image",
             "music",
             "sfx",
+            "model3d",
             null
           ],
           "type": [
@@ -15778,6 +16126,13 @@
           "minimum": 1,
           "type": [
             "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Optional label for a generated Forma model",
+          "type": [
+            "string",
             "null"
           ]
         },
@@ -15828,6 +16183,13 @@
           "description": "Local music or sfx seed, 0–2147483647; omit for automatic/random",
           "type": [
             "integer",
+            "null"
+          ]
+        },
+        "source": {
+          "description": "Complete Forma-Pipe for generate kind=model3d in an enabled 3D Studio job",
+          "type": [
+            "string",
             "null"
           ]
         },
@@ -16702,7 +17064,7 @@
             ]
           },
           "topic": {
-            "description": "reference: optional craft recipe topic with copy-pasteable JS/TS snippets",
+            "description": "reference: craft recipe with JS/TS snippets, or forma for the modeling language in an enabled 3D Studio job",
             "enum": [
               "juice",
               "particles",
@@ -16712,6 +17074,7 @@
               "save",
               "tweening",
               "ui-hud",
+              "forma",
               null
             ],
             "type": [
@@ -16781,7 +17144,7 @@
             "type": "string"
           },
           "topic": {
-            "description": "reference: optional craft recipe topic with copy-pasteable JS/TS snippets",
+            "description": "reference: craft recipe with JS/TS snippets, or forma for the modeling language in an enabled 3D Studio job",
             "enum": [
               "juice",
               "particles",
@@ -16790,7 +17153,8 @@
               "pathfinding",
               "save",
               "tweening",
-              "ui-hud"
+              "ui-hud",
+              "forma"
             ],
             "type": "string"
           }
@@ -16874,7 +17238,7 @@
           ]
         },
         "topic": {
-          "description": "reference: optional craft recipe topic with copy-pasteable JS/TS snippets",
+          "description": "reference: craft recipe with JS/TS snippets, or forma for the modeling language in an enabled 3D Studio job",
           "enum": [
             "juice",
             "particles",
@@ -16884,6 +17248,7 @@
             "save",
             "tweening",
             "ui-hud",
+            "forma",
             null
           ],
           "type": [
@@ -70134,6 +70499,352 @@
       "tier": "extended",
       "manual_path": "prompts/tools_manuals/wake_on_lan.md",
       "manual_snippet": "# Wake-on-LAN (`wake_on_lan`)\n\nSend a Wake-on-LAN magic packet to wake up a device on the local network. The device must support WOL and be physically connected to the network (or be on the same broadcast domain).\n\n## Parameters\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `server_id` | string | no | Device ID from the inventory (MAC address is auto-resolved) |\n| `mac_address` | string | no* | MAC address of the device (e.g. `AA:BB:CC:DD:EE:FF`). Required if server_id not provided. |\n| `ip_address` | string | no | Broadcast IP address (e.g. `192.168.1.255`). Defaults to `255.255.255.255`. |\n\n*Either `server_id` or `mac_address` must be provided.\n\n## Examples\n\n**Wake a device by inventory ID:**\n```json\n{\"action\": \"wake_on_lan\", \"server_id\": …"
+    },
+    {
+      "name": "wasbas",
+      "description": "WasBas BASIC: check or run a program (inline code, or a .bas file or project below WasBas/), search the language docs, save code as a .bas file, or open it in the WasBas app.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "code": {
+            "description": "BASIC source; check and run use it instead of path; save writes it",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "frames": {
+            "description": "run: Flip limit of a graphics program (default 300, max 6000)",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "key_events": {
+            "description": "run: key presses [{frame, key, hold}]; key is a KEY_ name without KEY_ (right, space, a), held for hold frames",
+            "items": {
+              "description": "key_events item. Provide as a JSON object string.",
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "keys": {
+            "description": "run: InKey queue, one character per key press",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "description": "docs: max results 1-25 (default 10)",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_steps": {
+            "description": "run: step limit (default 50000000)",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "operation": {
+            "description": "check compiles, run executes headless, docs searches the reference, save writes a .bas file, open shows WasBas",
+            "enum": [
+              "check",
+              "run",
+              "docs",
+              "save",
+              "open"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "description": "A .bas file or project folder below WasBas/, e.g. WasBas/hello (save: the .bas file)",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "query": {
+            "description": "docs: builtin name, keyword or topic; empty lists the topics",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "seed": {
+            "description": "run: virtual clock start in ms (Timer, Randomize)",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "stdin": {
+            "description": "run: one line per Input or Line Input",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "timeout_ms": {
+            "description": "run: time limit in ms (default 5000, max 30000)",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "_todo",
+          "code",
+          "frames",
+          "key_events",
+          "keys",
+          "limit",
+          "max_steps",
+          "operation",
+          "path",
+          "query",
+          "seed",
+          "stdin",
+          "timeout_ms"
+        ],
+        "type": "object"
+      },
+      "argument_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "_todo": {
+            "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+            "type": "string"
+          },
+          "code": {
+            "description": "BASIC source; check and run use it instead of path; save writes it",
+            "type": "string"
+          },
+          "frames": {
+            "description": "run: Flip limit of a graphics program (default 300, max 6000)",
+            "type": "integer"
+          },
+          "key_events": {
+            "description": "run: key presses [{frame, key, hold}]; key is a KEY_ name without KEY_ (right, space, a), held for hold frames",
+            "items": {
+              "description": "key_events item. Provide as a JSON object string.",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "keys": {
+            "description": "run: InKey queue, one character per key press",
+            "type": "string"
+          },
+          "limit": {
+            "description": "docs: max results 1-25 (default 10)",
+            "type": "integer"
+          },
+          "max_steps": {
+            "description": "run: step limit (default 50000000)",
+            "type": "integer"
+          },
+          "operation": {
+            "description": "check compiles, run executes headless, docs searches the reference, save writes a .bas file, open shows WasBas",
+            "enum": [
+              "check",
+              "run",
+              "docs",
+              "save",
+              "open"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "description": "A .bas file or project folder below WasBas/, e.g. WasBas/hello (save: the .bas file)",
+            "type": "string"
+          },
+          "query": {
+            "description": "docs: builtin name, keyword or topic; empty lists the topics",
+            "type": "string"
+          },
+          "seed": {
+            "description": "run: virtual clock start in ms (Timer, Randomize)",
+            "type": "integer"
+          },
+          "stdin": {
+            "description": "run: one line per Input or Line Input",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "timeout_ms": {
+            "description": "run: time limit in ms (default 5000, max 30000)",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "type": "object"
+      },
+      "required": [
+        "_todo",
+        "code",
+        "frames",
+        "key_events",
+        "keys",
+        "limit",
+        "max_steps",
+        "operation",
+        "path",
+        "query",
+        "seed",
+        "stdin",
+        "timeout_ms"
+      ],
+      "properties": {
+        "_todo": {
+          "description": "Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "code": {
+          "description": "BASIC source; check and run use it instead of path; save writes it",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "frames": {
+          "description": "run: Flip limit of a graphics program (default 300, max 6000)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "key_events": {
+          "description": "run: key presses [{frame, key, hold}]; key is a KEY_ name without KEY_ (right, space, a), held for hold frames",
+          "items": {
+            "description": "key_events item. Provide as a JSON object string.",
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "keys": {
+          "description": "run: InKey queue, one character per key press",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limit": {
+          "description": "docs: max results 1-25 (default 10)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "max_steps": {
+          "description": "run: step limit (default 50000000)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "check compiles, run executes headless, docs searches the reference, save writes a .bas file, open shows WasBas",
+          "enum": [
+            "check",
+            "run",
+            "docs",
+            "save",
+            "open"
+          ],
+          "type": "string"
+        },
+        "path": {
+          "description": "A .bas file or project folder below WasBas/, e.g. WasBas/hello (save: the .bas file)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "query": {
+          "description": "docs: builtin name, keyword or topic; empty lists the topics",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seed": {
+          "description": "run: virtual clock start in ms (Timer, Randomize)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "stdin": {
+          "description": "run: one line per Input or Line Input",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "timeout_ms": {
+          "description": "run: time limit in ms (default 5000, max 30000)",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "tier": "extended",
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "check"
+        },
+        {
+          "selector": "operation",
+          "value": "docs"
+        },
+        {
+          "selector": "operation",
+          "value": "open"
+        },
+        {
+          "selector": "operation",
+          "value": "run"
+        },
+        {
+          "selector": "operation",
+          "value": "save"
+        }
+      ],
+      "manual_path": "prompts/tools_manuals/wasbas.md",
+      "manual_snippet": "# WasBas (BASIC compiler, interpreter and IDE)\n\nWasBas is the built-in BASIC of the desktop: a QBasic-style language that the WasBas app compiles to WebAssembly. The `wasbas` tool checks and runs programs headless on the interpreter, searches the language reference, saves `.bas` files into the desktop workspace and opens them in the WasBas app.\n\n`check`, `run` and `docs` with inline `code` need nothing else. Reading `path` needs the virtual desktop. `save` and `open` also need agent control of a desktop that is not read-only.\n\n## Workflow\n\n1. Look up what you are unsure about. `docs` searches the builtins (an exact name comes first) and the language topics:\n\n```json\n{\"action\": \"wasbas\", \"operation\": \"docs\", \"query\": \"Mid\", \"limit\": 3}\n```\n\n2. Check the program. `check` compiles without run…"
     },
     {
       "name": "web_capture",

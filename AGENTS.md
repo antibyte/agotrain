@@ -52,6 +52,7 @@
 - Native desktop examples cover all 25 `virtual_computer_ui` operations in German and English, bind an explicit workspace, and use fresh element/image references. Keep webpages on `virtual_browser`; uncertain native mutations must never receive automatic retry scenarios.
 
 - Game Maker examples use a continuous file/build/preview/finish workflow. Frameworks and templates are optional; never teach mandatory design approval, gameplay validation, repair budgets or image quotas. Preview is server-bound to the active Studio job. Preserve paired DE/EN coverage for every current operation.
+- Forma fixtures use synthetic model IDs, complete Forma-Pipe source and a pinned revision for changes and exports. Keep all seven operations covered in German and English, with mutations excluded from automatic retries.
 
 ## Verification
 

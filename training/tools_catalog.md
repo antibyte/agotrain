@@ -2,8 +2,8 @@
 
 Generated deterministically from `BuildNativeToolSchemaSnapshot(...).StrictSchemas()` with all feature flags enabled.
 
-- Tools: **254**
-- Enumerated operations: **1507**
+- Tools: **256**
+- Enumerated operations: **1519**
 - Native format: assistant `tool_calls` followed by adjacent `role=tool` messages with matching `tool_call_id`.
 - Hidden format: `discover_tools`, then the returned binding `call_method` such as `invoke_tool`.
 
@@ -825,7 +825,7 @@ Query the optional evomap.ai GEP/A2A integration for status, registration metada
 
 ## `execute_python`
 
-Save and execute a Python script on the HOST system (unsandboxed). Use ONLY for persistent tools (save_tool), registered skills, or when execute_sandbox is unavailable. Prefer execute_sandbox for all other code execution.
+Execute a Python script in an isolated sandbox container (working directory /sandbox). The script cannot see agent workspace files, and files it writes are discarded after the run. Read, write and check workspace files with filesystem; put any file content the script needs into the code.
 
 - Tier: `extended`
 - Required: `_todo`, `background`, `code`, `credential_ids`, `description`, `enable_tool_bridge`, `tool_bridge_call_limit`, `vault_keys`
@@ -861,7 +861,7 @@ Execute code in an isolated Docker sandbox. Supports multiple languages (Python,
 
 ## `execute_shell`
 
-Run a shell command on the local system. Use for system info and commands that truly need a shell. For background work, do not pipe through tail because that masks the command exit code; AuraGo already keeps bounded logs. Wait with wait_for_event(process_exited), not sleep polling. Do not use for Virtual Desktop paths such as Apps/, Widgets/, agent_workspace/virtual_desktop, or Code Studio /workspace paths; use virtual_desktop instead. Do not use for homepage project files; use homepage instead.
+Run a shell command in an isolated container without the agent workspace; use filesystem for workspace files. Use for system info and commands that truly need a shell. For background work, do not pipe through tail because that masks the command exit code; AuraGo already keeps bounded logs. Wait with wait_for_event(process_exited), not sleep polling. Do not use for Virtual Desktop paths such as Apps/, Widgets/, agent_workspace/virtual_desktop, or Code Studio /workspace paths; use virtual_desktop instead. Do not use for homepage project files; use homepage instead.
 
 - Tier: `core`
 - Required: `_todo`, `background`, `command`
@@ -1121,6 +1121,29 @@ Interact with web forms using a headless Chromium browser. Operations: 'get_fiel
 | `selector` | `string` | CSS selector for click operation, or submit button for fill_submit (default: first submit button) |
 | `url` | `string` | Page URL to load (http or https) |
 
+## `forma_model`
+
+Create and revise editable CAD models in Forma-Pipe, e.g. part = box(1, 1, 1). Read the local language reference, list the private library, inspect geometry (optionally request PNG visual feedback), recover editable source, or export a pinned revision.
+
+- Tier: `extended`
+- Required: `_todo`, `format`, `id`, `name`, `offset`, `operation`, `query`, `revision`, `source`, `topic`, `visual`
+- Operations: 7
+- Manual: `prompts/tools_manuals/forma_model.md`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
+| `format` | `string` |  |
+| `id` | `string` | library model ID from create or list |
+| `name` | `string` | create: model name; revise: optional replacement name |
+| `offset` | `integer` | read and reference: byte offset from the prior next_offset, default 0 |
+| `operation` | `string` | reference, list, create, inspect, read source, revise, or export |
+| `query` | `string` | list: optional name search |
+| `revision` | `integer` | explicit revision for revise and export, optional exact revision for read and inspect |
+| `source` | `string` | complete Forma-Pipe source for create or revise, optional unsaved source for inspect |
+| `topic` | `string` | reference: optional local language reference topic |
+| `visual` | `boolean` | inspect: request actual rendered PNG feedback using an available private multimodal route |
+
 ## `frigate`
 
 Query Frigate NVR: camera status, object detection events, review summaries, snapshots, clips, recordings, and config.
@@ -1258,10 +1281,10 @@ Fritz!Box DVB-C TV (cable models only): list channels with stream URLs.
 
 ## `game_maker_asset`
 
-Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d supply 1–64 exact asset_ids; only those models and dependencies are imported. generate supports image, music or local procedural sfx (.wav + ZzFX). Never guess paths, bones or clips. Import and generation are optional.
+Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d packs supply 1–64 exact asset_ids. generate supports image, music, procedural sfx (.wav + ZzFX) or model3d from Forma-Pipe in an enabled 3D Studio job. Never guess paths, bones or clips. Import and generation are optional.
 
 - Tier: `rare`
-- Required: `_todo`, `assembly_id`, `asset_id`, `asset_ids`, `asset_kind`, `bpm`, `duration_seconds`, `job_id`, `kind`, `limit`, `operation`, `pack_id`, `path`, `prompt`, `query`, `seed`, `title`, `view`
+- Required: `_todo`, `assembly_id`, `asset_id`, `asset_ids`, `asset_kind`, `bpm`, `duration_seconds`, `job_id`, `kind`, `limit`, `name`, `operation`, `pack_id`, `path`, `prompt`, `query`, `seed`, `source`, `title`, `view`
 - Operations: 6
 
 | Parameter | Type | Description |
@@ -1276,12 +1299,14 @@ Search matching sprite2d or model3d assets, then describe_asset for exact IDs, a
 | `job_id` | `string` | Active Game Maker job ID |
 | `kind` | `string` |  |
 | `limit` | `integer` |  |
+| `name` | `string` | Optional label for a generated Forma model |
 | `operation` | `string` |  |
 | `pack_id` | `string` | Exact pack_id from search_assets or list_packs; required for describe_pack and import_pack, and recommended for describe_asset (auto-resolved when asset_id/assembly_id is unique across packs). |
 | `path` | `string` | Destination under assets/ |
 | `prompt` | `string` | Concise asset prompt |
 | `query` | `string` | English asset search terms; returns six compact matches by default |
 | `seed` | `integer` | Local music or sfx seed, 0–2147483647; omit for automatic/random |
+| `source` | `string` | Complete Forma-Pipe for generate kind=model3d in an enabled 3D Studio job |
 | `title` | `string` | Optional music title |
 | `view` | `string` |  |
 
@@ -1340,7 +1365,7 @@ Inspect project files and capabilities, build, finish and publish, add local run
 | `library` | `string` | add_library: local runtime/helper bundle to copy into vendor/ without overwriting index.html or src/main.ts |
 | `operation` | `string` |  |
 | `template` | `string` | Optional template: canvas, shooter, platformer, topdown, blocks, board, minimal, three, fps, exploration, transport, flight, space, voxel. use_template replaces entry files; read existing work first. |
-| `topic` | `string` | reference: optional craft recipe topic with copy-pasteable JS/TS snippets |
+| `topic` | `string` | reference: craft recipe with JS/TS snippets, or forma for the modeling language in an enabled 3D Studio job |
 
 ## `generate_image`
 
@@ -4761,6 +4786,31 @@ Send a Wake-on-LAN magic packet to wake up a device. Use the device's registered
 | `ip_address` | `string` | Optional broadcast IP address (e.g. '192.168.1.255'). Defaults to 255.255.255.255. |
 | `mac_address` | `string` | MAC address to wake up (e.g. 'AA:BB:CC:DD:EE:FF'). Required if server_id is not provided or the device has no MAC registered. |
 | `server_id` | `string` | Device ID from inventory (the registered MAC address will be used automatically) |
+
+## `wasbas`
+
+WasBas BASIC: check or run a program (inline code, or a .bas file or project below WasBas/), search the language docs, save code as a .bas file, or open it in the WasBas app.
+
+- Tier: `extended`
+- Required: `_todo`, `code`, `frames`, `key_events`, `keys`, `limit`, `max_steps`, `operation`, `path`, `query`, `seed`, `stdin`, `timeout_ms`
+- Operations: 5
+- Manual: `prompts/tools_manuals/wasbas.md`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
+| `code` | `string` | BASIC source; check and run use it instead of path; save writes it |
+| `frames` | `integer` | run: Flip limit of a graphics program (default 300, max 6000) |
+| `key_events` | `array` | run: key presses [{frame, key, hold}]; key is a KEY_ name without KEY_ (right, space, a), held for hold frames |
+| `keys` | `string` | run: InKey queue, one character per key press |
+| `limit` | `integer` | docs: max results 1-25 (default 10) |
+| `max_steps` | `integer` | run: step limit (default 50000000) |
+| `operation` | `string` | check compiles, run executes headless, docs searches the reference, save writes a .bas file, open shows WasBas |
+| `path` | `string` | A .bas file or project folder below WasBas/, e.g. WasBas/hello (save: the .bas file) |
+| `query` | `string` | docs: builtin name, keyword or topic; empty lists the topics |
+| `seed` | `integer` | run: virtual clock start in ms (Timer, Randomize) |
+| `stdin` | `array` | run: one line per Input or Line Input |
+| `timeout_ms` | `integer` | run: time limit in ms (default 5000, max 30000) |
 
 ## `web_capture`
 

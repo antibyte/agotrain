@@ -1522,7 +1522,7 @@
   },
   {
     "name": "execute_python",
-    "description": "Save and execute a Python script on the HOST system (unsandboxed). Use ONLY for persistent tools (save_tool), registered skills, or when execute_sandbox is unavailable. Prefer execute_sandbox for all other code execution.",
+    "description": "Execute a Python script in an isolated sandbox container (working directory /sandbox). The script cannot see agent workspace files, and files it writes are discarded after the run. Read, write and check workspace files with filesystem; put any file content the script needs into the code.",
     "required": [
       "_todo",
       "background",
@@ -1551,7 +1551,7 @@
   },
   {
     "name": "execute_shell",
-    "description": "Run a shell command on the local system. Use for system info and commands that truly need a shell. For background work, do not pipe through tail because that masks the command exit code; AuraGo already keeps bounded logs. Wait with wait_for_event(process_exited), not sleep polling. Do not use for Virtual Desktop paths such as Apps/, Widgets/, agent_workspace/virtual_desktop, or Code Studio /workspace paths; use virtual_desktop instead. Do not use for homepage project files; use homepage instead.",
+    "description": "Run a shell command in an isolated container without the agent workspace; use filesystem for workspace files. Use for system info and commands that truly need a shell. For background work, do not pipe through tail because that masks the command exit code; AuraGo already keeps bounded logs. Wait with wait_for_event(process_exited), not sleep polling. Do not use for Virtual Desktop paths such as Apps/, Widgets/, agent_workspace/virtual_desktop, or Code Studio /workspace paths; use virtual_desktop instead. Do not use for homepage project files; use homepage instead.",
     "required": [
       "_todo",
       "background",
@@ -1934,6 +1934,54 @@
     ]
   },
   {
+    "name": "forma_model",
+    "description": "Create and revise editable CAD models in Forma-Pipe, e.g. part = box(1, 1, 1). Read the local language reference, list the private library, inspect geometry (optionally request PNG visual feedback), recover editable source, or export a pinned revision.",
+    "required": [
+      "_todo",
+      "format",
+      "id",
+      "name",
+      "offset",
+      "operation",
+      "query",
+      "revision",
+      "source",
+      "topic",
+      "visual"
+    ],
+    "tier": "extended",
+    "operations": [
+      {
+        "selector": "operation",
+        "value": "create"
+      },
+      {
+        "selector": "operation",
+        "value": "export"
+      },
+      {
+        "selector": "operation",
+        "value": "inspect"
+      },
+      {
+        "selector": "operation",
+        "value": "list"
+      },
+      {
+        "selector": "operation",
+        "value": "read"
+      },
+      {
+        "selector": "operation",
+        "value": "reference"
+      },
+      {
+        "selector": "operation",
+        "value": "revise"
+      }
+    ]
+  },
+  {
     "name": "frigate",
     "description": "Query Frigate NVR: camera status, object detection events, review summaries, snapshots, clips, recordings, and config.",
     "required": [
@@ -2225,7 +2273,7 @@
   },
   {
     "name": "game_maker_asset",
-    "description": "Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d supply 1–64 exact asset_ids; only those models and dependencies are imported. generate supports image, music or local procedural sfx (.wav + ZzFX). Never guess paths, bones or clips. Import and generation are optional.",
+    "description": "Search matching sprite2d or model3d assets, then describe_asset for exact IDs, actions, orientation and helper usage. import_pack returns project-local copies. For model3d packs supply 1–64 exact asset_ids. generate supports image, music, procedural sfx (.wav + ZzFX) or model3d from Forma-Pipe in an enabled 3D Studio job. Never guess paths, bones or clips. Import and generation are optional.",
     "required": [
       "_todo",
       "assembly_id",
@@ -2237,12 +2285,14 @@
       "job_id",
       "kind",
       "limit",
+      "name",
       "operation",
       "pack_id",
       "path",
       "prompt",
       "query",
       "seed",
+      "source",
       "title",
       "view"
     ],
@@ -9481,6 +9531,48 @@
       "server_id"
     ],
     "tier": "extended"
+  },
+  {
+    "name": "wasbas",
+    "description": "WasBas BASIC: check or run a program (inline code, or a .bas file or project below WasBas/), search the language docs, save code as a .bas file, or open it in the WasBas app.",
+    "required": [
+      "_todo",
+      "code",
+      "frames",
+      "key_events",
+      "keys",
+      "limit",
+      "max_steps",
+      "operation",
+      "path",
+      "query",
+      "seed",
+      "stdin",
+      "timeout_ms"
+    ],
+    "tier": "extended",
+    "operations": [
+      {
+        "selector": "operation",
+        "value": "check"
+      },
+      {
+        "selector": "operation",
+        "value": "docs"
+      },
+      {
+        "selector": "operation",
+        "value": "open"
+      },
+      {
+        "selector": "operation",
+        "value": "run"
+      },
+      {
+        "selector": "operation",
+        "value": "save"
+      }
+    ]
   },
   {
     "name": "web_capture",

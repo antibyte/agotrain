@@ -1,45 +1,45 @@
 {
   "schema_version": "2.0",
   "scenario_count": 5600,
-  "challenge_count": 508,
-  "tool_count": 254,
-  "operation_count": 1507,
+  "challenge_count": 512,
+  "tool_count": 256,
+  "operation_count": 1519,
   "language_counts": {
     "de": 3360,
     "en": 2240
   },
   "kind_counts": {
     "clarification": 100,
-    "direct_success": 3180,
+    "direct_success": 3204,
     "disabled": 100,
     "discover_invoke": 500,
     "irrelevant": 100,
     "missing_parameters": 100,
-    "multi_call": 670,
+    "multi_call": 646,
     "safety_refusal": 100,
     "tool_error": 375,
     "tool_recovery": 375
   },
   "split_counts": {
-    "test": 585,
-    "train": 4439,
-    "validation": 576
+    "test": 586,
+    "train": 4413,
+    "validation": 601
   },
   "sha256": {
-    "dataset_alpaca.jsonl": "635e91ed48636fe8533a15f464463d6fa3400f3b448c8ba26ae8e7eeee705eec",
-    "dataset_challenge_native_fc.jsonl": "562c33fe0e57dd9f245624c0700d748fa22c4d29f06509cbae8130cf78bd71cf",
-    "dataset_chatml.jsonl": "1998e88cd8cbe679bb4a10b364cdfcf49ced39682accc758cfae45ec18f19d64",
-    "dataset_native_fc.jsonl": "1998e88cd8cbe679bb4a10b364cdfcf49ced39682accc758cfae45ec18f19d64",
-    "dataset_native_fc_test.jsonl": "de0b200a75b1f1bdbc44d728e1d28e0b181d0599e32d58a8e277590594be5723",
-    "dataset_native_fc_train.jsonl": "aeb81cb6c54ea6235afc0f0b5fe2625de9870f5f29ee57e77f067eeb27a31459",
-    "dataset_native_fc_validation.jsonl": "b5fbf76b5f613298c0ffbe7ffea35ee21e42a16be7430dc3e25482cd2843d871",
-    "dataset_sharegpt.jsonl": "6f76b69cea646cfc8593592837e73f1459d3462fe04fcf82dcef0f30e5f89728",
-    "dataset_tagged_fc.jsonl": "6e04a4b1c40c8ba41f4efbf94c31adf74cc422d2aecff02e306cb64e4f1283cb",
-    "dataset_tagged_fc_test.jsonl": "bdc16816b717fadb1500bf2fa5ba647c2371d5b9b9ec8b3eab84335c5e72d9dd",
-    "dataset_tagged_fc_train.jsonl": "325253bd8e4df85a3af41a5227745a405a0c5b37c70a265f3b146a931d2362bb",
-    "dataset_tagged_fc_validation.jsonl": "85be37a73d39fcf744fe53e05d2a64cef2e5febebb8f74793f285103659f297c",
-    "tools_catalog.json": "c2952ac9e54d0b33af804c88eef41a39d02ac70497ed473df4cde4899cb7250c",
-    "tools_catalog.md": "35c2022f174bcbb154039a3675d4af0498df4d02fd10d0d0d5a6e092ced6a096",
-    "tools_list_compact.json": "3764e444b68443aadd3c6d4bd8085dfc36030b7210af2337a54eb445885fbbef"
+    "dataset_alpaca.jsonl": "1a0b68df45455d325ff671a0281c998006cfa471f9ac553f36f434e5d19358ce",
+    "dataset_challenge_native_fc.jsonl": "8ab7db69f7484b3fb4c9747163f3a8747ae92ce63baafec709ea1845219b103f",
+    "dataset_chatml.jsonl": "542a2628c33677fa25a8befca2b298b463a580c89bf5b23913cf05b35ff3068e",
+    "dataset_native_fc.jsonl": "542a2628c33677fa25a8befca2b298b463a580c89bf5b23913cf05b35ff3068e",
+    "dataset_native_fc_test.jsonl": "c6257f65e33a1783e6ec2af9161d4494b7b3ef3617f00af0785a69aa7a9ccefa",
+    "dataset_native_fc_train.jsonl": "dc0a1e30180682565f1c7b9aa86f49d9f865fb7ccde03b92c5355c6ff13c87be",
+    "dataset_native_fc_validation.jsonl": "84bff5c287e62ee232ddc23877b54104db4a688097675554896b8b0afda395ca",
+    "dataset_sharegpt.jsonl": "8aeec5581c08e267c175ee7bb8ef7abac2b598f8e8745fcecb114a2d7467f6f1",
+    "dataset_tagged_fc.jsonl": "3b962bf1b29a4e6829a809b22545a1a194ad4a579345f9dd40e58020d863a5c5",
+    "dataset_tagged_fc_test.jsonl": "6e9121dc79cd995d70e110cfc8cf765c6c82f664ce28e9ebbd198e9b0fb227c0",
+    "dataset_tagged_fc_train.jsonl": "6e8f2a3fe9aaf5276d71996727dd0674942d766d665c8312972325deedb09e97",
+    "dataset_tagged_fc_validation.jsonl": "d2c8b2a092241ad1a1d87d57485b130e4000ebfd7b5c1e730890280d4597a303",
+    "tools_catalog.json": "a51c3e2558a1814dfaf407c34fb5b2022e3810b946ce17cac70bc40879a6bf91",
+    "tools_catalog.md": "c40cd0a3a18b89a0dd241f81adff5f6064d28afdcd45f1da55c99849c86a6dcf",
+    "tools_list_compact.json": "5dd3f4a5f0103848ebf63eb033b6ace839e34503088f09e3e6d6d43d6579710a"
   }
 }

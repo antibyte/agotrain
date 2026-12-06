@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "schema_sha256": "3c8df8142e48c7f170f1af145ce994a46e91b2d9bb0467e9a78de44a91b9f5da",
+  "schema_sha256": "d00a8d497de33e7dccbcfa0fe711a3c240d561d93fe2aa93a26f30272bd98bab",
   "tools": {
     "code_studio_workspace": {
       "default_arguments": {
@@ -3369,6 +3369,126 @@
           "required_fields": [
             "operation",
             "url"
+          ],
+          "excluded_fields": []
+        }
+      ]
+    },
+    "forma_model": {
+      "default_arguments": {
+        "operation": "list"
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "create",
+          "arguments": {
+            "operation": "create",
+            "name": "Planter",
+            "source": "pot = box(0.3, 0.3, 0.2) | cut(box(0.26, 0.26, 0.2), at=(0,0,0.02))"
+          },
+          "required_fields": [
+            "operation",
+            "name",
+            "source"
+          ],
+          "excluded_fields": [
+            "id",
+            "revision"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "export",
+          "arguments": {
+            "operation": "export",
+            "id": "11111111-2222-4333-8444-555555555555",
+            "revision": 1,
+            "format": "glb"
+          },
+          "required_fields": [
+            "operation",
+            "id",
+            "revision",
+            "format"
+          ],
+          "excluded_fields": [
+            "source"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "inspect",
+          "arguments": {
+            "operation": "inspect",
+            "id": "11111111-2222-4333-8444-555555555555",
+            "revision": 1
+          },
+          "required_fields": [
+            "operation",
+            "id"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "list",
+          "arguments": {
+            "operation": "list",
+            "query": "Planter"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": [
+            "id",
+            "source"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "read",
+          "arguments": {
+            "operation": "read",
+            "id": "11111111-2222-4333-8444-555555555555",
+            "revision": 1
+          },
+          "required_fields": [
+            "operation",
+            "id"
+          ],
+          "excluded_fields": [
+            "source"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "reference",
+          "arguments": {
+            "operation": "reference"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": [
+            "id",
+            "source"
+          ]
+        },
+        {
+          "selector": "operation",
+          "value": "revise",
+          "arguments": {
+            "operation": "revise",
+            "id": "11111111-2222-4333-8444-555555555555",
+            "revision": 1,
+            "source": "pot = box(0.4, 0.4, 0.2) | cut(box(0.36, 0.36, 0.2), at=(0,0,0.02))"
+          },
+          "required_fields": [
+            "operation",
+            "id",
+            "revision",
+            "source"
           ],
           "excluded_fields": []
         }
@@ -14873,6 +14993,81 @@
       "default_arguments": {
         "ip_address": "example"
       }
+    },
+    "wasbas": {
+      "default_arguments": {
+        "operation": "docs",
+        "query": "Mid"
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "check",
+          "arguments": {
+            "operation": "check",
+            "code": "Print 6 * 7"
+          },
+          "required_fields": [
+            "operation",
+            "code"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "docs",
+          "arguments": {
+            "operation": "docs",
+            "query": "Mid"
+          },
+          "required_fields": [
+            "operation",
+            "query"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "open",
+          "arguments": {
+            "operation": "open",
+            "path": "WasBas/hello.bas"
+          },
+          "required_fields": [
+            "operation",
+            "path"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "run",
+          "arguments": {
+            "operation": "run",
+            "code": "Print 6 * 7"
+          },
+          "required_fields": [
+            "operation",
+            "code"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "save",
+          "arguments": {
+            "operation": "save",
+            "path": "WasBas/hello.bas",
+            "code": "Print \"Hello\""
+          },
+          "required_fields": [
+            "operation",
+            "path",
+            "code"
+          ],
+          "excluded_fields": []
+        }
+      ]
     },
     "web_capture": {
       "default_arguments": {
