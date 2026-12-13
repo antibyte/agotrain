@@ -4138,7 +4138,7 @@ Process saved PDFs through the connected Stirling API. Outputs use new Shared pa
 Explainer videos in the Storymaker desktop app: create a story from a topic as a background job, read its status, revise it, export an MP4, open the project or list projects.
 
 - Tier: `extended`
-- Required: `_todo`, `audience`, `format`, `instruction`, `language`, `length_seconds`, `mode`, `operation`, `project_id`, `silent`, `topic`, `voice`
+- Required: `_todo`, `audience`, `burn_in_captions`, `format`, `instruction`, `language`, `length_seconds`, `mode`, `music_track`, `operation`, `project_id`, `quality`, `request_id`, `silent`, `srt`, `stems`, `topic`, `video_studio`, `voice`, `vtt`
 - Operations: 6
 - Manual: `prompts/tools_manuals/storymaker.md`
 
@@ -4146,16 +4146,24 @@ Explainer videos in the Storymaker desktop app: create a story from a topic as a
 |---|---|---|
 | `_todo` | `string` | Session task list. '- [x] done' / '- [ ] pending', one per line. Update each call. Empty string if unused. |
 | `audience` | `string` | create: who it is for, at most 120 characters |
+| `burn_in_captions` | `boolean` | Override captions in this export. |
 | `format` | `string` | create: picture format, default 16:9 |
 | `instruction` | `string` | revise: the change to make, 1-2000 characters |
 | `language` | `string` | create: language of the film, such as de; default is the UI language |
 | `length_seconds` | `integer` | create: target length in seconds, default 60; the server clamps it |
 | `mode` | `string` | create: catalog builds the film from the built-in catalog of people, props and environments (default); free lets the agent draw and animate everything itself in code |
+| `music_track` | `string` | Create only, an explicitly requested local music registry ID. Never a path. |
 | `operation` | `string` | create starts a job from a topic, status reads the latest job, revise changes a story, render exports, open shows the project, list names recent projects |
 | `project_id` | `string` | status, revise, render, open: project id from create or list |
-| `silent` | `boolean` | render: export without speech when no voice is ready; the app can restore the speech |
+| `quality` | `string` |  |
+| `request_id` | `string` | Reuse for retries of the same export, up to 96 bytes. |
+| `silent` | `boolean` | Create without speech or mute only this export snapshot. |
+| `srt` | `boolean` | Render an SRT subtitle file. |
+| `stems` | `boolean` | Export separate audio tracks for Video Studio. |
 | `topic` | `string` | create: what the film explains, 1-2000 characters |
+| `video_studio` | `boolean` | Open only, present the latest completed export for explicit Video Studio handoff. |
 | `voice` | `object` | create: optional voice; leave it out to use the configured one |
+| `vtt` | `boolean` | Render a VTT subtitle file. |
 
 ## `system_metrics`
 

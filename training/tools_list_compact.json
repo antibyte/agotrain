@@ -8094,16 +8094,24 @@
     "required": [
       "_todo",
       "audience",
+      "burn_in_captions",
       "format",
       "instruction",
       "language",
       "length_seconds",
       "mode",
+      "music_track",
       "operation",
       "project_id",
+      "quality",
+      "request_id",
       "silent",
+      "srt",
+      "stems",
       "topic",
-      "voice"
+      "video_studio",
+      "voice",
+      "vtt"
     ],
     "tier": "extended",
     "operations": [

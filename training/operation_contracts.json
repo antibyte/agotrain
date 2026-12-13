@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "schema_sha256": "d00a8d497de33e7dccbcfa0fe711a3c240d561d93fe2aa93a26f30272bd98bab",
+  "schema_sha256": "2b0e768a6ba8e676028a56e118dfcd802bfc88c081672fa615f7b07d444cf80b",
   "tools": {
     "code_studio_workspace": {
       "default_arguments": {
@@ -21881,9 +21881,15 @@
             "topic"
           ],
           "excluded_fields": [
+            "burn_in_captions",
             "instruction",
             "project_id",
-            "silent"
+            "quality",
+            "request_id",
+            "srt",
+            "stems",
+            "video_studio",
+            "vtt"
           ]
         },
         {
@@ -21897,14 +21903,23 @@
           ],
           "excluded_fields": [
             "audience",
+            "burn_in_captions",
             "format",
             "instruction",
             "language",
             "length_seconds",
+            "mode",
+            "music_track",
             "project_id",
+            "quality",
+            "request_id",
             "silent",
+            "srt",
+            "stems",
             "topic",
-            "voice"
+            "video_studio",
+            "voice",
+            "vtt"
           ]
         },
         {
@@ -21920,13 +21935,21 @@
           ],
           "excluded_fields": [
             "audience",
+            "burn_in_captions",
             "format",
             "instruction",
             "language",
             "length_seconds",
+            "mode",
+            "music_track",
+            "quality",
+            "request_id",
             "silent",
+            "srt",
+            "stems",
             "topic",
-            "voice"
+            "voice",
+            "vtt"
           ]
         },
         {
@@ -21946,7 +21969,10 @@
             "instruction",
             "language",
             "length_seconds",
+            "mode",
+            "music_track",
             "topic",
+            "video_studio",
             "voice"
           ]
         },
@@ -21965,12 +21991,21 @@
           ],
           "excluded_fields": [
             "audience",
+            "burn_in_captions",
             "format",
             "language",
             "length_seconds",
+            "mode",
+            "music_track",
+            "quality",
+            "request_id",
             "silent",
+            "srt",
+            "stems",
             "topic",
-            "voice"
+            "video_studio",
+            "voice",
+            "vtt"
           ]
         },
         {
@@ -21986,13 +22021,22 @@
           ],
           "excluded_fields": [
             "audience",
+            "burn_in_captions",
             "format",
             "instruction",
             "language",
             "length_seconds",
+            "mode",
+            "music_track",
+            "quality",
+            "request_id",
             "silent",
+            "srt",
+            "stems",
             "topic",
-            "voice"
+            "video_studio",
+            "voice",
+            "vtt"
           ]
         }
       ]

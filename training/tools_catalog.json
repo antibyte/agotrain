@@ -61969,6 +61969,13 @@
               "null"
             ]
           },
+          "burn_in_captions": {
+            "description": "Override captions in this export.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "format": {
             "description": "create: picture format, default 16:9",
             "enum": [
@@ -62015,6 +62022,13 @@
               "null"
             ]
           },
+          "music_track": {
+            "description": "Create only, an explicitly requested local music registry ID. Never a path.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "operation": {
             "description": "create starts a job from a topic, status reads the latest job, revise changes a story, render exports, open shows the project, list names recent projects",
             "enum": [
@@ -62034,8 +62048,40 @@
               "null"
             ]
           },
+          "quality": {
+            "enum": [
+              "standard",
+              "high",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "request_id": {
+            "description": "Reuse for retries of the same export, up to 96 bytes.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "silent": {
-            "description": "render: export without speech when no voice is ready; the app can restore the speech",
+            "description": "Create without speech or mute only this export snapshot.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "srt": {
+            "description": "Render an SRT subtitle file.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "stems": {
+            "description": "Export separate audio tracks for Video Studio.",
             "type": [
               "boolean",
               "null"
@@ -62045,6 +62091,13 @@
             "description": "create: what the film explains, 1-2000 characters",
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "video_studio": {
+            "description": "Open only, present the latest completed export for explicit Video Studio handoff.",
+            "type": [
+              "boolean",
               "null"
             ]
           },
@@ -62075,21 +62128,36 @@
               "object",
               "null"
             ]
+          },
+          "vtt": {
+            "description": "Render a VTT subtitle file.",
+            "type": [
+              "boolean",
+              "null"
+            ]
           }
         },
         "required": [
           "_todo",
           "audience",
+          "burn_in_captions",
           "format",
           "instruction",
           "language",
           "length_seconds",
           "mode",
+          "music_track",
           "operation",
           "project_id",
+          "quality",
+          "request_id",
           "silent",
+          "srt",
+          "stems",
           "topic",
-          "voice"
+          "video_studio",
+          "voice",
+          "vtt"
         ],
         "type": "object"
       },
@@ -62103,6 +62171,10 @@
           "audience": {
             "description": "create: who it is for, at most 120 characters",
             "type": "string"
+          },
+          "burn_in_captions": {
+            "description": "Override captions in this export.",
+            "type": "boolean"
           },
           "format": {
             "description": "create: picture format, default 16:9",
@@ -62133,6 +62205,10 @@
             ],
             "type": "string"
           },
+          "music_track": {
+            "description": "Create only, an explicitly requested local music registry ID. Never a path.",
+            "type": "string"
+          },
           "operation": {
             "description": "create starts a job from a topic, status reads the latest job, revise changes a story, render exports, open shows the project, list names recent projects",
             "enum": [
@@ -62149,13 +62225,36 @@
             "description": "status, revise, render, open: project id from create or list",
             "type": "string"
           },
+          "quality": {
+            "enum": [
+              "standard",
+              "high"
+            ],
+            "type": "string"
+          },
+          "request_id": {
+            "description": "Reuse for retries of the same export, up to 96 bytes.",
+            "type": "string"
+          },
           "silent": {
-            "description": "render: export without speech when no voice is ready; the app can restore the speech",
+            "description": "Create without speech or mute only this export snapshot.",
+            "type": "boolean"
+          },
+          "srt": {
+            "description": "Render an SRT subtitle file.",
+            "type": "boolean"
+          },
+          "stems": {
+            "description": "Export separate audio tracks for Video Studio.",
             "type": "boolean"
           },
           "topic": {
             "description": "create: what the film explains, 1-2000 characters",
             "type": "string"
+          },
+          "video_studio": {
+            "description": "Open only, present the latest completed export for explicit Video Studio handoff.",
+            "type": "boolean"
           },
           "voice": {
             "additionalProperties": false,
@@ -62171,6 +62270,10 @@
               }
             },
             "type": "object"
+          },
+          "vtt": {
+            "description": "Render a VTT subtitle file.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -62181,16 +62284,24 @@
       "required": [
         "_todo",
         "audience",
+        "burn_in_captions",
         "format",
         "instruction",
         "language",
         "length_seconds",
         "mode",
+        "music_track",
         "operation",
         "project_id",
+        "quality",
+        "request_id",
         "silent",
+        "srt",
+        "stems",
         "topic",
-        "voice"
+        "video_studio",
+        "voice",
+        "vtt"
       ],
       "properties": {
         "_todo": {
@@ -62204,6 +62315,13 @@
           "description": "create: who it is for, at most 120 characters",
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "burn_in_captions": {
+          "description": "Override captions in this export.",
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -62253,6 +62371,13 @@
             "null"
           ]
         },
+        "music_track": {
+          "description": "Create only, an explicitly requested local music registry ID. Never a path.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "operation": {
           "description": "create starts a job from a topic, status reads the latest job, revise changes a story, render exports, open shows the project, list names recent projects",
           "enum": [
@@ -62272,8 +62397,40 @@
             "null"
           ]
         },
+        "quality": {
+          "enum": [
+            "standard",
+            "high",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "request_id": {
+          "description": "Reuse for retries of the same export, up to 96 bytes.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "silent": {
-          "description": "render: export without speech when no voice is ready; the app can restore the speech",
+          "description": "Create without speech or mute only this export snapshot.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "srt": {
+          "description": "Render an SRT subtitle file.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "stems": {
+          "description": "Export separate audio tracks for Video Studio.",
           "type": [
             "boolean",
             "null"
@@ -62283,6 +62440,13 @@
           "description": "create: what the film explains, 1-2000 characters",
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "video_studio": {
+          "description": "Open only, present the latest completed export for explicit Video Studio handoff.",
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -62311,6 +62475,13 @@
           ],
           "type": [
             "object",
+            "null"
+          ]
+        },
+        "vtt": {
+          "description": "Render a VTT subtitle file.",
+          "type": [
+            "boolean",
             "null"
           ]
         }
