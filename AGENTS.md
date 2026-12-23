@@ -53,6 +53,7 @@
 
 - Game Maker examples use a continuous file/build/preview/finish workflow. Frameworks and templates are optional; never teach mandatory design approval, gameplay validation, repair budgets or image quotas. Preview is server-bound to the active Studio job. Preserve paired DE/EN coverage for every current operation.
 - Forma fixtures use synthetic model IDs, complete Forma-Pipe source and a pinned revision for changes and exports. Keep all seven operations covered in German and English, with mutations excluded from automatic retries.
+- `network_radar` fixtures cover its six read-only operations in German and English with synthetic RFC1918 examples; Radar rejects documentation ranges. Leave `mode` out of the scan fixture: the rendered request never names it and quick is the default.
 
 ## Verification
 

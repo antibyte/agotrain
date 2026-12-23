@@ -6,11 +6,11 @@
     "confusable": 2625,
     "context": 1750,
     "multi": 3500,
-    "none": 2625,
-    "single": 7000
+    "none": 2275,
+    "single": 7350
   },
   "requested_rows": 70000,
-  "schedule_sha256": "f738145bee6575c95f86fa199044a7b968a6456f325103f67b0159e4c8c2ef27",
+  "schedule_sha256": "78ba6dc9e25dad859a7d6358ed935a2f13eae40eeb743c63117da2b5b4ecc90a",
   "split_groups": {
     "test": 1750,
     "train": 14000,

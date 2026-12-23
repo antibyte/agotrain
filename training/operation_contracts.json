@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "schema_sha256": "2b0e768a6ba8e676028a56e118dfcd802bfc88c081672fa615f7b07d444cf80b",
+  "schema_sha256": "552267e51a77e0909df0f80883e6aa9f9013b30817ebf59c9afbce60aa8640d2",
   "tools": {
     "code_studio_workspace": {
       "default_arguments": {
@@ -23011,6 +23011,91 @@
             "content",
             "operation",
             "path"
+          ],
+          "excluded_fields": []
+        }
+      ]
+    },
+    "network_radar": {
+      "default_arguments": {
+        "operation": "interfaces"
+      },
+      "operations": [
+        {
+          "selector": "operation",
+          "value": "get_device",
+          "arguments": {
+            "operation": "get_device",
+            "host": "192.168.178.10"
+          },
+          "required_fields": [
+            "host",
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "history",
+          "arguments": {
+            "operation": "history",
+            "limit": 10
+          },
+          "required_fields": [
+            "limit",
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "interfaces",
+          "arguments": {
+            "operation": "interfaces"
+          },
+          "required_fields": [
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "list_devices",
+          "arguments": {
+            "operation": "list_devices",
+            "only_new": true,
+            "limit": 25
+          },
+          "required_fields": [
+            "limit",
+            "only_new",
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "probe_host",
+          "arguments": {
+            "operation": "probe_host",
+            "host": "192.168.178.10"
+          },
+          "required_fields": [
+            "host",
+            "operation"
+          ],
+          "excluded_fields": []
+        },
+        {
+          "selector": "operation",
+          "value": "scan",
+          "arguments": {
+            "operation": "scan",
+            "subnet": "192.168.178.0/24"
+          },
+          "required_fields": [
+            "operation",
+            "subnet"
           ],
           "excluded_fields": []
         }

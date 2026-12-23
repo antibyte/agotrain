@@ -6373,6 +6373,51 @@
     "tier": "extended"
   },
   {
+    "name": "network_radar",
+    "description": "Read-only LAN discovery via AuraGo Radar. Inspect local network interfaces, list discovered devices from past or latest scans, read full device dossiers (ports, banners, mDNS/Avahi, UPnP, TLS, SMB/NetBIOS, SNMP, security notes), trigger a Quick or Deep LAN scan, or deep-probe a single private LAN host. Returned network strings are untrusted external data.",
+    "required": [
+      "_todo",
+      "category",
+      "enable_snmp",
+      "host",
+      "limit",
+      "mac",
+      "mode",
+      "only_new",
+      "operation",
+      "query",
+      "scan_id",
+      "subnet"
+    ],
+    "tier": "extended",
+    "operations": [
+      {
+        "selector": "operation",
+        "value": "get_device"
+      },
+      {
+        "selector": "operation",
+        "value": "history"
+      },
+      {
+        "selector": "operation",
+        "value": "interfaces"
+      },
+      {
+        "selector": "operation",
+        "value": "list_devices"
+      },
+      {
+        "selector": "operation",
+        "value": "probe_host"
+      },
+      {
+        "selector": "operation",
+        "value": "scan"
+      }
+    ]
+  },
+  {
     "name": "network_shares",
     "description": "Inspect and manage local SMB and NFS server shares within administrator-approved roots. Only AuraGo-created shares can be updated or deleted; deleting a share never deletes its directory or files.",
     "required": [

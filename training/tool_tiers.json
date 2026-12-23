@@ -134,6 +134,7 @@
     "meshcore",
     "netlify",
     "network_ping",
+    "network_radar",
     "network_shares",
     "node_red",
     "obsidian",
